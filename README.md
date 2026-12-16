@@ -1,7 +1,41 @@
 # Databox by MI-RA Labs
 
-Static website for Databox by MI-RA Labs. No build step: `index.html` is served as is, with the sample videos and their poster frames in `media/`.
+Website for Databox by MI-RA Labs. No build step: `index.html` is served as is, with the sample videos and their poster frames in `media/`. Two small serverless functions in `api/` take capture requests.
 
 ## Deploy on Vercel
 
-Import this repository in Vercel as a new project. Leave the framework preset as "Other" with no build command and no output directory. Every push to `main` then goes live on its own.
+Import this repository in Vercel as a new project. Leave the framework preset as "Other" with no build command and no output directory. Vercel serves the files in `api/` as functions. Every push to `main` then goes live on its own.
+
+## Taking custom capture orders
+
+The site takes made-to-order requests in three ways, all ending in the same inbox.
+
+- **Order form** (`#order` on the page) posts to `/api/request`. If the inbox isn't set up, or the API can't be reached, it opens the visitor's email app with the request filled in, addressed to mira@ihubiitmandi.in, and shows the text to copy.
+- **MCP server** at `/mcp` (served by `api/mcp.js`) lets AI agents such as Claude read what Databox records and send a request for their user. Tools: `get_databox_overview`, `list_data_streams`, `get_request_options`, `submit_capture_request`. It is stateless Streamable HTTP with JSON responses and no dependencies.
+- **Agent-readable files**: `llms.txt` and `databox.json` describe Databox, the eight data streams and the request fields.
+
+Shared facts and validation live in `lib/databox.js`. Keep prices and turnaround out unless MI-RA Labs decides to publish them.
+
+### Set up the request inbox (Google Sheet and email)
+
+1. Follow the steps at the top of `docs/apps-script.gs` to deploy it as a Google Apps Script web app on a new Sheet.
+2. In Vercel, add the environment variables `DATABOX_REQUEST_WEBHOOK` (the web app URL) and `DATABOX_WEBHOOK_SECRET` (the same secret as the script), then redeploy.
+
+Each request then becomes a row in the Sheet and an email to `NOTIFY_EMAIL`, with Reply-To set to the requester.
+
+### Try the MCP server
+
+```bash
+curl -s https://YOUR-DOMAIN/mcp -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+In Claude, add it as a custom connector with the URL `https://YOUR-DOMAIN/mcp`.
+
+### List it in the official MCP registry (optional, public)
+
+`server.json` is ready except for the domain. Replace `REPLACE-WITH-YOUR-DOMAIN` with the live domain, then run `mcp-publisher login github` as a member of the WayFable organisation and `mcp-publisher publish`. The name `io.github.wayfable/databox` needs GitHub sign-in for that organisation; a name on your own domain needs DNS or HTTP proof instead.
+
+### Vercel plan note
+
+Vercel's Hobby plan can't deploy a private repository owned by a GitHub organisation. Make this repository public, move it to a personal account, or use a Pro team.

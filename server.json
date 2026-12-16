@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.wayfable/databox",
+  "title": "Databox by MI-RA Labs",
+  "description": "Custom motion capture and multimodal datasets made to order, for AI video generation, animation and Physical AI. Read what Databox records and send a capture request.",
+  "version": "1.0.0",
+  "remotes": [
+    { "type": "streamable-http", "url": "https://REPLACE-WITH-YOUR-DOMAIN/mcp" }
+  ]
+}
