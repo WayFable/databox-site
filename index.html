@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Databox by MI-RA Labs</title>
-<meta name="claude:search" content="A website for Databox by MI-RA Labs, a human-centric multimodal dataset initiative from a capture studio at IIT Mandi, India. Visitors browse the Databox datasets, the custom capture service, the studio's facilities and industry uses, and find how to get in touch. It has a dark stage look in deep blue with an orange accent, an animated point-cloud figure inside a camera rig, a live multitrack view of synchronized data streams, and a reel of motion-capture sample videos. A dataset product landing page.">
+<meta name="claude:search" content="A website for Databox by MI-RA Labs, a human-centric multimodal dataset initiative from a capture studio at IIT Mandi, India. Visitors browse the Databox datasets, the custom capture service, the studio's facilities and industry uses, and find how to get in touch. It has a dark stage look in deep blue with an orange accent, an animated point-cloud figure inside a camera rig, a live multitrack view of synchronized data streams, a reel of motion-capture sample videos, and an interactive guide to the eight robotics data streams Databox captures, with a sensor map. A dataset product landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#04142a;--bg2:#071f3f;--blue:#0b57a2;--blue2:#255699;--org:#fe6601;--ink:#eef3fa;--mute:#93a8c4;--line:rgba(160,190,230,.16);--paper:#f7f8fa;--pink:#0a2a52;
 --disp:"Archivo",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
@@ -168,6 +168,56 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line)}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
 .reveal.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.btn:after{transition:none}}
+
+/* eight streams */
+#streams{background:var(--bg2);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;background-position:-1px -1px}
+#streams .head h2 em{font-style:normal;color:var(--org)}
+.st8{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.7fr);border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg)}
+.st8 .tabs{display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.st8 .tabs button{appearance:none;border:0;background:none;color:var(--mute);text-align:left;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line);font:600 14.5px/1.25 var(--disp);font-stretch:108%;text-transform:uppercase;position:relative;transition:color .2s,background .2s}
+.st8 .tabs button:last-child{border-bottom:0}
+.st8 .tabs button .no{font:500 12px var(--mono);color:var(--org)}
+.st8 .tabs button:hover{color:var(--ink)}
+.st8 .tabs button[aria-selected=true]{color:var(--ink);background:rgba(254,102,1,.07);box-shadow:inset 3px 0 0 var(--org)}
+.st8 .tabs button .pg{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--org)}
+.st8 .panel{display:grid;grid-template-rows:auto 1fr}
+.st8 .viz{position:relative;border-bottom:1px solid var(--line);aspect-ratio:16/7}
+.st8 .viz canvas{width:100%;height:100%}
+.st8 .viz .lbl{position:absolute;top:14px;left:18px}
+.st8 .viz .rare{position:absolute;right:16px;top:12px;font:500 11px var(--mono);color:var(--bg);background:var(--org);padding:5px 8px;border-radius:3px;letter-spacing:.04em;text-transform:uppercase}
+.st8 .info{padding:26px 26px 30px;display:grid;gap:22px;align-content:start}
+.st8 .info h3{font-size:clamp(22px,2.2vw,30px)}
+.st8 .info .lede{color:#c9d6e8;margin-top:8px;max-width:620px}
+.st8 .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px}
+.st8 .cols h4{margin:0 0 10px;font:500 12px var(--mono);color:var(--mute);letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.st8 ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.st8 li{padding-left:18px;position:relative;font-size:15.5px;color:#dbe5f2}
+.st8 li:before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--org)}
+.st8 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.st8 .chips span{font:500 12px var(--mono);border:1px solid rgba(160,190,230,.3);color:#cfe0f5;padding:5px 8px;border-radius:3px}
+.st8 .for{margin-top:16px;color:var(--mute);font-size:15px}
+.st8 .for b{color:var(--ink);font-weight:600}
+.st8 .say{border-left:2px solid var(--org);padding:4px 0 4px 14px;display:grid;gap:4px}
+.st8 .say .hi{font:700 20px/1.4 "Noto Sans Devanagari",var(--disp);color:var(--ink)}
+.st8 .say .en{font:500 12.5px var(--mono);color:var(--mute)}
+.st8 .link{font:500 13px var(--mono);color:var(--org)}
+.mxwrap{margin-top:34px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:18px 18px 10px}
+.mxwrap .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.mxscroll{overflow-x:auto}
+.mx{border-collapse:collapse;width:100%;min-width:760px}
+.mx th,.mx td{border-bottom:1px solid var(--line);padding:0;text-align:center}
+.mx thead th{font:500 11px var(--mono);color:var(--mute);height:118px;vertical-align:bottom;padding-bottom:10px;font-weight:500}
+.mx thead th span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;display:inline-block}
+.mx tbody th{text-align:left;width:30%}
+.mx tbody th button{appearance:none;border:0;background:none;color:var(--mute);cursor:pointer;width:100%;text-align:left;padding:10px 8px;font:600 13px var(--disp);font-stretch:106%;text-transform:uppercase;display:flex;gap:10px}
+.mx tbody th button .no{font:500 11px var(--mono);color:var(--org)}
+.mx tbody tr.on th button{color:var(--ink)}
+.mx tbody tr.on{background:rgba(254,102,1,.06)}
+.mx i{display:inline-block;width:9px;height:9px;border-radius:50%;background:rgba(160,190,230,.35)}
+.mx tr.on i{background:var(--org);box-shadow:0 0 0 4px rgba(254,102,1,.18)}
+.mx td.no-s:after{content:"";display:inline-block;width:9px;height:1px;background:rgba(160,190,230,.18);vertical-align:middle}
+@media(max-width:960px){.st8{grid-template-columns:minmax(0,1fr)}.st8 .tabs{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.st8 .tabs button{flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line);grid-template-columns:auto auto;white-space:nowrap}.st8 .tabs button[aria-selected=true]{box-shadow:inset 0 -3px 0 var(--org)}.st8 .viz{aspect-ratio:16/9}}
+@media(max-width:640px){.st8 .cols{grid-template-columns:minmax(0,1fr)}.st8 .info{padding:20px}}
 </style>
 </head>
 <body>
@@ -176,6 +226,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line)}
   <a class="mark" href="#top" aria-label="Databox by MI-RA Labs home">Databox <small>by MI-RA Labs</small></a>
   <div class="links" id="links">
     <a href="#databox">Datasets</a>
+    <a href="#streams">Data streams</a>
     <a href="#different">Why Databox</a>
     <a href="#capture">Custom capture</a>
     <a href="#uses">Uses</a>
@@ -267,6 +318,27 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line)}
           <figure class="clip" style="--ar:16/9"><video src="media/yoga-styles.mp4" poster="media/yoga-styles.jpg" muted loop playsinline preload="metadata" aria-label="Tree pose shown as a skeleton, a realistic performer and a 3D animated character"></video><span class="tag">03 · restyle</span><figcaption><span>Tree pose, retargeted</span><span>skeleton · realistic · 3D animated · AI-generated styles</span></figcaption></figure>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="streams">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="lbl">/ eight data streams · built for <b>Physical AI</b></span>
+      <h2>Eight streams.<br><em>One</em> complete episode.</h2>
+      <p>Robots need more than video of robots doing tasks. They learn from complete interaction episodes: every camera, joint, contact and instruction recorded together, then annotated and checked before training. Databox organises its capture around eight complementary streams.</p>
+    </div>
+    <div class="st8 reveal">
+      <div class="tabs" id="sttabs" role="tablist" aria-label="The eight Databox data streams"></div>
+      <div class="panel" id="stpanel" role="tabpanel">
+        <div class="viz"><canvas id="stviz" aria-hidden="true"></canvas><span class="lbl" id="sttag"></span><span class="rare" id="strare" hidden>rare in the market</span></div>
+        <div class="info" id="stinfo"></div>
+      </div>
+    </div>
+    <div class="mxwrap reveal">
+      <div class="top"><span class="lbl">/ sensor map · which signals each stream records</span><span class="lbl"><b>●</b> recorded in that stream · select a row to explore it</span></div>
+      <div class="mxscroll"><table class="mx" id="stmx"></table></div>
     </div>
   </div>
 </section>
@@ -514,6 +586,109 @@ document.querySelectorAll('.clip video').forEach(v=>{
   if(RM){v.controls=true;return}
   new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const p=v.play();if(p)p.catch(()=>{v.controls=true})}else v.pause()}),{threshold:.25}).observe(v);
 });
+
+/* ---------- eight data streams ---------- */
+{
+const COLS=['RGB / RGB-D video','Wrist or head camera','Robot joint state','Actions & commands','Force / torque','Tactile','IMU','Foot contact','LiDAR','OptiTrack & hand tracking','Odometry & position','Language & audio'];
+const ST=[
+{k:'grip',name:'Manipulation and grasping',lede:'Hands on objects: how a robot reaches, closes, lifts and lets go.',collect:['Pick, place, grasp, lift and release','Sorting and stacking objects','Opening doors, drawers and containers','Using tools and assembling parts','Two-handed coordination'],sensors:['RGB','RGB-D','Wrist camera','Joint positions','Joint velocities','Gripper state','End-effector pose','Force / torque'],forw:'Humanoid companies, warehouse automation, industrial robotics and general-purpose robot developers.',m:[0,1,2,4]},
+{k:'tele',name:'Teleoperation and human demonstration',lede:'An expert operator drives the robot, and every command is recorded beside the robot’s response.',collect:['Robot demonstrations driven by a human operator','Hand and arm movement','Whole-body task execution','Operator commands and robot responses','Successful and unsuccessful demonstrations'],sensors:['RGB cameras','Robot joint states','Action commands','End-effector pose','Controller inputs','Timestamps'],forw:'Vision-language-action model developers, humanoid manufacturers and Physical AI startups.',m:[0,2,3]},
+{k:'force',name:'Force, torque and tactile interaction',lede:'What contact actually feels like, not just how it looks.',collect:['Grasping force','Contact and slip detection','Pushing, pulling and pressing','Deforming and handling objects','Safe physical contact between people and robots'],sensors:['Six-axis force / torque','Tactile sensors','Joint torque','RGB-D'],forw:'Dexterous manipulation, industrial robotics, humanoid hands and precision automation.',rare:1,m:[0,2,4,5]},
+{k:'walk',name:'Locomotion and whole-body movement',lede:'Walking, turning, climbing and catching balance, with motion-capture ground truth.',collect:['Walking forward, backward and sideways','Turning and changing direction','Climbing and descending stairs','Walking on uneven ground','Keeping and recovering balance','Walking while carrying objects'],sensors:['IMU','Joint states','Foot pressure and contact','RGB-D','LiDAR','OptiTrack ground truth'],forw:'Humanoid robot manufacturers, mobile robotics and legged robotics.',m:[0,2,6,7,8,9]},
+{k:'nav',name:'Navigation and spatial understanding',lede:'Finding a way through rooms, corridors and crowds without touching anything.',collect:['Indoor and outdoor navigation','Avoiding obstacles','Avoiding people and moving objects','Spatial mapping and localisation','Moving through crowded spaces'],sensors:['RGB','RGB-D','LiDAR','IMU','Odometry','Ground-truth position'],forw:'Autonomous mobile robots, warehouse robotics, service robots and mobile manipulation.',m:[0,6,8,10]},
+{k:'ego',name:'Egocentric human activity and motion',lede:'Everyday tasks seen through the performer’s own eyes, with every finger tracked.',collect:['First-person video of daily activity','Hand-object interaction','Human demonstrations of daily tasks','Body and hand skeletal movement','Retargeting human motion onto robots'],sensors:['Head-mounted RGB','OptiTrack','Hand tracking','Wearable motion sensors'],forw:'Humanoid robotics, imitation learning, household robots and human-robot interaction.',rare:1,link:1,m:[1,6,9]},
+{k:'vla',name:'Vision-language-action',lede:'A spoken instruction, what the robot saw, and what it did next, tied together step by step.',collect:['Natural-language commands','The matching visual observations','The robot action for each instruction','Multi-step task demonstrations','Decisions that depend on context'],sensors:['RGB / RGB-D','Language and audio','Robot state','Action trajectories'],forw:'Foundation-model companies, Physical AI developers and general-purpose humanoid platforms.',say:1,m:[0,2,3,11]},
+{k:'fail',name:'Failure, recovery and long-horizon tasks',lede:'The dropped object and the second try, kept and labelled instead of cut.',collect:['Failed grasps and dropped objects','Collisions and blocked paths','Recovery actions','Repeated attempts and replanning','Long sequences of many subtasks'],sensors:['Every observation stream','Actions','Robot state','Contact','Failure and recovery labels'],forw:'Reliable autonomous robots, industrial deployment and safety-critical Physical AI.',rare:1,m:[0,2,3,4,5]}
+];
+const two=i=>String(i+1).padStart(2,'0');
+const tabs=document.getElementById('sttabs'),info=document.getElementById('stinfo'),tag=document.getElementById('sttag'),rare=document.getElementById('strare'),mx=document.getElementById('stmx');
+tabs.innerHTML=ST.map((d,i)=>`<button role="tab" id="sttab${i}" aria-controls="stpanel" aria-selected="false" tabindex="-1" data-i="${i}"><span class="no">${two(i)}</span><span>${esc(d.name)}</span><span class="pg"></span></button>`).join('');
+mx.innerHTML='<caption class="lbl" style="caption-side:bottom;text-align:left;padding-top:8px">Sensors grouped by kind. Failure and recovery data also carries explicit failure and recovery labels.</caption><thead><tr><th scope="col"><span>stream</span></th>'+COLS.map(c=>`<th scope="col"><span>${esc(c)}</span></th>`).join('')+'</tr></thead><tbody>'+ST.map((d,i)=>`<tr data-i="${i}"><th scope="row"><button data-i="${i}"><span class="no">${two(i)}</span>${esc(d.name)}</button></th>`+COLS.map((c,j)=>d.m.includes(j)?`<td><i title="${esc(c)}"></i><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">recorded</span></td>`:'<td class="no-s"></td>').join('')+'</tr>').join('')+'</tbody>';
+let cur=-1,auto=!RM,since=0;
+function show(i,user){
+ if(user)auto=false;
+ cur=i;since=performance.now();const d=ST[i];
+ tabs.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;b.querySelector('.pg').style.width='0'});
+ document.getElementById('stpanel').setAttribute('aria-labelledby','sttab'+i);
+ mx.querySelectorAll('tbody tr').forEach((r,j)=>r.classList.toggle('on',j===i));
+ tag.innerHTML=`/ <b>${two(i)}</b> of 08`;
+ rare.hidden=!d.rare;
+ info.innerHTML=`<div><h3>${esc(d.name)}</h3><p class="lede">${esc(d.lede)}</p></div>`+
+  (d.say?`<div class="say"><span class="hi" lang="hi">लाल बोतल उठाकर उसे मेज़ पर रख दो।</span><span class="en">“Pick up the red bottle and put it on the table.” · example instruction in Hindi</span></div>`:'')+
+  `<div class="cols"><div><h4>What we capture</h4><ul>${d.collect.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>${d.link?'<p style="margin-top:14px"><a class="link" href="#sample">see retargeting in the sample reel ↑</a></p>':''}</div><div><h4>Signals recorded</h4><div class="chips">${d.sensors.map(c=>`<span>${esc(c)}</span>`).join('')}</div><p class="for"><b>Built for</b> ${esc(d.forw)}</p></div></div>`;
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+tabs.addEventListener('keydown',e=>{const k=e.key;let n=null;if(k==='ArrowDown'||k==='ArrowRight')n=(cur+1)%8;if(k==='ArrowUp'||k==='ArrowLeft')n=(cur+7)%8;if(k==='Home')n=0;if(k==='End')n=7;if(n!==null){e.preventDefault();show(n,true);tabs.children[n].focus()}});
+mx.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i,true);document.getElementById('stpanel').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}});
+show(0);
+
+const INK='#eef3fa',SKY='#6fa8e8',DIM='rgba(160,190,230,.22)',RED='#ff4d3d';
+const lerp=(a,b,t)=>a+(b-a)*t,cl=v=>Math.max(0,Math.min(1,v)),ez=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function floor(x,w,y){x.strokeStyle=DIM;x.lineWidth=1;x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke();for(let i=0;i<w;i+=28){x.beginPath();x.moveTo(i,y);x.lineTo(i-14,y+10);x.stroke()}}
+function arm(x,bx,by,ex,ey,L,open){const dx=ex-bx,dy=ey-by,d=Math.min(Math.hypot(dx,dy),2*L-1),a=Math.atan2(dy,dx),b=Math.acos(cl(d/(2*L))),a1=a-b;const jx=bx+Math.cos(a1)*L,jy=by+Math.sin(a1)*L;
+ x.strokeStyle=INK;x.lineWidth=7;x.lineCap='round';x.beginPath();x.moveTo(bx,by);x.lineTo(jx,jy);x.lineTo(ex,ey);x.stroke();
+ x.fillStyle=ORG;[[bx,by],[jx,jy],[ex,ey]].forEach(([px,py])=>{x.beginPath();x.arc(px,py,5,0,7);x.fill()});
+ const g=open?12:6;x.lineWidth=4;x.strokeStyle=INK;x.beginPath();x.moveTo(ex-g,ey);x.lineTo(ex-g,ey+16);x.moveTo(ex+g,ey);x.lineTo(ex+g,ey+16);x.moveTo(ex-g,ey);x.lineTo(ex+g,ey);x.stroke()}
+function box(x,cx,by,s,fill){x.lineWidth=2;x.strokeStyle=ORG;x.fillStyle=fill?'rgba(254,102,1,.35)':'rgba(254,102,1,.12)';x.fillRect(cx-s/2,by-s,s,s);x.strokeRect(cx-s/2,by-s,s,s)}
+function lab(x,s,px,py,c){x.font='500 11px "JetBrains Mono",monospace';x.fillStyle=c||'rgba(201,214,232,.7)';x.fillText(s,px,py)}
+const hist=[];
+const ART={
+grip(x,w,h,t){const fy=h*.86;floor(x,w,fy);const P=4,cyc=Math.floor(t/P),p=(t%P)/P,dir=cyc%2;const A=w*(dir?.72:.28),B=w*(dir?.28:.72),s=Math.min(42,h*.14),top=fy-s,hx=w*.5,hy=h*.3;
+ let ex,ey,held=false,bx=A;
+ if(p<.22){const e=ez(p/.22);ex=lerp(hx,A,e);ey=lerp(hy,top-16,e)}else if(p<.3){ex=A;ey=top-16}else if(p<.72){const q=ez((p-.3)/.42);ex=lerp(A,B,q);ey=top-16-Math.sin(q*Math.PI)*h*.28;held=true}else if(p<.8){ex=B;ey=top-16}else{const e=ez((p-.8)/.2);ex=lerp(B,hx,e);ey=lerp(top-16,hy,e)}
+ if(p>=.72)bx=B;box(x,held?ex:bx,held?ey+16+s:fy,s,held);arm(x,w*.5,fy,ex,ey,h*.42,!(p>=.26&&p<.76));
+ lab(x,held?'gripper: closed · holding':'gripper: open',w*.5-90,h*.96)},
+tele(x,w,h,t){x.strokeStyle=DIM;x.setLineDash([4,6]);x.beginPath();x.moveTo(w/2,h*.14);x.lineTo(w/2,h*.94);x.stroke();x.setLineDash([]);
+ const path=(tt,ox)=>[ox+Math.sin(tt*1.3)*w*.14,h*.55+Math.sin(tt*2.6+1)*h*.22];
+ for(const [ox,lag,c,name] of [[w*.25,0,SKY,'operator'],[w*.75,.35,ORG,'robot']]){x.strokeStyle=c;x.lineWidth=2;x.globalAlpha=.5;x.beginPath();for(let i=0;i<60;i++){const [px,py]=path(t-lag-i*.03,ox);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.globalAlpha=1;const [px,py]=path(t-lag,ox);x.fillStyle=c;x.beginPath();x.arc(px,py,8,0,7);x.fill();lab(x,name,ox-28,h*.92)}
+ const [a,b]=path(t,w*.25),[c,d]=path(t-.35,w*.75);x.strokeStyle='rgba(254,102,1,.45)';x.setLineDash([2,5]);x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();x.setLineDash([]);lab(x,'operator command → robot response',w/2-100,h*.2,'rgba(254,102,1,.85)')},
+force(x,w,h,t){const pr=Math.pow(Math.max(0,Math.sin(t*1.7)),1.4);hist.push(pr);if(hist.length>220)hist.shift();
+ const cx=w*.3,py=h*.72,pw=Math.min(w*.32,260);x.fillStyle='rgba(111,168,232,.18)';x.strokeStyle=SKY;x.lineWidth=2;x.beginPath();x.moveTo(cx-pw/2,py);for(let i=0;i<=40;i++){const u=i/40,xx=cx-pw/2+u*pw,dd=Math.exp(-Math.pow((u-.5)*6,2))*pr*h*.08;x.lineTo(xx,py+dd)}x.lineTo(cx+pw/2,py+h*.16);x.lineTo(cx-pw/2,py+h*.16);x.closePath();x.fill();x.stroke();
+ const fy=py-h*.2+pr*h*.2;x.fillStyle=INK;x.beginPath();x.arc(cx,fy-14,16,0,7);x.fill();x.fillRect(cx-9,fy-70,18,56);
+ x.strokeStyle=ORG;x.lineWidth=3;x.beginPath();x.moveTo(cx+34,fy-40);x.lineTo(cx+34,fy-40+pr*50+8);x.stroke();x.fillStyle=ORG;x.beginPath();x.moveTo(cx+28,fy-34+pr*50+8);x.lineTo(cx+40,fy-34+pr*50+8);x.lineTo(cx+34,fy-24+pr*50+8);x.fill();
+ const gx=w*.56,gw=w*.4,gy=h*.25,gh=h*.5;x.strokeStyle=DIM;x.lineWidth=1;x.strokeRect(gx,gy,gw,gh);x.strokeStyle=ORG;x.lineWidth=2;x.beginPath();hist.forEach((v,i)=>{const xx=gx+gw*(i/219),yy=gy+gh-v*gh*.9;i?x.lineTo(xx,yy):x.moveTo(xx,yy)});x.stroke();
+ lab(x,'contact force over time',gx,gy-8);lab(x,pr>.85?'contact · slip check':'contact',cx-30,h*.97)},
+walk(x,w,h,t){const gy=h*.86,cx=w*.42,sp=t*3.2;x.strokeStyle=DIM;x.beginPath();x.moveTo(0,gy);x.lineTo(w,gy);x.stroke();const off=(t*70)%40;for(let i=-1;i<w/40+1;i++){x.beginPath();x.moveTo(i*40-off,gy);x.lineTo(i*40-off-10,gy+8);x.stroke()}
+ const L=h*.19,hip=[cx,gy-2*L-6+Math.abs(Math.sin(sp))*4];const leg=ph=>{const a=Math.sin(ph)*.55,k=Math.max(0,Math.sin(ph+1.4))*.75;const kx=hip[0]+Math.sin(a)*L,ky=hip[1]+Math.cos(a)*L;const fx=kx+Math.sin(a-k)*L,fy=Math.min(gy,ky+Math.cos(a-k)*L);return [kx,ky,fx,fy]};
+ const sh=[cx,hip[1]-L*1.25];x.lineCap='round';
+ for(const [ph,c] of [[sp+Math.PI,'rgba(238,243,250,.45)'],[sp,INK]]){const [kx,ky,fx,fy]=leg(ph);x.strokeStyle=c;x.lineWidth=6;x.beginPath();x.moveTo(hip[0],hip[1]);x.lineTo(kx,ky);x.lineTo(fx,fy);x.stroke();if(gy-fy<2){x.fillStyle=ORG;x.beginPath();x.arc(fx,gy,5,0,7);x.fill()}
+  const a=-Math.sin(ph)*.5;x.beginPath();x.moveTo(sh[0],sh[1]);x.lineTo(sh[0]+Math.sin(a)*L*.8,sh[1]+Math.cos(a)*L*.8);x.stroke()}
+ x.strokeStyle=INK;x.lineWidth=7;x.beginPath();x.moveTo(hip[0],hip[1]);x.lineTo(sh[0],sh[1]);x.stroke();x.fillStyle=INK;x.beginPath();x.arc(sh[0],sh[1]-L*.32,L*.2,0,7);x.fill();
+ x.fillStyle=ORG;x.fillRect(sh[0]-6,sh[1]+L*.3,12,10);
+ const gx=w*.64,gw=w*.32;lab(x,'IMU · pitch',gx,h*.24);x.strokeStyle=SKY;x.lineWidth=2;x.beginPath();for(let i=0;i<=80;i++){const tt=t-(80-i)*.03;const yy=h*.36+Math.sin(tt*6.4)*h*.05+Math.sin(tt*1.3)*h*.02;i?x.lineTo(gx+gw*i/80,yy):x.moveTo(gx,yy)}x.stroke();
+ lab(x,'foot contact',gx,h*.56);for(let i=0;i<=40;i++){const tt=t-(40-i)*.06;const on=Math.sin(tt*3.2)>0;x.fillStyle=on?ORG:DIM;x.fillRect(gx+gw*i/41,h*.6,gw/45,8);x.fillStyle=!on?SKY:DIM;x.fillRect(gx+gw*i/41,h*.6+12,gw/45,8)}},
+nav(x,w,h,t){const ob=[[.18,.22,.14,.18],[.48,.12,.1,.3],[.7,.55,.18,.14],[.25,.62,.12,.2],[.82,.18,.08,.16]];x.fillStyle='rgba(111,168,232,.14)';x.strokeStyle='rgba(111,168,232,.5)';x.lineWidth=1;ob.forEach(([a,b,c,d])=>{x.fillRect(a*w,b*h,c*w,d*h);x.strokeRect(a*w,b*h,c*w,d*h)});
+ const path=u=>{u=u%1;const a=u*6.283;return [w*(.5+Math.cos(a)*.36),h*(.52+Math.sin(2*a)*.3)]};x.strokeStyle='rgba(254,102,1,.35)';x.setLineDash([3,6]);x.beginPath();for(let i=0;i<=120;i++){const [px,py]=path(i/120);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.setLineDash([]);
+ const u=t*.06,[rx,ry]=path(u),[nx,ny]=path(u+.005),hd=Math.atan2(ny-ry,nx-rx);
+ const sw=t*3.4;const g=x.createRadialGradient(rx,ry,0,rx,ry,h*.45);g.addColorStop(0,'rgba(254,102,1,.35)');g.addColorStop(1,'rgba(254,102,1,0)');x.fillStyle=g;x.beginPath();x.moveTo(rx,ry);x.arc(rx,ry,h*.45,sw,sw+.7);x.closePath();x.fill();
+ const px=w*(.1+((t*.05)%1)*.8),py=h*.88;x.fillStyle=SKY;x.beginPath();x.arc(px,py,7,0,7);x.fill();lab(x,'person',px-22,py-12);
+ x.save();x.translate(rx,ry);x.rotate(hd);x.fillStyle=INK;x.beginPath();x.moveTo(12,0);x.lineTo(-9,8);x.lineTo(-5,0);x.lineTo(-9,-8);x.closePath();x.fill();x.restore();lab(x,'LiDAR sweep · odometry',16,h*.96)},
+ego(x,w,h,t){x.fillStyle='rgba(111,168,232,.12)';x.beginPath();x.moveTo(w*.08,h);x.lineTo(w*.3,h*.55);x.lineTo(w*.7,h*.55);x.lineTo(w*.92,h);x.closePath();x.fill();
+ const cx=w*.56,cy=h*.6;x.strokeStyle=INK;x.lineWidth=2;x.fillStyle='rgba(238,243,250,.12)';x.fillRect(cx-22,cy-50,44,50);x.strokeRect(cx-22,cy-50,44,50);x.beginPath();x.arc(cx+22,cy-25,12,-1.4,1.4);x.stroke();
+ const p=(Math.sin(t*1.1)+1)/2;
+ for(const side of [-1,1]){const reach=side>0?p:p*.4;const wx=lerp(w*(.5+side*.42),side>0?cx+40:w*.36,ez(reach)),wy=lerp(h*1.05,side>0?cy-20:h*.75,ez(reach));
+  const pts=[[wx,wy]];x.strokeStyle='rgba(238,243,250,.75)';x.lineWidth=3;x.lineCap='round';
+  for(let f=0;f<5;f++){const a=-Math.PI/2+side*(-.9+f*.38)*-1-(side>0?.6:-.6),l=(f===0?20:28)*(1-.25*reach*(side>0));let px=wx,py=wy;x.beginPath();x.moveTo(px,py);for(let s=0;s<3;s++){const ang=a+s*.35*reach*side*-1;px+=Math.cos(ang)*l/2.2;py+=Math.sin(ang)*l/2.2;x.lineTo(px,py);pts.push([px,py])}x.stroke()}
+  x.fillStyle=ORG;pts.forEach(([a,b])=>{x.beginPath();x.arc(a,b,2.6,0,7);x.fill()});x.fillStyle='rgba(238,243,250,.85)';x.beginPath();x.arc(wx,wy,11,0,7);x.fill()}
+ x.strokeStyle='rgba(254,102,1,.7)';x.lineWidth=2;const m=16,c=22;[[m,m,1,1],[w-m,m,-1,1],[m,h-m,1,-1],[w-m,h-m,-1,-1]].forEach(([a,b,sx,sy])=>{x.beginPath();x.moveTo(a,b+sy*c);x.lineTo(a,b);x.lineTo(a+sx*c,b);x.stroke()});lab(x,'head cam · hand tracking',m+8,h-m-8)},
+vla(x,w,h,t){const W=['लाल','बोतल','उठाकर','उसे','मेज़','पर','रख','दो'],P=7,p=(t%P)/P;x.font='700 '+Math.round(Math.min(24,h*.08))+'px "Noto Sans Devanagari",sans-serif';let px=w*.06;const ty=h*.28;W.forEach((s,i)=>{const on=p>i*.07;x.fillStyle=on?(i<3?ORG:INK):'rgba(238,243,250,.2)';x.fillText(s,px,ty);px+=x.measureText(s).width+10});
+ const fy=h*.88;floor(x,w,fy);const tx=w*.66,tw=w*.24,tt=fy-h*.22;x.strokeStyle=SKY;x.lineWidth=3;x.beginPath();x.moveTo(tx,tt);x.lineTo(tx+tw,tt);x.moveTo(tx+10,tt);x.lineTo(tx+10,fy);x.moveTo(tx+tw-10,tt);x.lineTo(tx+tw-10,fy);x.stroke();lab(x,'मेज़ · table',tx,tt+18,'rgba(111,168,232,.9)');
+ const q=ez(cl((p-.55)/.35)),bx0=w*.2,bxx=lerp(bx0,tx+tw/2,q),byy=lerp(fy,tt,q)-Math.sin(q*Math.PI)*h*.18;
+ x.strokeStyle='rgba(254,102,1,.4)';x.setLineDash([3,5]);x.beginPath();for(let i=0;i<=30;i++){const u=i/30;const a=lerp(bx0,tx+tw/2,u),b=lerp(fy,tt,u)-Math.sin(u*Math.PI)*h*.18;i?x.lineTo(a,b):x.moveTo(a,b)}x.stroke();x.setLineDash([]);
+ const bw=18,bh=46;x.fillStyle=RED;x.fillRect(bxx-bw/2,byy-bh,bw,bh);x.fillRect(bxx-5,byy-bh-10,10,10);lab(x,p<.55?'observe → locate the red bottle':p<.9?'act → lift and carry':'done → placed',w*.06,h*.42,'rgba(201,214,232,.8)')},
+fail(x,w,h,t){const P=7,p=(t%P)/P,fy=h*.74;floor(x,w,fy);const s=Math.min(40,h*.13),A=w*.3,B=w*.7;let ex=A,ey=h*.2,held=false,bx=A,by=fy,open=true,mark=null;
+ if(p<.1){ey=lerp(h*.2,fy-s-16,ez(p/.1))}else if(p<.22){held=true;open=false;ey=lerp(fy-s-16,h*.3,ez((p-.1)/.12))}else if(p<.34){open=false;ey=h*.3;const q=(p-.22)/.12;by=lerp(h*.3+16+s,fy,q*q);bx=A+q*14;mark='x'}else if(p<.48){ey=lerp(h*.3,h*.2,(p-.34)/.14);bx=A+14;mark='x'}else if(p<.58){ex=A+14;ey=lerp(h*.2,fy-s-16,ez((p-.48)/.1));bx=A+14}else if(p<.85){held=true;open=false;const q=ez((p-.58)/.27);ex=lerp(A+14,B,q);ey=fy-s-16-Math.sin(q*Math.PI)*h*.3}else{ex=B;ey=fy-s-16;bx=B;mark='ok'}
+ if(p>=.48&&p<.58)ex=A+14;
+ if(held){bx=ex;by=ey+16+s}box(x,bx,by,s,held);arm(x,w*.5,fy,ex,ey,h*.4,open);
+ if(mark==='x'){x.strokeStyle=RED;x.lineWidth=3;x.beginPath();x.moveTo(A-30,h*.2);x.lineTo(A-16,h*.2+14);x.moveTo(A-16,h*.2);x.lineTo(A-30,h*.2+14);x.stroke();lab(x,'grasp failed · object dropped',A-30,h*.15,RED)}
+ if(mark==='ok'){x.strokeStyle=ORG;x.lineWidth=3;x.beginPath();x.moveTo(B+26,h*.22);x.lineTo(B+32,h*.28);x.lineTo(B+44,h*.16);x.stroke();lab(x,'recovered · placed',B-20,h*.13,ORG)}
+ const segs=[[0,.22,SKY,'attempt 1'],[.22,.34,RED,'failure'],[.34,.58,'#a9b9cf','replan'],[.58,1,ORG,'attempt 2']],ty=h*.86,tw=w*.88,tx=w*.06;segs.forEach(([a,b,c,n])=>{x.fillStyle=c;x.globalAlpha=.75;x.fillRect(tx+a*tw,ty,(b-a)*tw-3,7);x.globalAlpha=1;lab(x,n,tx+a*tw,ty+22)});x.fillStyle=INK;x.fillRect(tx+p*tw-1,ty-6,2,19)}
+};
+loop(document.getElementById('stviz'),(x,w,h,t)=>{x.clearRect(0,0,w,h);ART[ST[cur].k](x,w,h,t);
+ if(auto){const el=performance.now()-since,D=8000;const pg=tabs.children[cur]&&tabs.children[cur].querySelector('.pg');if(pg)pg.style.width=Math.min(100,el/D*100)+'%';if(el>D)show((cur+1)%8)}});
+tabs.addEventListener('pointerenter',()=>{},{once:true});
+document.getElementById('streams').addEventListener('focusin',()=>{auto=false});
+}
 }
 </script>
 </body>
