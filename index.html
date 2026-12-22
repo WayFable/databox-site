@@ -120,6 +120,18 @@ section{padding:110px 0}
 .reel .pairlbl{display:flex;align-items:center;gap:10px;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#30455f}
 .reel .pairlbl:after{content:"";flex:1;height:1px;background:#c9d6e6}
 @media(max-width:800px){.sample .intro,.reel .r1,.reel .r2{grid-template-columns:minmax(0,1fr)}}
+.cmp{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cmp canvas{display:block;width:100%;aspect-ratio:16/9;background:#0b1d36 url(media/yoga-compare.jpg) center/cover}
+.cmp video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.cmpbar{position:absolute;top:0;bottom:0;left:50%;width:44px;margin-left:-22px;cursor:ew-resize;display:grid;place-items:center;outline:none}
+.cmpbar:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(4,20,42,.35)}
+.cmpknob{position:relative;display:grid;grid-template-columns:repeat(2,5px);gap:4px;padding:9px 8px;background:#04142a;border:2px solid #fff;border-radius:9px}
+.cmpknob i{width:5px;height:5px;border-radius:50%;background:#fff}
+.cmpbar:focus-visible .cmpknob{border-color:var(--org)}
+.cmp .tag select{background:transparent;border:0;color:var(--org);font:inherit;text-transform:uppercase;letter-spacing:inherit;cursor:pointer;padding:0 2px}
+.cmp .tag select option{color:#0b1d36;text-transform:none}
+.cmp .cmpl{left:12px}
+.cmp .cmpr{left:auto;right:12px}
 .vwcta{margin-top:28px;padding-top:24px;border-top:1px solid #d9e0ea;display:flex;flex-wrap:wrap;gap:18px 30px;align-items:end;justify-content:space-between}
 .vwcta h3{margin-top:10px}
 .vwcta p{color:#30455f;max-width:640px;margin-top:10px}
@@ -358,6 +370,17 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line)}
         <div class="pairlbl">One take, many styles</div>
         <div class="row r3">
           <figure class="clip" style="--ar:16/9"><video src="media/yoga-styles.mp4" poster="media/yoga-styles.jpg" muted loop playsinline preload="metadata" aria-label="Tree pose shown as a skeleton, a realistic performer and a 3D animated character"></video><span class="tag">03 · restyle</span><figcaption><span>Tree pose, retargeted</span><span>skeleton · realistic · 3D animated · AI-generated styles</span></figcaption></figure>
+        </div>
+        <div class="pairlbl">Compare two styles</div>
+        <div class="row r3">
+          <figure class="clip cmp" id="cmp" style="--ar:16/9">
+            <canvas id="cmpCanvas" role="img" aria-label="The same tree pose in two styles, split by a slider"></canvas>
+            <video id="cmpVideo" src="media/yoga-styles-grid.mp4" poster="media/yoga-compare.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+            <div class="cmpbar" id="cmpBar" role="slider" tabindex="0" aria-label="Move the divider between the two styles" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="cmpknob"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+            <label class="tag cmpl">left <select id="cmpL" aria-label="Left style"></select></label>
+            <label class="tag cmpr">right <select id="cmpR" aria-label="Right style"></select></label>
+            <figcaption><span>Same take, same frame</span><span>drag the divider · both sides play from one video, so they stay in step</span></figcaption>
+          </figure>
         </div>
       </div>
       <div class="vwcta">
@@ -674,8 +697,40 @@ document.querySelectorAll('[data-art]').forEach(cv=>{
  const cv=document.getElementById('dots');
  loop(cv,(x,w,h,t)=>{x.clearRect(0,0,w,h);const g=26;for(let yy=g/2;yy<h;yy+=g)for(let xx=g/2;xx<w;xx+=g){const d=Math.hypot(xx-w*.78,yy-h*.5)/g;const v=Math.sin(d*.55-t*1.4)*.5+.5;x.fillStyle=v>.93?ORG:`rgba(255,255,255,${.12+.35*v})`;const r=1+1.4*v;x.fillRect(xx-r/2,yy-r/2,r,r)}});
 }
+// style comparison: one video holds every style in a grid, drawn twice into one canvas, so both sides stay frame-locked
+{
+  const STY=[['Skeleton',0,0],['Realistic',1,0],['Anime',2,0],['3D animated',0,1],['Stylised',1,1]];
+  const box=document.getElementById('cmp'),cv=document.getElementById('cmpCanvas'),vd=document.getElementById('cmpVideo'),bar=document.getElementById('cmpBar'),sl=document.getElementById('cmpL'),sr=document.getElementById('cmpR');
+  if(box&&cv&&vd){
+    const opts=STY.map((t,i)=>`<option value="${i}">${t[0]}</option>`).join('');
+    sl.innerHTML=opts;sr.innerHTML=opts;sl.value='0';sr.value='1';
+    let split=.5;const g=cv.getContext('2d');
+    const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);draw()};
+    const cell=(i)=>{const vw=vd.videoWidth/3,vh=vd.videoHeight/2;return[STY[i][1]*vw,STY[i][2]*vh,vw,vh]};
+    function draw(){
+      if(!vd.videoWidth){return}
+      const W=cv.width,H=cv.height,x=Math.round(W*split),a=cell(+sl.value),b=cell(+sr.value);
+      g.drawImage(vd,a[0],a[1],a[2],a[3],0,0,W,H);
+      g.save();g.beginPath();g.rect(x,0,W-x,H);g.clip();g.drawImage(vd,b[0],b[1],b[2],b[3],0,0,W,H);g.restore();
+    }
+    const set=v=>{split=Math.min(Math.max(v,0),1);bar.style.left=(split*100)+'%';bar.setAttribute('aria-valuenow',Math.round(split*100));draw()};
+    const loop=()=>{draw();vd.requestVideoFrameCallback?vd.requestVideoFrameCallback(loop):requestAnimationFrame(loop)};
+    vd.addEventListener('loadeddata',()=>{size();loop()},{once:true});
+    new ResizeObserver(size).observe(cv);
+    let drag=false;
+    const at=e=>{const r=cv.getBoundingClientRect();set((e.clientX-r.left)/r.width)};
+    box.addEventListener('pointerdown',e=>{if(e.target.closest('select'))return;drag=true;box.setPointerCapture(e.pointerId);at(e)});
+    box.addEventListener('pointermove',e=>{if(drag)at(e)});
+    box.addEventListener('pointerup',()=>{drag=false});box.addEventListener('pointercancel',()=>{drag=false});
+    bar.addEventListener('keydown',e=>{const k={ArrowLeft:-.05,ArrowRight:.05,Home:-1,End:1}[e.key];if(k!==undefined){e.preventDefault();set(split+k)}});
+    sl.addEventListener('change',draw);sr.addEventListener('change',draw);
+    const RMc=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(RMc){vd.addEventListener('loadeddata',draw)}else new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const p=vd.play();if(p)p.catch(()=>{})}else vd.pause()}),{threshold:.2}).observe(box);
+  }
+}
+
 // sample reel: play on screen, pause off screen, no autoplay if reduced motion
-document.querySelectorAll('.clip video').forEach(v=>{
+document.querySelectorAll('.clip video:not(#cmpVideo)').forEach(v=>{
   if(RM){v.controls=true;return}
   new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const p=v.play();if(p)p.catch(()=>{v.controls=true})}else v.pause()}),{threshold:.25}).observe(v);
 });
