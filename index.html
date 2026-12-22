@@ -38,16 +38,18 @@ p{margin:0}
 nav{position:fixed;top:12px;left:0;right:0;z-index:20}
 nav .bar{max-width:1240px;margin:0 auto;padding:0 12px}
 nav .in{display:flex;align-items:center;gap:22px;background:rgba(4,20,42,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:6px;padding:10px 12px 10px 16px}
-.mark{display:flex;align-items:baseline;gap:8px;text-decoration:none;font:800 21px/1 var(--disp);font-stretch:125%;letter-spacing:-.02em}
+.mark{display:flex;align-items:baseline;gap:8px;flex:none;white-space:nowrap;text-decoration:none;font:800 21px/1 var(--disp);font-stretch:125%;letter-spacing:-.02em}
 .mark i{display:inline-block;width:14px;height:5px;background:var(--org);margin:0 3px 4px;font-style:normal}
 .mark small{font:500 11px var(--mono);color:var(--mute);letter-spacing:0}
-.links{display:flex;gap:22px;margin-left:auto}
-.links a{font:500 13px var(--mono);text-decoration:none;color:var(--ink);opacity:.8;padding:10px 0}
+.links{display:flex;gap:18px;margin-left:auto;flex:none}
+.links a{font:500 13px var(--mono);text-decoration:none;color:var(--ink);opacity:.8;padding:10px 0;white-space:nowrap}
+.links .mo{display:none}
 .links a:hover{opacity:1;color:var(--org)}
-nav .btn{min-height:40px}
+nav .btn{min-height:40px;flex:none;white-space:nowrap}
 .menu{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);font:500 13px var(--mono);height:40px;padding:0 14px;border-radius:4px;cursor:pointer}
-@media(max-width:900px){.links{display:none;position:absolute;top:66px;left:12px;right:12px;flex-direction:column;gap:0;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:8px 18px}
-.links.open{display:flex}.links a{padding:14px 0;border-bottom:1px solid var(--line)}.menu{display:block}nav .btn{display:none}}
+@media(max-width:1200px){.links{display:none;position:absolute;top:66px;left:12px;right:12px;flex-direction:column;gap:0;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:8px 18px}
+.links.open{display:flex}.links a{padding:14px 0;border-bottom:1px solid var(--line)}.links .mo{display:block}.menu{display:block}}
+@media(max-width:900px){nav .btn{display:none}}
 
 /* hero */
 .hero{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:20px;max-width:1240px;margin:0 auto;padding:110px 20px 40px}
@@ -268,7 +270,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line)}
     <a href="#streams">Data streams</a>
     <a href="#different">Why Databox</a>
     <a href="#capture">Custom capture</a>
-    <a href="#order">Order</a>
+    <a class="mo" href="#order">Order</a>
     <a href="#uses">Uses</a>
     <a href="#studio">The studio</a>
     <a href="#contact">Contact</a>
