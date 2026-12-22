@@ -162,6 +162,13 @@ const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 const stage=$('stage'), main=$('main'), ctx=main.getContext('2d'), vid=$('vid');
 const poster=new Image(); poster.src='../media/multiview-poster.jpg';
+/* phones and tablets get the light path: the smaller grid video, one video read per frame, slower thumbnails */
+const LITE=matchMedia('(pointer:coarse)').matches||Math.min(screen.width,screen.height)<800||!!(navigator.connection&&navigator.connection.saveData);
+/* the video is copied into this canvas once per frame, and every view is cut from the copy.
+   Cutting 16 thumbnails and the main view straight from the video meant 17 video reads a frame,
+   which is what overloaded phone browsers. */
+const fc=document.createElement('canvas'), fx=fc.getContext('2d');
+let thumbTick=0;
 let src=poster, cam=0, prevCam=0, fadeT=1, grid=false, tour=!RM, tourAt=0, loaded=false, wantPlay=false, userPaused=false, scrubbing=false;
 
 /* thumbnails */
@@ -190,16 +197,23 @@ function drawDial(){
 
 function cell(i){return [ (i%COLS)*CW, Math.floor(i/COLS)*CH ];}
 function sizeCanvas(){
-  const r=stage.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2);
+  const r=stage.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,LITE?1.5:2);
   const w=Math.round(r.width*d), h=Math.round(r.height*d);
   if(main.width!==w||main.height!==h){main.width=w; main.height=h;}
 }
 function ready(){return src===poster ? poster.complete&&poster.naturalWidth>0 : vid.readyState>=2;}
-function scale(){return src===poster ? poster.naturalWidth/(CW*COLS) : vid.videoWidth/(CW*COLS);}
-function blit(g,i,x,y,w,h){const [sx,sy]=cell(i),k=scale(); g.drawImage(src,sx*k,sy*k,CW*k,CH*k,x,y,w,h);}
+let img=poster;
+function grab(){
+  if(src===poster){ img=poster; return; }
+  if(fc.width!==vid.videoWidth){ fc.width=vid.videoWidth; fc.height=vid.videoHeight; }
+  fx.drawImage(vid,0,0); img=fc;
+}
+function scale(){return (img===poster?poster.naturalWidth:fc.width)/(CW*COLS);}
+function blit(g,i,x,y,w,h){const [sx,sy]=cell(i),k=scale(); g.drawImage(img,sx*k,sy*k,CW*k,CH*k,x,y,w,h);}
 
-function draw(){
+function draw(fresh){
   if(!ready()) return;
+  if(fresh!==false||img===poster) grab();
   sizeCanvas();
   const W=main.width,H=main.height;
   ctx.fillStyle='#0b1d36'; ctx.fillRect(0,0,W,H);
@@ -216,7 +230,8 @@ function draw(){
     if(fadeT<1&&prevCam!==cam){ blit(ctx,prevCam,0,0,W,H); ctx.globalAlpha=fadeT; }
     blit(ctx,cam,0,0,W,H); ctx.globalAlpha=1;
   }
-  for(let i=0;i<N;i++) blit(thumbs[i].x,i,0,0,192,108);
+  /* thumbnails: every frame on a computer, about five times a second on a phone */
+  if(!LITE||vid.paused||(thumbTick++%6)===0) for(let i=0;i<N;i++) blit(thumbs[i].x,i,0,0,192,108);
   const t=src===poster?0:vid.currentTime, fr=Math.min(FRAMES-1,Math.round(t*FPS));
   $('frm').textContent=`frame ${fr} / ${FRAMES}`;
   $('time').textContent=`${t.toFixed(2)} s / 8.43 s`;
@@ -229,40 +244,42 @@ function setCam(i){
   $('camLbl').textContent='camera '+pad(i+1);
   thumbs.forEach((t,k)=>t.b.setAttribute('aria-pressed',k===i));
   main.setAttribute('aria-label','One take shown from camera '+(i+1));
-  drawDial(); draw();
+  drawDial(); if(!running) draw(false);
 }
 function setGrid(on){
   grid=on; $('gridBtn').setAttribute('aria-pressed',on);
   $('camLbl').textContent=on?'all 16 cameras':'camera '+pad(cam+1);
   if(on) stopTour();
-  drawDial(); draw();
+  drawDial(); if(!running) draw(false);
 }
 function stopTour(){tour=false; $('tour').setAttribute('aria-pressed',false);}
 
 /* deferred loading: fetch the video only when the component is near the screen */
 function load(){
   if(loaded) return; loaded=true;
-  const small=innerWidth<760||(navigator.connection&&navigator.connection.saveData);
-  vid.src=small?vid.dataset.srcSm:vid.dataset.src; vid.preload='auto'; vid.load();
+  vid.src=LITE?vid.dataset.srcSm:vid.dataset.src; vid.preload='auto'; vid.load();
   vid.addEventListener('progress',()=>{try{if(vid.buffered.length)$('load').style.transform=`scaleX(${vid.buffered.end(vid.buffered.length-1)/vid.duration})`;}catch(e){}});
   vid.addEventListener('canplaythrough',()=>{$('load').style.opacity=0;},{once:true});
   vid.addEventListener('loadeddata',()=>{src=vid; draw(); if(wantPlay) play();},{once:true});
 }
 function play(){wantPlay=true; load(); if(src===vid) vid.play().catch(()=>{$('big').hidden=false;});}
 function pause(){wantPlay=false; vid.pause();}
-vid.addEventListener('play',()=>{$('play').textContent='❚❚'; $('play').setAttribute('aria-label','Pause'); $('big').hidden=true; loop();});
-vid.addEventListener('pause',()=>{last=0; fadeT=1; $('play').textContent='▶'; $('play').setAttribute('aria-label','Play'); draw();});
-vid.addEventListener('seeked',draw);
+vid.addEventListener('play',()=>{$('play').textContent='❚❚'; $('play').setAttribute('aria-label','Pause'); $('big').hidden=true; start();});
+vid.addEventListener('pause',()=>{last=0; fadeT=1; running=false; gen++; $('play').textContent='▶'; $('play').setAttribute('aria-label','Play'); draw();});
+vid.addEventListener('seeked',()=>draw());
 
-let last=0;
-function loop(){
-  if(vid.paused) return;
+/* one drawing loop at a time: a pause and play used to leave the old loop waiting and start a second one */
+let last=0, running=false, gen=0;
+function start(){ if(running) return; running=true; last=0; const g=++gen; loop(g); }
+function loop(g){
+  if(g!==gen) return;
+  if(vid.paused){ running=false; return; }
   const now=performance.now(), dt=last?Math.min(100,now-last):16; last=now;
   if(fadeT<1) fadeT=Math.min(1,fadeT+dt/260);
   if(tour&&!grid){ tourAt+=dt; if(tourAt>2600){tourAt=0; setCam(cam+1);} }
   draw();
-  if(vid.requestVideoFrameCallback && fadeT>=1) vid.requestVideoFrameCallback(()=>loop());
-  else requestAnimationFrame(loop);
+  if(vid.requestVideoFrameCallback && fadeT>=1) vid.requestVideoFrameCallback(()=>loop(g));
+  else requestAnimationFrame(()=>loop(g));
 }
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{
@@ -315,7 +332,9 @@ document.addEventListener('keydown',e=>{
 if(!tour) $('tour').setAttribute('aria-pressed',false);
 if(RM){ $('hint').textContent='press play, then drag sideways to change angle'; }
 else $('big').hidden=true;
-poster.onload=draw; addEventListener('resize',draw);
+poster.onload=()=>draw();
+let rz=0; addEventListener('resize',()=>{ if(!rz) rz=requestAnimationFrame(()=>{rz=0; if(!running) draw(false);}); });
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&!vid.paused) pause(); });
 drawDial(); draw();
 }
 </script>
