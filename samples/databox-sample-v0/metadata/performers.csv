@@ -1,0 +1,3 @@
+performer_id,is_synthetic,sex,age_band,height_cm,weight_kg,arm_span_cm,leg_length_cm,dominant_side,skill_level,consent_on_file
+P900,true,F,25-34,162,55,160,79,right,certified yoga instructor,example only
+P901,true,M,35-44,176,74,178,86,right,regular practitioner,example only

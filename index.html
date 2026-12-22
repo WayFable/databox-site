@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Databox by MI-RA Labs</title>
-<meta name="claude:search" content="A website for Databox by MI-RA Labs, a made-to-order motion capture and multimodal dataset studio at IIT Mandi, India. Visitors browse the datasets, the eight data streams for Physical AI and the sample reel, and order a custom capture for AI video generation, animation or robotics through a request form.">
+<meta name="claude:search" content="A website for Databox by MI-RA Labs, a made-to-order motion capture and multimodal dataset studio at IIT Mandi, India. Visitors browse the datasets, the eight data streams for Physical AI, the sample reel and a 3D motion viewer for sample takes, and order a custom capture for AI video generation, animation or robotics through a request form.">
 <meta name="description" content="Databox by MI-RA Labs records custom motion capture and multimodal datasets to order, for AI video generation, animation, robotics and Physical AI, at IIT Mandi, India.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Databox by MI-RA Labs","description":"Custom, made-to-order motion capture and multimodal datasets for AI video generation, animation, robotics and Physical AI.","email":"mira@ihubiitmandi.in","parentOrganization":{"@type":"Organization","name":"MI-RA Labs, IIT Mandi iHub and HCi Foundation"},"address":{"@type":"PostalAddress","streetAddress":"North Campus, VPO Kamand","addressLocality":"Mandi","addressRegion":"Himachal Pradesh","postalCode":"175075","addressCountry":"IN"},"makesOffer":{"@type":"Offer","itemOffered":{"@type":"Service","name":"Custom motion capture to order","serviceType":"Motion capture and dataset creation"}}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,6 +118,9 @@ section{padding:110px 0}
 .reel .pairlbl{display:flex;align-items:center;gap:10px;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#30455f}
 .reel .pairlbl:after{content:"";flex:1;height:1px;background:#c9d6e6}
 @media(max-width:800px){.sample .intro,.reel .r1,.reel .r2{grid-template-columns:minmax(0,1fr)}}
+.vwcta{margin-top:28px;padding-top:24px;border-top:1px solid #d9e0ea;display:flex;flex-wrap:wrap;gap:18px 30px;align-items:end;justify-content:space-between}
+.vwcta h3{margin-top:10px}
+.vwcta p{color:#30455f;max-width:640px;margin-top:10px}
 
 /* custom capture */
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s;margin-top:10px}
@@ -261,6 +264,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line)}
   <a class="mark" href="#top" aria-label="Databox by MI-RA Labs home">Databox <small>by MI-RA Labs</small></a>
   <div class="links" id="links">
     <a href="#databox">Datasets</a>
+    <a href="viewer/">Motion viewer</a>
     <a href="#streams">Data streams</a>
     <a href="#different">Why Databox</a>
     <a href="#capture">Custom capture</a>
@@ -353,6 +357,14 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line)}
         <div class="row r3">
           <figure class="clip" style="--ar:16/9"><video src="media/yoga-styles.mp4" poster="media/yoga-styles.jpg" muted loop playsinline preload="metadata" aria-label="Tree pose shown as a skeleton, a realistic performer and a 3D animated character"></video><span class="tag">03 · restyle</span><figcaption><span>Tree pose, retargeted</span><span>skeleton · realistic · 3D animated · AI-generated styles</span></figcaption></figure>
         </div>
+      </div>
+      <div class="vwcta">
+        <div>
+          <span class="lbl">/ open a take in 3D</span>
+          <h3>Play the sample takes in the motion viewer</h3>
+          <p>Turn the figure, loop a labelled phase, follow joint angles and balance, and record a pose clip for video models. The two takes there now are synthetic, made by a script to show what a delivery looks like.</p>
+        </div>
+        <a class="btn" href="viewer/" style="color:#0b57a2;border-color:#0b57a2">open the motion viewer</a>
       </div>
     </div>
   </div>
@@ -486,7 +498,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line)}
   <div class="wrap">
     <div class="fgrid">
       <div><a class="mark" href="#top" style="padding:0">Databox <small>by MI-RA Labs</small></a><p>A dataset initiative of MI-RA Labs (Multimodal Intelligence for Real-World Applications). IIT Mandi iHub and HCi Foundation, North Campus, VPO Kamand, District Mandi, Himachal Pradesh 175075, India.</p></div>
-      <div><h4>/ explore</h4><a href="#databox">Datasets</a><a href="#different">Why Databox</a><a href="#studio">The studio</a></div>
+      <div><h4>/ explore</h4><a href="#databox">Datasets</a><a href="viewer/">Motion viewer</a><a href="#different">Why Databox</a><a href="#studio">The studio</a></div>
       <div><h4>/ work with us</h4><a href="#capture">Custom capture</a><a href="#order">Order a capture</a><a href="#capture">BookMyLab</a><a href="#contact">Contact</a></div>
       <div><h4>/ uses</h4><a href="#uses">Robotics</a><a href="#uses">Healthcare</a><a href="#uses">Media &amp; XR</a></div>
     </div>
