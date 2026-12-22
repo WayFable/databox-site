@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Databox motion viewer</title>
+<meta name="claude:search" content="A 3D motion capture viewer for Databox by MI-RA Labs. Visitors browse the yoga and bodyweight catalogue, filter and search it, and play sample takes on a stylised 3D figure or skeleton with timed labels as subtitles, loop ranges and camera views. Dark blue layout with orange accents, like a mocap clip browser or animation preview tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04142a;--bg2:#071f3f;--bg3:#0a2a52;--blue:#0b57a2;--blue2:#255699;--org:#fe6601;--ink:#eef3fa;--mute:#93a8c4;--line:rgba(160,190,230,.16);
+--disp:"Archivo",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--disp);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--org);outline-offset:2px}
+a{color:var(--org)}
+header{max-width:1600px;margin:0 auto;padding:18px 20px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px}
+.mark{display:flex;align-items:baseline;gap:8px;font:800 21px/1 var(--disp);font-stretch:125%;letter-spacing:-.02em}
+.mark i{display:inline-block;width:14px;height:5px;background:var(--org);margin:0 3px 4px}
+.mark small{font:500 12px var(--mono);color:var(--mute);letter-spacing:0}
+h1{margin:0;font:700 32px/1.05 var(--disp);font-stretch:112%;text-transform:uppercase}
+.syn{flex:1 1 420px;margin:0;font-size:14.5px;color:#c9d6e8;border-left:3px solid var(--org);padding:4px 0 4px 12px}
+.syn b{color:var(--org)}
+main{max-width:1600px;margin:0 auto;padding:8px 20px 28px;display:grid;gap:18px;grid-template-columns:300px minmax(0,1fr) 330px;grid-template-areas:"list view info"}
+@media(max-width:1240px){main{grid-template-columns:290px minmax(0,1fr);grid-template-areas:"list view" "list info"}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:"view" "info" "list"}}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:6px}
+#list{grid-area:list;padding:14px;display:grid;gap:10px;align-content:start}
+#view{grid-area:view;display:grid;gap:10px;align-content:start}
+#info{grid-area:info;padding:16px;display:grid;gap:14px;align-content:start}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+input[type=search],select{width:100%;min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 10px;font-size:16px}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fl label:last-child{grid-column:1/-1}
+.count{font-size:13px;color:var(--mute);margin:0}
+#rows{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.row{width:100%;text-align:left;display:grid;gap:1px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:9px 11px;cursor:pointer;min-height:44px}
+.row:hover{border-color:var(--blue2)}
+.row[aria-current=true]{border-color:var(--org);background:var(--bg3)}
+.row .nm{font-weight:600}
+.row .sk{font-size:13.5px;color:#c9d6e8}
+.row .meta{font:12.5px var(--mono);color:var(--mute)}
+.bdg{justify-self:start;margin-top:4px;font-size:12px;padding:2px 7px;border-radius:3px;background:rgba(147,168,196,.14);color:var(--mute)}
+.bdg.s{background:rgba(254,102,1,.16);color:#ffb27f}
+.bdg.p{background:rgba(11,87,162,.35);color:#b9d3f3}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.btn{min-height:40px;min-width:40px;padding:0 12px;background:var(--bg3);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--blue2)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn[aria-pressed=true]{border-color:var(--org);color:#ffb27f}
+.btn.pr{background:var(--org);border-color:var(--org);color:#04142a;font-weight:700;min-width:64px}
+#stage{position:relative;height:clamp(360px,62vh,640px);border-radius:6px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.hud{position:absolute;top:10px;left:12px;font:12.5px/1.5 var(--mono);color:var(--mute);pointer-events:none;text-shadow:0 1px 2px #000}
+.hud b{color:var(--ink);font-weight:500}
+.tag{position:absolute;top:10px;right:12px;font:600 12px var(--mono);color:#04142a;background:var(--org);padding:4px 8px;border-radius:3px}
+.tag[hidden]{display:none}
+.views{position:absolute;right:10px;bottom:10px;display:flex;gap:4px}
+.views .btn{min-height:34px;min-width:34px;padding:0 8px;font-size:13px;background:rgba(7,31,63,.85)}
+#sub{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);width:min(90%,640px);text-align:center;pointer-events:none}
+#sub .a{display:inline-block;font:700 22px/1.2 var(--disp);font-stretch:110%;background:rgba(4,20,42,.78);padding:4px 12px;border-radius:4px}
+#sub .b{margin-top:6px;font-size:14.5px;color:#dbe5f2;text-shadow:0 1px 3px #000}
+#msg{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:rgba(4,20,42,.7);text-align:center}
+#msg[hidden]{display:none}
+#msg div{max-width:440px;display:grid;gap:8px}
+#msg b{font-size:20px}
+#msg p{margin:0;color:#c9d6e8}
+.tl{padding:12px 14px;display:grid;gap:8px}
+#bands{position:relative;display:grid;gap:3px}
+.br{position:relative;height:24px}
+.br.sub{height:14px}
+.band{position:absolute;top:0;bottom:0;border:0;border-radius:3px;background:rgba(11,87,162,.55);color:var(--ink);font-size:12px;overflow:hidden;white-space:nowrap;padding:0 6px;cursor:pointer;text-align:left}
+.sub .band{background:rgba(37,86,153,.4);font-size:10.5px;padding:0 4px}
+.band:hover{background:rgba(37,86,153,.9)}
+.band[aria-pressed=true]{background:rgba(254,102,1,.45)}
+#ab{position:absolute;top:0;bottom:0;border:1px dashed var(--org);border-radius:3px;pointer-events:none}
+#ab[hidden]{display:none}
+#head{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--org);pointer-events:none}
+#scrub{width:100%;height:28px;accent-color:var(--org);margin:0;cursor:pointer}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#time{font:13px var(--mono);color:var(--mute);margin-right:auto}
+.ctl select{width:auto;min-height:40px;font-size:14px}
+.opts{padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px}
+.opts label{display:flex;align-items:center;gap:6px;min-height:36px;cursor:pointer}
+.opts input[type=checkbox]{width:18px;height:18px;accent-color:var(--org)}
+.opts input[type=range]{width:110px;accent-color:var(--org)}
+.opts .k{color:var(--mute);font-size:13px}
+#info h2{margin:0;font:700 26px/1.1 var(--disp);font-stretch:108%}
+#info .sk{color:#c9d6e8;margin-top:2px}
+#info h3{margin:0;font-size:15px;font-weight:700}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+dt{color:var(--mute)}
+dd{margin:0}
+.segs{display:grid;gap:4px}
+.seg{display:flex;align-items:center;gap:6px;font-size:14px}
+.seg span{flex:1}
+.seg .btn{min-height:32px;font-size:12.5px;padding:0 8px}
+.desc p{margin:4px 0 0;font-size:14.5px;color:#dbe5f2}
+.desc p b{color:var(--mute);font-weight:500}
+.note{font-size:13.5px;color:#ffb27f;background:rgba(254,102,1,.1);border-radius:4px;padding:8px 10px;margin:0}
+.files{margin:0;padding-left:18px;font:12px/1.6 var(--mono);color:var(--mute);overflow-wrap:anywhere}
+.keys{font-size:13px;color:var(--mute);margin:0}
+.tool{padding:12px 14px;display:grid;gap:10px}
+.th{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.th h3{margin:0;font-size:15px}
+.k{color:var(--mute);font-size:13px}
+#chart{width:100%;height:170px;display:block}
+.ck{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px}
+.ck label{display:flex;align-items:center;gap:6px;min-height:32px;cursor:pointer}
+.ck input{width:16px;height:16px;accent-color:var(--org)}
+.ck i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.ck b{font:500 12.5px var(--mono);color:var(--ink)}
+.tool .ctl{align-items:end}
+.tool label.f select{min-height:40px;font-size:14px}
+.home{font:500 13px var(--mono);color:var(--mute);text-decoration:none;margin-left:auto}
+.home:hover{color:var(--org)}
+footer{max-width:1600px;margin:0 auto;padding:0 20px 30px;font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+  <div class="mark">Databox <small>by MI-RA Labs</small></div>
+  <h1>Motion viewer</h1>
+  <a class="home" id="home" href="../">← Databox home</a>
+  <p class="syn" id="synNote"><b>Synthetic samples.</b> The takes marked synthetic were made by a script to show what a Databox delivery looks like. They are not motion capture, and their performers are fictional.</p>
+</header>
+<main>
+  <aside id="list" class="panel" aria-label="Motion catalogue">
+    <label class="f">Search<input id="q" type="search" placeholder="Name, Sanskrit name or ID" autocomplete="off"></label>
+    <div class="fl">
+      <label class="f">Type<select id="ty"></select></label>
+      <label class="f">Group<select id="gr"></select></label>
+      <label class="f">Show<select id="st"><option value="all">All motions</option><option value="sample">Playable samples</option><option value="pilot">In the pilot</option></select></label>
+    </div>
+    <p class="count" id="count">Loading the catalogue…</p>
+    <ul id="rows"></ul>
+    <div class="pager"><button class="btn" id="prev" aria-label="Previous page">‹</button><span id="pg"></span><button class="btn" id="next" aria-label="Next page">›</button></div>
+  </aside>
+
+  <section id="view" aria-label="Player">
+    <div id="stage">
+      <div class="hud" id="hud"></div>
+      <span class="tag" id="tag" hidden>SYNTHETIC SAMPLE</span>
+      <div id="sub"></div>
+      <div class="views" role="group" aria-label="Camera">
+        <button class="btn" data-v="front">Front</button><button class="btn" data-v="side">Side</button><button class="btn" data-v="back">Back</button><button class="btn" data-v="top">Top</button><button class="btn" data-v="q">3/4</button>
+      </div>
+      <div id="msg"><div><b>Loading the viewer…</b><p>It needs an internet connection the first time, to fetch the 3D library.</p></div></div>
+    </div>
+    <div class="panel tl">
+      <div id="bands"><div id="ab" hidden></div><div id="head"></div></div>
+      <input id="scrub" type="range" min="0" max="1" step="0.001" value="0" aria-label="Time">
+      <div class="ctl">
+        <button class="btn" id="start" aria-label="Go to start">⏮</button>
+        <button class="btn" id="back" aria-label="Back one frame">‹</button>
+        <button class="btn pr" id="play">Play</button>
+        <button class="btn" id="fwd" aria-label="Forward one frame">›</button>
+        <span id="time">0.00 / 0.00 s</span>
+        <select id="spd" aria-label="Speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+        <select id="loop" aria-label="Loop"></select>
+        <button class="btn" id="setA" title="Set loop start at the current time">A</button>
+        <button class="btn" id="setB" title="Set loop end at the current time">B</button>
+      </div>
+    </div>
+    <div class="panel opts">
+      <label><input type="checkbox" id="body" checked> Figure</label>
+      <label><input type="checkbox" id="skel"> Skeleton</label>
+      <label id="meshL" hidden><input type="checkbox" id="mesh" checked> File's own model</label>
+      <label><span class="k">Look</span><select id="style" aria-label="Figure look"><option value="solid">Mannequin</option><option value="wire">Wireframe</option><option value="silhouette">Silhouette</option></select></label>
+      <label><span class="k">Opacity</span><input type="range" id="op" min="0.15" max="1" step="0.05" value="1" aria-label="Figure opacity"></label>
+      <label><input type="checkbox" id="subs" checked> Labels</label>
+      <label><input type="checkbox" id="trails"> Motion trails</label>
+      <label><input type="checkbox" id="ghosts"> Ghost poses</label>
+      <label><input type="checkbox" id="com"> Balance and contact</label>
+      <label><input type="checkbox" id="inplace"> Move in place</label>
+      <label><input type="checkbox" id="mirror"> Mirror</label>
+      <label><input type="checkbox" id="follow"> Follow camera</label>
+      <label><span class="k">Light</span><input type="range" id="li" min="0" max="4" step="0.1" value="2.2" aria-label="Light strength"></label>
+      <label><span class="k">Angle</span><input type="range" id="la" min="0" max="360" step="5" value="35" aria-label="Light angle"></label>
+    </div>
+    <div class="panel tool">
+      <div class="th"><h3>Joint angles</h3><span class="k">Worked out from the file, frame by frame. Shaded bands are the labelled phases.</span></div>
+      <canvas id="chart" aria-label="Joint angles over the take"></canvas>
+      <div class="ck" id="chartKeys"></div>
+    </div>
+    <div class="panel tool">
+      <div class="th"><h3>Creator tools</h3><span class="k">Make a pose still or a driving clip for video models such as Kling Motion Control.</span></div>
+      <div class="ctl">
+        <label class="f">Background<select id="bg"><option value="studio">Studio</option><option value="green">Green screen</option><option value="black">Black</option><option value="white">White</option></select></label>
+        <label class="f">Framing<select id="frame"><option value="">Keep my camera</option><option value="full">Full body, front</option><option value="half">Upper body, front</option><option value="wide">Wide, front</option></select></label>
+        <button class="btn" id="still">Save still</button>
+        <button class="btn pr" id="rec">Record clip</button>
+        <button class="btn" id="share">Copy link</button>
+      </div>
+      <p class="keys" id="cnote">A clip records the current loop range, or the whole take, in real time.</p>
+    </div>
+    <p class="keys">Keys: Space plays or pauses, ← and → step one frame (with Shift, one second), Home goes to the start. Drag to orbit, scroll or pinch to zoom.</p>
+  </section>
+
+  <aside id="info" class="panel" aria-live="polite"></aside>
+</main>
+<footer>Databox by MI-RA Labs, IIT Mandi iHub and HCi Foundation. 3D drawing by Three.js.</footer>
+<script>try{if(window.self!==window.top)document.getElementById('home').hidden=true}catch(e){document.getElementById('home').hidden=true}</script>
+<script src="data.js"></script>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

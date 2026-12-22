@@ -1,0 +1,4 @@
+is_synthetic,session_date,slate,take_id,start_timecode,end_timecode,operator,floor_coach,keep,notes
+true,,001,SYNTH_DBX-YG-009_R_P900_T01,10:24:05:00,10:24:18:00,OP1,FC1,yes,Clean hold; slight sway as planned
+true,,002,SYNTH_DBX-YG-009_R_P900_T02,10:24:40:00,10:24:52:00,OP1,FC1,no,Foot slipped off thigh at 6 s; retake
+true,,014,SYNTH_DBX-EX-001_NA_P901_T01,13:52:10:00,13:52:20:00,OP1,FC1,yes,Three reps for the sample; real takes are 8 reps

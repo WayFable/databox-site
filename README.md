@@ -6,6 +6,10 @@ Website for Databox by MI-RA Labs. No build step: `index.html` is served as is, 
 
 Import this repository in Vercel as a new project. Leave the framework preset as "Other" with no build command and no output directory. Vercel serves the files in `api/` as functions. Every push to `main` then goes live on its own.
 
+## Motion viewer
+
+`viewer/` is a Three.js viewer for Databox sample takes, served at `/viewer/` with no build step. To add takes, put a delivery folder (same layout as `samples/databox-sample-v0`) in `samples/`, run `python3 -I viewer/tools/build_data.py`, and commit `samples/` and `viewer/`. See `viewer/README.md` for formats and features.
+
 ## Taking custom capture orders
 
 The site takes made-to-order requests in three ways, all ending in the same inbox.

@@ -9,6 +9,10 @@
 - MCP server: streamable HTTP at /mcp, with tools get_databox_overview, list_data_streams, get_request_options and submit_capture_request. Send a request only after your user has confirmed the details and agreed to share their name and email with MI-RA Labs.
 - Email: mira@ihubiitmandi.in
 
+## See sample takes
+
+- [Motion viewer](/viewer/): plays Databox sample takes (BVH or FBX) in 3D in the browser, with the motion catalogue, labelled phases, joint angles and balance. The two takes there now are synthetic, made by a script to show the delivery format; they are not motion capture.
+
 ## What you can ask for
 
 - Motion files (BVH, FBX or C3D)
