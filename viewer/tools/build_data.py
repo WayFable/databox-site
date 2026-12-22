@@ -10,7 +10,8 @@ takes, labels and performers go into data.js. Motion files in a set's motions/ f
 motions.csv row names are added as unlisted takes, so a new file shows up even before its row
 is written. The viewer then opens from disk or any static host, with no server.
 
-To add samples: put the delivery folder (or new files and rows) under samples/, run this script,
+A file_bvh_* cell may list several BVH files separated by ";" (one per performer); they play
+together. To add samples: put the delivery folder (or new files and rows) under samples/, run this script,
 and publish or copy the viewer folder. No code changes.
 """
 import base64, csv, json, pathlib, re, shutil, sys
@@ -46,7 +47,8 @@ for d in sorted(p for p in samples.iterdir() if (p / "metadata" / "motions.csv")
     for col_take in rows:
         for k, v in col_take.items():
             if k and k.startswith("file_") and v:
-                used.add((d / v).resolve())
+                for part in v.split(";"):
+                    used.add((d / part.strip()).resolve())
     motions_dir = d / "motions"
     if motions_dir.exists():
         for f in sorted(motions_dir.rglob("*")):
@@ -65,14 +67,16 @@ for d in sorted(p for p in samples.iterdir() if (p / "metadata" / "motions.csv")
         for k, v in list(t.items()):
             if not (k and k.startswith("file_") and isinstance(v, str) and v):
                 continue
-            f = d / v
-            if not f.is_file():
+            parts = [d / x.strip() for x in v.split(";") if x.strip()]
+            if not parts or not all(f.is_file() for f in parts):
                 continue
+            f = parts[0]
             if k.startswith("file_bvh"):
                 tag = k[len("file_bvh"):].strip("_") or "file"
                 sid = "bvh" + tag
                 label = "BVH " + (tag + " fps" if tag.isdigit() else tag)
-                payload = f.read_text(encoding="utf-8", errors="replace")
+                texts = [x.read_text(encoding="utf-8", errors="replace") for x in parts]
+                payload = texts[0] if len(texts) == 1 else texts  # several performers: one BVH each
                 fmt = "bvh"
             elif k == "file_fbx":
                 sid, label, fmt = "fbx", "FBX", "fbx"
@@ -84,7 +88,7 @@ for d in sorted(p for p in samples.iterdir() if (p / "metadata" / "motions.csv")
                 "(window.DATABOX_MOTION=window.DATABOX_MOTION||{})[" + json.dumps(key) + "]=" + json.dumps(payload) + ";\n",
                 encoding="utf-8")
             sources.append({"id": sid, "label": label, "format": fmt, "key": key, "file": v,
-                            "bytes": f.stat().st_size})
+                            "bytes": sum(x.stat().st_size for x in parts)})
         sources.sort(key=lambda s: (s["format"] != "bvh", -int(re.sub(r"\D", "", s["id"]) or 0)))
         t["sources"] = sources
         takes.append(t)

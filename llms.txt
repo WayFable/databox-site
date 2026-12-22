@@ -11,7 +11,7 @@
 
 ## See sample takes
 
-- [Motion viewer](/viewer/): plays Databox sample takes (BVH or FBX) in 3D in the browser, with the motion catalogue, labelled phases, joint angles and balance. The two takes there now are synthetic, made by a script to show the delivery format; they are not motion capture.
+- [Motion viewer](/viewer/): plays Databox motion capture in 3D in the browser: seven OptiTrack takes recorded at the MI-RA Labs studio, in BVH and FBX, with joint angles and balance. Take names are working titles.
 
 ## What you can ask for
 

@@ -135,7 +135,7 @@ function parseBVH(txt) {
       if (j.end) { v.fromArray(j.end).applyQuaternion(wq[k]).add(wp[k]); v.toArray(P, (f * np + endOf[k]) * 3); }
     }
   }
-  return { fmt: 'BVH', names, parents, frames, ft, P, joints: joints.length };
+  return { fmt: 'BVH', names, parents, frames, ft, P, joints: joints.length, people: 1 };
 }
 
 async function parseFBX(b64) {
@@ -166,9 +166,18 @@ async function parseFBX(b64) {
     nodes.forEach((n, k) => n.getWorldPosition(v).toArray(P, (f * np + k) * 3));
   }
   let hasMesh = false;
-  obj.traverse(o => { if (o.isMesh) { hasMesh = true; o.castShadow = true; o.frustumCulled = false;
-    o.material = new THREE.MeshStandardMaterial({ color: '#c9d6e8', roughness: .55 }); } });
-  return { fmt: 'FBX', names, parents, frames, ft, P, joints: np, holder, mixer, clipDur: clip.duration, hasMesh };
+  obj.traverse(o => { if (o.isMesh) { hasMesh = true; o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; o.material = bodyMat; } });
+  return { fmt: 'FBX', names, parents, frames, ft, P, joints: np, holder, mixer, clipDur: clip.duration, hasMesh, people: parents.filter(p => p < 0).length };
+}
+
+// Several performers in one take: one BVH each, played together as one multi-root skeleton.
+function mergeBVH(list) {
+  const ms = list.map(parseBVH), frames = Math.min(...ms.map(m => m.frames)), ft = ms[0].ft;
+  const names = [], parents = [], tags = 'ABCDEFGH';
+  ms.forEach((m, k) => { const o = names.length; m.names.forEach((n, i) => { names.push(tags[k] + ':' + n); parents.push(m.parents[i] < 0 ? -1 : m.parents[i] + o); }); });
+  const np = names.length, P = new Float32Array(frames * np * 3);
+  for (let f = 0; f < frames; f++) { let o = 0; for (const m of ms) { const n = m.names.length * 3; P.set(m.P.subarray(f * n, f * n + n), (f * np * 3) + o); o += n; } }
+  return { fmt: 'BVH', names, parents, frames, ft, P, joints: ms.reduce((a, m) => a + m.joints, 0), people: ms.length };
 }
 
 // Scale to metres, turn Z-up files to Y-up and put the lowest point on the floor.
@@ -179,9 +188,17 @@ function normalise(m) {
     return hi.map((h, a) => h - lo[a]); };
   const e0 = ext(0);
   const zUp = e0[2] > 1.6 * e0[1] && e0[2] > e0[0];
-  const tall = zUp ? e0[2] : e0[1];
-  const scale = tall > 250 ? 0.001 : tall > 25 ? 0.01 : tall > 8 ? 0.0254 : 1;
-  m.units = scale === 0.001 ? 'mm' : scale === 0.01 ? 'cm' : scale === 0.0254 ? 'inches' : 'm';
+  const tall = Math.max(...e0); // longest side, so a crouched or lying first frame still reads right
+  let scale = tall > 250 ? 0.001 : tall > 25 ? 0.01 : tall > 8 ? 0.0254 : 1;
+  // Some FBX exports (seen in OptiTrack Motive files) come out at twice human size: bring them back.
+  if (m.fmt === 'FBX') {
+    const find = re => m.names.findIndex(n => re.test(roleOf(n).part) && roleOf(n).side === 'L');
+    const a = find(/^(upleg|thigh|upperleg)$/), b = find(/^(leg|shin|knee|lowerleg|calf)$/), c = find(/^(foot|ankle)$/);
+    const d = (i, j) => Math.hypot(P[i * 3] - P[j * 3], P[i * 3 + 1] - P[j * 3 + 1], P[i * 3 + 2] - P[j * 3 + 2]);
+    const leg = a >= 0 && b >= 0 && c >= 0 ? (d(a, b) + d(b, c)) * scale : 0;
+    if (leg > 1.3 && leg < 2.6) { scale *= 0.5; m.halved = true; } // leg bones twice human length
+  }
+  m.units = m.halved ? 'm, halved to human size' : scale === 0.001 ? 'mm' : scale === 0.01 ? 'cm' : scale === 0.0254 ? 'inches' : 'm';
   m.zUp = zUp;
   for (let k = 0; k < P.length; k += 3) {
     let x = P[k], y = P[k + 1], z = P[k + 2];
@@ -249,11 +266,11 @@ const BG = { studio: '#04142a', light: '#eef1f5', green: '#00b140', black: '#000
 
 const figure = new THREE.Group(), skel = new THREE.Group(), extras = new THREE.Group();
 scene.add(figure, skel, extras);
-const bodyMat = new THREE.MeshStandardMaterial({ color: '#c9d6e8', roughness: .55, metalness: .05 });
+const bodyMat = new THREE.MeshPhysicalMaterial({ color: '#e6ebf2', roughness: .48, metalness: 0, sheen: .6, sheenRoughness: .5, sheenColor: new THREE.Color('#ffffff'), clearcoat: .08 });
 const stickMat = new THREE.MeshBasicMaterial({ color: '#eef3fa', depthTest: false, transparent: true, opacity: .9 });
 const dotMat = new THREE.MeshBasicMaterial({ color: '#fe6601', depthTest: false });
 const UP = new THREE.Vector3(0, 1, 0), va = new THREE.Vector3(), vb = new THREE.Vector3(), vd = new THREE.Vector3();
-let cur = null, pts = null, segs = [], dots = [], rootPrev = null;
+let cur = null, pts = null, segs = [], dots = [], balls = [], rootPrev = null;
 
 function clearGroup(g) { while (g.children.length) { const c = g.children.pop(); c.traverse(o => { o.geometry?.dispose?.(); }); } }
 function buildRig(m) {
@@ -261,7 +278,7 @@ function buildRig(m) {
   pts = new Float32Array(m.names.length * 3); m.at(0, pts);
   const s = Math.min(Math.max(m.height / 1.75, 0.4), 1.4);
   const kids = m.names.map(() => 0); m.parents.forEach(p => { if (p >= 0) kids[p]++; });
-  segs = []; dots = []; const headDone = new Set();
+  segs = []; dots = []; balls = []; const headDone = new Set(), jointR = [];
   m.parents.forEach((p, i) => {
     if (p < 0) return;
     va.fromArray(pts, p * 3); vb.fromArray(pts, i * 3); const len = va.distanceTo(vb);
@@ -271,8 +288,10 @@ function buildRig(m) {
     if (k === 'head' && headDone.has(p)) mesh = null;
     else if (k === 'head') (headDone.add(p), mesh = new THREE.Mesh(new THREE.SphereGeometry(Math.max(0.1 * s, Math.min(len * 0.55, 0.13 * s)), 20, 14), bodyMat));
     else if (k === 'face') mesh = null;
-    else { const r = RADIUS[k] ? RADIUS[k] * s : Math.min(Math.max(len * 0.15, 0.01 * s), 0.06 * s);
-      mesh = new THREE.Mesh(new THREE.CapsuleGeometry(Math.min(r, len * 0.9), len, 4, 12), bodyMat); }
+    else { let r = RADIUS[k] ? RADIUS[k] * s : Math.min(Math.max(len * 0.15, 0.01 * s), 0.06 * s); r = Math.min(r, len * 0.9);
+      // tapered limb: wide at the parent joint, narrower at the child, closed by joint spheres
+      mesh = new THREE.Mesh(new THREE.CylinderGeometry(r * (k === 'trunk' ? 0.95 : 0.78), r, len, 18, 1, true), bodyMat);
+      jointR[p] = Math.max(jointR[p] || 0, r); jointR[i] = Math.max(jointR[i] || 0, r * (k === 'trunk' ? 0.95 : 0.78)); }
     if (mesh) { mesh.castShadow = true; figure.add(mesh); }
     const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.0065 * s, 0.0065 * s, 1, 6), stickMat); stick.renderOrder = 10; skel.add(stick);
     segs.push({ a: p, b: i, mesh: mesh || new THREE.Object3D(), stick, kind: k });
@@ -281,6 +300,7 @@ function buildRig(m) {
     if (kindOf(nm) === 'head' && !kids[i]) { const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.1 * s, 20, 14), bodyMat); mesh.castShadow = true; figure.add(mesh); segs.push({ a: i, b: i, mesh, kind: 'head', solo: true }); }
     const d = new THREE.Mesh(new THREE.SphereGeometry((/ end$/.test(nm) ? 0.011 : 0.017) * s, 10, 8), dotMat); d.renderOrder = 11; skel.add(d); dots.push(d);
   });
+  jointR.forEach((r, i) => { if (!r) return; const b = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), bodyMat); b.castShadow = true; figure.add(b); balls.push([i, b]); });
   if (m.holder) scene.add(m.holder);
   buildExtras(m, s);
 }
@@ -294,6 +314,7 @@ function poseRig() {
     if (g.stick) { g.stick.position.copy(g.mesh.position); g.stick.quaternion.copy(g.mesh.quaternion); g.stick.scale.y = L; }
   }
   dots.forEach((d, i) => d.position.fromArray(pts, i * 3));
+  for (const [i, b] of balls) b.position.fromArray(pts, i * 3);
 }
 
 // ---------------------------------------------------------------- showcase layers: trails, ghosts, centre of mass, contacts
@@ -426,7 +447,12 @@ function drawChart() {
 function chartValues() { angleDefs.forEach(d => { const el = $('av-' + d.id); if (el) el.textContent = Math.round(d.f(pts)) + '°'; }); }
 
 // ---------------------------------------------------------------- camera, lights, background
-function rootXZ(p) { const r = Math.max(0, cur.parents.indexOf(-1)); return [p[r * 3], p[r * 3 + 2]]; }
+function rootXZ(p) {
+  let rs = cur.names.map((n, i) => /^(hips?|pelvis)$/.test(roleOf(n).part) ? i : -1).filter(i => i >= 0);
+  rs = rs.filter(i => !rs.includes(cur.parents[i])); // outermost hip node per performer
+  if (!rs.length) rs = [Math.max(0, cur.parents.indexOf(-1))];
+  let x = 0, z = 0; for (const r of rs) { x += p[r * 3]; z += p[r * 3 + 2]; } return [x / rs.length, z / rs.length];
+}
 function setView(v) {
   if (!cur) return;
   const [x, z] = rootXZ(pts), h = cur.height, d = h * 1.75 + 1.1, t = new THREE.Vector3(x, h * 0.5, z);
@@ -441,9 +467,10 @@ function setLight() {
 function setStyle() {
   const sil = S.style === 'silhouette';
   bodyMat.wireframe = S.style === 'wire';
-  bodyMat.color.set(sil ? (S.bg === 'black' || S.bg === 'studio' ? '#ffffff' : '#000000') : (S.bg === 'light' ? '#f4f6f9' : '#c9d6e8'));
+  bodyMat.color.set(sil ? (S.bg === 'black' || S.bg === 'studio' ? '#ffffff' : '#000000') : S.style === 'skin' ? '#c99a7a' : (S.bg === 'light' ? '#f4f6f9' : '#e6ebf2'));
+  bodyMat.sheen = sil ? 0 : .6;
   bodyMat.emissive.set(sil ? bodyMat.color : '#000000');
-  bodyMat.roughness = sil ? 1 : .55;
+  bodyMat.roughness = sil ? 1 : S.style === 'skin' ? .62 : .48;
   bodyMat.opacity = S.op; bodyMat.transparent = S.op < 1; bodyMat.depthWrite = S.op >= 1; bodyMat.needsUpdate = true;
 }
 function setBg() {
@@ -473,7 +500,7 @@ async function loadTake(take, srcId, keepView) {
     if (!(src.key in MOTION)) await loadScript('motions/' + encodeURIComponent(src.key) + '.js');
     if (my !== token) return;
     let m = loaded[src.key];
-    if (!m) { const raw = MOTION[src.key]; m = normalise(src.format === 'fbx' ? await parseFBX(raw) : parseBVH(raw)); loaded[src.key] = m; }
+    if (!m) { const raw = MOTION[src.key]; m = normalise(src.format === 'fbx' ? await parseFBX(raw) : Array.isArray(raw) ? mergeBVH(raw) : parseBVH(raw)); loaded[src.key] = m; }
     if (my !== token) return;
     if (cur?.holder && cur !== m) scene.remove(cur.holder);
     m.take = take; cur = m; S.take = take; S.src = src.id; tbuf = null; r0 = null;
@@ -498,7 +525,7 @@ function selectMotion(id, opts = {}) {
     renderInfo(); renderBands(); drawChart(); sync(); $('chartKeys').innerHTML = ''; return;
   }
   const take = tk.find(t => t.take_id === opts.take) || tk[0];
-  loadTake(take, opts.src || take.sources[0]?.id, !!opts.keep);
+  loadTake(take, opts.src || (take.sources.find(x => x.format === 'fbx') || take.sources[0])?.id, !!opts.keep);
 }
 
 // ---------------------------------------------------------------- details panel
@@ -508,6 +535,7 @@ function renderInfo() {
   const per = t?.performer, lab = t?.labels;
   const fact = (k, v) => v ? `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>` : '';
   let h = `<div><h2>${esc(r.name_en)}</h2>${r.name_sanskrit ? `<div class="sk">${esc(r.name_sanskrit)}</div>` : ''}</div>`;
+  if (t && String(t.is_synthetic).toLowerCase() === 'false') h += `<p class="keys">Recorded at the MI-RA Labs studio.</p>`;
   if (t && yes(t.is_synthetic)) h += `<p class="note">Synthetic sample, made by a script to show the delivery format. Not motion capture${per ? `; performer ${esc(t.performer_id)} is fictional` : ''}.</p>`;
   if (t && t.unlisted) h += `<p class="note">This file has no row in motions.csv yet, so its details are missing.</p>`;
   if (tk.length > 1) h += `<label class="f">Take<select id="takeSel">${tk.map(x => `<option value="${esc(x.take_id)}" ${x === t ? 'selected' : ''}>${esc(x.take_id)}</option>`).join('')}</select></label>`;
@@ -515,9 +543,9 @@ function renderInfo() {
   h += `<dl>${fact('Motion ID', r.motion_id)}${fact('Type', pretty(r.type))}${fact('Group', r.family_or_group)}`;
   if (t) {
     h += fact('Take', t.take_id) + fact('Side', t.side) + fact('Duration', cur.duration.toFixed(2) + ' s') +
-      fact('Frames', `${cur.frames} at ${Math.round(1 / cur.ft)} fps`) + fact('Skeleton', `${t.skeleton ? t.skeleton + ', ' : ''}${cur.joints} joints (${cur.fmt})`) +
+      fact('Frames', `${cur.frames} at ${Math.round(1 / cur.ft)} fps`) + fact('Skeleton', `${t.skeleton ? t.skeleton + ', ' : ''}${cur.joints} joints (${cur.fmt})`) + (cur.people > 1 ? fact('Performers', cur.people + ' in this take') : '') +
       fact('Units', cur.units + (cur.zUp ? ', Z up' : ', Y up') + (cur.units !== 'm' ? ', shown in metres' : '')) +
-      fact('Reps', t.rep_count) + fact('Level', pretty(t.difficulty)) + fact('Props', t.props) + fact('Form', pretty(t.form));
+      fact('Note', t.notes) + fact('Reps', t.rep_count) + fact('Level', pretty(t.difficulty)) + fact('Props', t.props) + fact('Form', pretty(t.form));
     if (per) h += fact('Performer', [t.performer_id, per.sex, per.age_band, per.height_cm && per.height_cm + ' cm', per.weight_kg && per.weight_kg + ' kg'].filter(Boolean).join(', ')) + fact('Skill', per.skill_level);
   } else h += fact('Sides', r.sides) + fact('Prop', r.prop) + fact('In the pilot', r.in_pilot) + fact('Takes planned', r.takes_per_side_planned && r.takes_per_side_planned + ' per side');
   h += '</dl>';
@@ -602,7 +630,7 @@ renderer.setAnimationLoop(now => {
     if (playing) advance(dt * S.spd);
     sample(S.t, pts); poseRig();
     if (cur.holder) { cur.holder.visible = S.mesh && cur.hasMesh && !S.mirror && !S.inplace; if (cur.holder.visible) cur.mixer.setTime(Math.min(S.t, cur.clipDur - 1e-4)); }
-    figure.visible = S.body; skel.visible = S.skel;
+    figure.visible = S.body && !(cur.holder && cur.holder.visible); skel.visible = S.skel;
     updateExtras();
     if (S.follow && rootPrev) { const [x, z] = rootXZ(pts), dx = x - rootPrev[0], dz = z - rootPrev[1]; camera.position.x += dx; camera.position.z += dz; controls.target.x += dx; controls.target.z += dz; rootPrev = [x, z]; setLight(); }
     else if (rootPrev) rootPrev = rootXZ(pts);
@@ -650,7 +678,7 @@ $('prev').addEventListener('click', () => { S.pg--; renderList(); });
 $('next').addEventListener('click', () => { S.pg++; renderList(); });
 $('rows').addEventListener('click', e => { const b = e.target.closest('.row'); if (b) selectMotion(b.dataset.id); });
 $('info').addEventListener('change', e => {
-  if (e.target.id === 'takeSel') { const t = takesBy[S.sel].find(x => x.take_id === e.target.value); loadTake(t, t.sources[0]?.id, false); }
+  if (e.target.id === 'takeSel') { const t = takesBy[S.sel].find(x => x.take_id === e.target.value); loadTake(t, (t.sources.find(x => x.format === 'fbx') || t.sources[0])?.id, false); }
   if (e.target.id === 'srcSel') loadTake(S.take, e.target.value, true);
 });
 $('info').addEventListener('click', e => {

@@ -8,7 +8,7 @@ Import this repository in Vercel as a new project. Leave the framework preset as
 
 ## Motion viewer
 
-`viewer/` is a Three.js viewer for Databox sample takes, served at `/viewer/` with no build step. To add takes, put a delivery folder (same layout as `samples/databox-sample-v0`) in `samples/`, run `python3 -I viewer/tools/build_data.py`, and commit `samples/` and `viewer/`. See `viewer/README.md` for formats and features.
+`viewer/` is a Three.js viewer for Databox sample takes, served at `/viewer/` with no build step. To add takes, put a delivery folder (same layout as `samples/databox-capture-2026-12`) in `samples/`, run `python3 -I viewer/tools/build_data.py`, and commit `samples/` and `viewer/`. See `viewer/README.md` for formats and features.
 
 ## Taking custom capture orders
 
