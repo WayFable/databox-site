@@ -12,7 +12,7 @@ Import this repository in Vercel as a new project. Leave the framework preset as
 
 ## Multiview
 
-`multiview/` shows one take from seven synchronised cameras, served at `/multiview/`. All seven views come from one tiled video, `media/multiview-grid.mp4` (4 x 2 cells of 640 x 360, no audio, about 1.5 MB), so they always show the same frame. The page loads the video only when the player comes near the screen. To swap in another take, rebuild the grid with ffmpeg `xstack` in the same layout and replace `media/multiview-grid.mp4` and `media/multiview-poster.jpg` (its first frame).
+`multiview/` shows one take from sixteen synchronised cameras, served at `/multiview/`. All sixteen views come from one tiled video, `media/multiview-grid.mp4` (4 x 4 cells of 640 x 360, no audio, about 3 MB), so they always show the same frame. Screens narrower than 760 px, or with data saver on, get `media/multiview-grid-sm.mp4` (4 x 4 cells of 480 x 270, about 2.5 MB). The page loads the video only when the player comes near the screen. To swap in another take, rebuild both grids with ffmpeg `xstack` in the same layout and replace them and `media/multiview-poster.jpg` (the first frame at 1280 x 720).
 
 ## Taking custom capture orders
 
