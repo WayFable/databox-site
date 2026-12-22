@@ -10,6 +10,10 @@ Import this repository in Vercel as a new project. Leave the framework preset as
 
 `viewer/` is a Three.js viewer for Databox sample takes, served at `/viewer/` with no build step. To add takes, put a delivery folder (same layout as `samples/databox-capture-2026-12`) in `samples/`, run `python3 -I viewer/tools/build_data.py`, and commit `samples/` and `viewer/`. See `viewer/README.md` for formats and features.
 
+## Multiview
+
+`multiview/` shows one take from seven synchronised cameras, served at `/multiview/`. All seven views come from one tiled video, `media/multiview-grid.mp4` (4 x 2 cells of 640 x 360, no audio, about 1.5 MB), so they always show the same frame. The page loads the video only when the player comes near the screen. To swap in another take, rebuild the grid with ffmpeg `xstack` in the same layout and replace `media/multiview-grid.mp4` and `media/multiview-poster.jpg` (its first frame).
+
 ## Taking custom capture orders
 
 The site takes made-to-order requests in three ways, all ending in the same inbox.
