@@ -135,7 +135,7 @@ function parseBVH(txt) {
       if (j.end) { v.fromArray(j.end).applyQuaternion(wq[k]).add(wp[k]); v.toArray(P, (f * np + endOf[k]) * 3); }
     }
   }
-  return { fmt: 'BVH', names, parents, frames, ft, P, joints: joints.length };
+  return { fmt: 'BVH', names, parents, frames, ft, P, joints: joints.length, people: 1 };
 }
 
 async function parseFBX(b64) {
@@ -168,7 +168,17 @@ async function parseFBX(b64) {
   let hasMesh = false;
   obj.traverse(o => { if (o.isMesh) { hasMesh = true; o.castShadow = true; o.frustumCulled = false;
     o.material = new THREE.MeshStandardMaterial({ color: '#c9d6e8', roughness: .55 }); } });
-  return { fmt: 'FBX', names, parents, frames, ft, P, joints: np, holder, mixer, clipDur: clip.duration, hasMesh };
+  return { fmt: 'FBX', names, parents, frames, ft, P, joints: np, holder, mixer, clipDur: clip.duration, hasMesh, people: parents.filter(p => p < 0).length };
+}
+
+// Several performers in one take: one BVH each, played together as one multi-root skeleton.
+function mergeBVH(list) {
+  const ms = list.map(parseBVH), frames = Math.min(...ms.map(m => m.frames)), ft = ms[0].ft;
+  const names = [], parents = [], tags = 'ABCDEFGH';
+  ms.forEach((m, k) => { const o = names.length; m.names.forEach((n, i) => { names.push(tags[k] + ':' + n); parents.push(m.parents[i] < 0 ? -1 : m.parents[i] + o); }); });
+  const np = names.length, P = new Float32Array(frames * np * 3);
+  for (let f = 0; f < frames; f++) { let o = 0; for (const m of ms) { const n = m.names.length * 3; P.set(m.P.subarray(f * n, f * n + n), (f * np * 3) + o); o += n; } }
+  return { fmt: 'BVH', names, parents, frames, ft, P, joints: ms.reduce((a, m) => a + m.joints, 0), people: ms.length };
 }
 
 // Scale to metres, turn Z-up files to Y-up and put the lowest point on the floor.
@@ -179,9 +189,17 @@ function normalise(m) {
     return hi.map((h, a) => h - lo[a]); };
   const e0 = ext(0);
   const zUp = e0[2] > 1.6 * e0[1] && e0[2] > e0[0];
-  const tall = zUp ? e0[2] : e0[1];
-  const scale = tall > 250 ? 0.001 : tall > 25 ? 0.01 : tall > 8 ? 0.0254 : 1;
-  m.units = scale === 0.001 ? 'mm' : scale === 0.01 ? 'cm' : scale === 0.0254 ? 'inches' : 'm';
+  const tall = Math.max(...e0); // longest side, so a crouched or lying first frame still reads right
+  let scale = tall > 250 ? 0.001 : tall > 25 ? 0.01 : tall > 8 ? 0.0254 : 1;
+  // Some FBX exports (seen in OptiTrack Motive files) come out at twice human size: bring them back.
+  if (m.fmt === 'FBX') {
+    const find = re => m.names.findIndex(n => re.test(roleOf(n).part) && roleOf(n).side === 'L');
+    const a = find(/^(upleg|thigh|upperleg)$/), b = find(/^(leg|shin|knee|lowerleg|calf)$/), c = find(/^(foot|ankle)$/);
+    const d = (i, j) => Math.hypot(P[i * 3] - P[j * 3], P[i * 3 + 1] - P[j * 3 + 1], P[i * 3 + 2] - P[j * 3 + 2]);
+    const leg = a >= 0 && b >= 0 && c >= 0 ? (d(a, b) + d(b, c)) * scale : 0;
+    if (leg > 1.3 && leg < 2.6) { scale *= 0.5; m.halved = true; } // leg bones twice human length
+  }
+  m.units = m.halved ? 'm, halved to human size' : scale === 0.001 ? 'mm' : scale === 0.01 ? 'cm' : scale === 0.0254 ? 'inches' : 'm';
   m.zUp = zUp;
   for (let k = 0; k < P.length; k += 3) {
     let x = P[k], y = P[k + 1], z = P[k + 2];
@@ -426,7 +444,12 @@ function drawChart() {
 function chartValues() { angleDefs.forEach(d => { const el = $('av-' + d.id); if (el) el.textContent = Math.round(d.f(pts)) + '°'; }); }
 
 // ---------------------------------------------------------------- camera, lights, background
-function rootXZ(p) { const r = Math.max(0, cur.parents.indexOf(-1)); return [p[r * 3], p[r * 3 + 2]]; }
+function rootXZ(p) {
+  let rs = cur.names.map((n, i) => /^(hips?|pelvis)$/.test(roleOf(n).part) ? i : -1).filter(i => i >= 0);
+  rs = rs.filter(i => !rs.includes(cur.parents[i])); // outermost hip node per performer
+  if (!rs.length) rs = [Math.max(0, cur.parents.indexOf(-1))];
+  let x = 0, z = 0; for (const r of rs) { x += p[r * 3]; z += p[r * 3 + 2]; } return [x / rs.length, z / rs.length];
+}
 function setView(v) {
   if (!cur) return;
   const [x, z] = rootXZ(pts), h = cur.height, d = h * 1.75 + 1.1, t = new THREE.Vector3(x, h * 0.5, z);
@@ -473,7 +496,7 @@ async function loadTake(take, srcId, keepView) {
     if (!(src.key in MOTION)) await loadScript('motions/' + encodeURIComponent(src.key) + '.js');
     if (my !== token) return;
     let m = loaded[src.key];
-    if (!m) { const raw = MOTION[src.key]; m = normalise(src.format === 'fbx' ? await parseFBX(raw) : parseBVH(raw)); loaded[src.key] = m; }
+    if (!m) { const raw = MOTION[src.key]; m = normalise(src.format === 'fbx' ? await parseFBX(raw) : Array.isArray(raw) ? mergeBVH(raw) : parseBVH(raw)); loaded[src.key] = m; }
     if (my !== token) return;
     if (cur?.holder && cur !== m) scene.remove(cur.holder);
     m.take = take; cur = m; S.take = take; S.src = src.id; tbuf = null; r0 = null;
@@ -508,6 +531,7 @@ function renderInfo() {
   const per = t?.performer, lab = t?.labels;
   const fact = (k, v) => v ? `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>` : '';
   let h = `<div><h2>${esc(r.name_en)}</h2>${r.name_sanskrit ? `<div class="sk">${esc(r.name_sanskrit)}</div>` : ''}</div>`;
+  if (t && String(t.is_synthetic).toLowerCase() === 'false') h += `<p class="keys">Recorded at the MI-RA Labs studio.</p>`;
   if (t && yes(t.is_synthetic)) h += `<p class="note">Synthetic sample, made by a script to show the delivery format. Not motion capture${per ? `; performer ${esc(t.performer_id)} is fictional` : ''}.</p>`;
   if (t && t.unlisted) h += `<p class="note">This file has no row in motions.csv yet, so its details are missing.</p>`;
   if (tk.length > 1) h += `<label class="f">Take<select id="takeSel">${tk.map(x => `<option value="${esc(x.take_id)}" ${x === t ? 'selected' : ''}>${esc(x.take_id)}</option>`).join('')}</select></label>`;
@@ -515,7 +539,7 @@ function renderInfo() {
   h += `<dl>${fact('Motion ID', r.motion_id)}${fact('Type', pretty(r.type))}${fact('Group', r.family_or_group)}`;
   if (t) {
     h += fact('Take', t.take_id) + fact('Side', t.side) + fact('Duration', cur.duration.toFixed(2) + ' s') +
-      fact('Frames', `${cur.frames} at ${Math.round(1 / cur.ft)} fps`) + fact('Skeleton', `${t.skeleton ? t.skeleton + ', ' : ''}${cur.joints} joints (${cur.fmt})`) +
+      fact('Frames', `${cur.frames} at ${Math.round(1 / cur.ft)} fps`) + fact('Skeleton', `${t.skeleton ? t.skeleton + ', ' : ''}${cur.joints} joints (${cur.fmt})`) + (cur.people > 1 ? fact('Performers', cur.people + ' in this take') : '') +
       fact('Units', cur.units + (cur.zUp ? ', Z up' : ', Y up') + (cur.units !== 'm' ? ', shown in metres' : '')) +
       fact('Reps', t.rep_count) + fact('Level', pretty(t.difficulty)) + fact('Props', t.props) + fact('Form', pretty(t.form));
     if (per) h += fact('Performer', [t.performer_id, per.sex, per.age_band, per.height_cm && per.height_cm + ' cm', per.weight_kg && per.weight_kg + ' kg'].filter(Boolean).join(', ')) + fact('Skill', per.skill_level);
@@ -717,7 +741,7 @@ function start(saved) {
   $('q').value = S.q; $('st').value = S.st; $('spd').value = String(S.spd);
   fillSelects(); renderList(); applyControls();
   const fromHash = rows.find(r => r.motion_id.toLowerCase() === location.hash.slice(1).toLowerCase())?.motion_id;
-  const first = rows.find(r => takesBy[r.motion_id])?.motion_id;
+  const first = (rows.find(r => takesBy[r.motion_id]?.some(t => t.sources.some(x => x.format === 'bvh'))) || rows.find(r => takesBy[r.motion_id]))?.motion_id;
   if (!rows.length) { msg('No samples yet', 'Add a sample folder and run tools/build_data.py.'); return; }
   selectMotion(fromHash || S.sel || first || rows[0].motion_id);
 }
