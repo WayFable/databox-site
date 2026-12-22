@@ -26,15 +26,14 @@ for (const t of D.takes) if (!rows.some(r => r.motion_id === t.motion_id)) {
     sides: '', prop: t.props || '', in_pilot: '', takes_per_side_planned: '' });
 }
 const hasSynth = D.takes.some(t => yes(t.is_synthetic));
-$('synNote').hidden = !hasSynth;
 
 const S = {
   q: '', ty: 'all', gr: 'all', st: 'all', pg: 0, sel: null, take: null, src: null,
   t: 0, spd: 1, loop: 'take', segi: -1, a: null, b: null,
   body: true, skel: false, mesh: true, subs: true, follow: false, trails: false, ghosts: false, com: false,
-  inplace: false, mirror: false, style: 'solid', op: 1, li: store.get('li', 2.2), la: store.get('la', 35), bg: 'studio', chart: store.get('chart', ['kneeL', 'kneeR', 'hipL', 'hipR']),
+  inplace: false, mirror: false, style: 'solid', op: 1, grid: true, angles: false, fi: 0.85, ri: 0.7, li: store.get('li', 2.2), la: store.get('la', 35), bg: 'studio', chart: store.get('chart', ['kneeL', 'kneeR', 'hipL', 'hipR']),
 };
-const PER = 10;
+const PER = 12;
 const pretty = s => String(s || '').replace(/_/g, ' ').replace(/^\w/, c => c.toUpperCase());
 
 function filtered() {
@@ -60,19 +59,18 @@ function fillGroups() {
 }
 function badge(r) {
   const tk = takesBy[r.motion_id];
-  if (tk) return tk.some(t => yes(t.is_synthetic)) ? '<span class="bdg s">Playable · synthetic</span>' : '<span class="bdg s">Playable</span>';
-  return yes(r.in_pilot) ? '<span class="bdg p">In the pilot · not captured yet</span>' : '<span class="bdg">Planned</span>';
+  if (tk) return `<i class="dot s" title="${tk.some(t => yes(t.is_synthetic)) ? 'Playable, synthetic sample' : 'Playable'}"></i>`;
+  return yes(r.in_pilot) ? '<i class="dot p" title="In the pilot, not captured yet"></i>' : '<i class="dot" title="Planned, not captured yet"></i>';
 }
 function renderList() {
   const f = filtered(), pages = Math.max(1, Math.ceil(f.length / PER));
   S.pg = Math.min(S.pg, pages - 1);
   const playable = f.filter(r => takesBy[r.motion_id]).length;
-  $('count').textContent = `${f.length} of ${rows.length} motions · ${playable} playable`;
+  $('count').textContent = `${f.length} motion${f.length === 1 ? '' : 's'} · ${playable} playable`;
   $('rows').innerHTML = f.slice(S.pg * PER, S.pg * PER + PER).map(r => `<li><button class="row" data-id="${esc(r.motion_id)}" aria-current="${r.motion_id === S.sel}">
-    <span class="nm">${esc(r.name_en)}</span>${r.name_sanskrit ? `<span class="sk">${esc(r.name_sanskrit)}</span>` : ''}
-    <span class="meta">${esc(r.motion_id)}${r.family_or_group ? ' · ' + esc(r.family_or_group) : ''}</span>${badge(r)}</button></li>`).join('') ||
-    '<li class="count">No motion matches. Clear the search or a filter.</li>';
-  $('pg').textContent = `Page ${S.pg + 1} of ${pages}`;
+    <span class="g">${badge(r)}${esc(r.family_or_group || pretty(r.type))}</span><span><span class="nm">${esc(r.name_en)}</span>${r.name_sanskrit ? `<span class="sk">${esc(r.name_sanskrit)}</span>` : ''}</span></button></li>`).join('') ||
+    '<li class="keys" style="padding:10px">No motion matches. Clear the search or a filter.</li>';
+  $('pg').textContent = `${S.pg + 1} / ${pages}`;
   $('prev').disabled = S.pg === 0; $('next').disabled = S.pg >= pages - 1;
 }
 addEventListener('claude:export', e => e.detail.setRows('#rows', filtered().map(r => ({
@@ -246,7 +244,8 @@ const grid = new THREE.GridHelper(30, 60, '#255699', '#0f3260'); grid.position.y
 grid.material.transparent = true; grid.material.opacity = .55; scene.add(grid);
 const yogaMat = new THREE.Mesh(new THREE.BoxGeometry(0.61, 0.006, 1.83), new THREE.MeshStandardMaterial({ color: '#1b4d86', roughness: .9 }));
 yogaMat.position.y = 0.003; yogaMat.receiveShadow = true; scene.add(yogaMat);
-const BG = { studio: '#04142a', green: '#00b140', black: '#000000', white: '#ffffff' };
+const gridLight = new THREE.GridHelper(30, 60, '#b9c4d3', '#d9e0ea'); gridLight.position.y = 0.002; scene.add(gridLight);
+const BG = { studio: '#04142a', light: '#eef1f5', green: '#00b140', black: '#000000', white: '#ffffff' };
 
 const figure = new THREE.Group(), skel = new THREE.Group(), extras = new THREE.Group();
 scene.add(figure, skel, extras);
@@ -437,22 +436,24 @@ function setView(v) {
 }
 function setLight() {
   const a = S.la * Math.PI / 180, t = controls.target;
-  key.intensity = S.li; key.position.set(t.x + Math.sin(a) * 4, 5.5, t.z + Math.cos(a) * 4); key.target.position.set(t.x, 0, t.z);
+  key.intensity = S.li; hemi.intensity = S.fi; rim.intensity = S.ri; key.position.set(t.x + Math.sin(a) * 4, 5.5, t.z + Math.cos(a) * 4); key.target.position.set(t.x, 0, t.z);
 }
 function setStyle() {
   const sil = S.style === 'silhouette';
   bodyMat.wireframe = S.style === 'wire';
-  bodyMat.color.set(sil ? (S.bg === 'black' ? '#ffffff' : '#000000') : '#c9d6e8');
+  bodyMat.color.set(sil ? (S.bg === 'black' || S.bg === 'studio' ? '#ffffff' : '#000000') : (S.bg === 'light' ? '#f4f6f9' : '#c9d6e8'));
   bodyMat.emissive.set(sil ? bodyMat.color : '#000000');
   bodyMat.roughness = sil ? 1 : .55;
   bodyMat.opacity = S.op; bodyMat.transparent = S.op < 1; bodyMat.depthWrite = S.op >= 1; bodyMat.needsUpdate = true;
 }
 function setBg() {
   scene.background = new THREE.Color(BG[S.bg] || BG.studio);
-  const studio = S.bg === 'studio';
-  ground.visible = studio; grid.visible = studio;
+  const studio = S.bg === 'studio' || S.bg === 'light', light = S.bg === 'light';
+  ground.visible = studio; ground.material.color.set(light ? '#e6ebf1' : '#082142');
+  grid.visible = studio && !light && S.grid; gridLight.visible = light && S.grid;
   yogaMat.visible = studio && /mat/i.test(String(S.take?.props || ''));
-  scene.fog = studio ? new THREE.Fog(BG.studio, 9, 26) : null;
+  scene.fog = studio ? new THREE.Fog(BG[S.bg], 9, 26) : null;
+  $('gridBtn').setAttribute('aria-pressed', S.grid);
   setStyle();
 }
 new ResizeObserver(() => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); drawChart(); }).observe(stage);
@@ -574,7 +575,7 @@ function subtitle() {
   const top = S.take.labels.segments.find(s => S.t >= s.start_s && S.t < s.end_s);
   const sub = top?.sub?.find(s => S.t >= s.start_s && S.t < s.end_s);
   const shortTxt = S.take.labels.descriptions?.short;
-  el.innerHTML = top ? `<div class="a">${esc(pretty(top.label))}${sub ? ' · ' + esc(String(sub.label).replace(/_/g, ' ')) : ''}</div>${shortTxt ? `<div class="b">${esc(shortTxt)}</div>` : ''}` : '';
+  el.innerHTML = top ? `<div class="box"><span class="t">Labelled phase</span><div class="a">${esc(pretty(top.label))}${sub ? ' · ' + esc(String(sub.label).replace(/_/g, ' ')) : ''}</div>${shortTxt ? `<div class="b">${esc(shortTxt)}</div>` : ''}</div>` : '';
 }
 function sync() {
   if (!cur) { $('time').textContent = '0.00 / 0.00 s'; return; }
@@ -585,7 +586,8 @@ function sync() {
 
 // ---------------------------------------------------------------- playback
 let playing = false;
-function setPlay(p) { playing = p && !!cur; $('play').textContent = playing ? 'Pause' : 'Play'; }
+const ICON_PLAY = '<svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>', ICON_PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+function setPlay(p) { playing = p && !!cur; $('play').innerHTML = playing ? ICON_PAUSE : ICON_PLAY; $('play').setAttribute('aria-label', playing ? 'Pause' : 'Play'); }
 function step(d) { if (!cur) return; setPlay(false); S.t = Math.min(Math.max(S.t + d, 0), cur.duration); sync(); }
 function advance(d) {
   const [lo, hi, lp] = range(); let t = S.t + d;
@@ -676,6 +678,21 @@ $('chartKeys').addEventListener('change', e => { const id = e.target.dataset.a; 
 $('bg').addEventListener('change', e => { S.bg = e.target.value; setBg(); });
 $('frame').addEventListener('change', e => setFrame(e.target.value));
 $('still').addEventListener('click', still);
+const DEFAULTS = { body: true, skel: false, subs: true, follow: false, trails: false, ghosts: false, com: false, inplace: false, mirror: false, angles: false, style: 'solid', op: 1, bg: 'studio', li: 2.2, la: 35, fi: 0.85, ri: 0.7, grid: true };
+function applyControls() {
+  for (const id of ['body', 'skel', 'subs', 'follow', 'trails', 'ghosts', 'com', 'inplace', 'mirror', 'angles']) $(id).checked = !!S[id];
+  for (const id of ['style', 'op', 'bg', 'li', 'la', 'fi', 'ri']) $(id).value = S[id];
+  $('chartBox').hidden = !S.angles; setStyle(); setBg(); setLight(); drawChart();
+}
+function openSettings(o) { $('settings').hidden = !o; $('gear').setAttribute('aria-expanded', o); }
+$('gear').addEventListener('click', () => openSettings($('settings').hidden));
+$('closeSet').addEventListener('click', () => openSettings(false));
+addEventListener('keydown', e => { if (e.key === 'Escape') openSettings(false); });
+$('reset').addEventListener('click', () => { Object.assign(S, DEFAULTS); store.set('li', S.li); store.set('la', S.la); applyControls(); });
+$('gridBtn').addEventListener('click', () => { S.grid = !S.grid; setBg(); });
+$('angles').addEventListener('change', e => { S.angles = e.target.checked; $('chartBox').hidden = !S.angles; drawChart(); });
+$('fi').addEventListener('input', e => { S.fi = +e.target.value; setLight(); });
+$('ri').addEventListener('input', e => { S.ri = +e.target.value; setLight(); });
 $('style').addEventListener('change', e => { S.style = e.target.value; setStyle(); });
 $('op').addEventListener('input', e => { S.op = +e.target.value; setStyle(); });
 $('share').addEventListener('click', async () => {
@@ -697,16 +714,14 @@ addEventListener('hashchange', () => { const id = rows.find(r => r.motion_id.toL
 // ---------------------------------------------------------------- start
 function start(saved) {
   Object.assign(S, saved && typeof saved === 'object' ? saved : {}); S.take = null;
-  for (const id of ['body', 'skel', 'subs', 'follow', 'trails', 'ghosts', 'com', 'inplace', 'mirror']) $(id).checked = !!S[id];
-  $('style').value = S.style; $('op').value = S.op; setStyle();
-  $('q').value = S.q; $('st').value = S.st; $('spd').value = String(S.spd); $('bg').value = S.bg;
-  fillSelects(); renderList(); setBg();
+  $('q').value = S.q; $('st').value = S.st; $('spd').value = String(S.spd);
+  fillSelects(); renderList(); applyControls();
   const fromHash = rows.find(r => r.motion_id.toLowerCase() === location.hash.slice(1).toLowerCase())?.motion_id;
   const first = rows.find(r => takesBy[r.motion_id])?.motion_id;
   if (!rows.length) { msg('No samples yet', 'Add a sample folder and run tools/build_data.py.'); return; }
   selectMotion(fromHash || S.sel || first || rows[0].motion_id);
 }
 window.claude?.hot?.snapshot?.(() => ({ q: S.q, ty: S.ty, gr: S.gr, st: S.st, pg: S.pg, sel: S.sel, spd: S.spd, bg: S.bg,
-  body: S.body, skel: S.skel, inplace: S.inplace, mirror: S.mirror, style: S.style, op: S.op, subs: S.subs, follow: S.follow, trails: S.trails, ghosts: S.ghosts, com: S.com }));
+  body: S.body, skel: S.skel, inplace: S.inplace, mirror: S.mirror, style: S.style, op: S.op, grid: S.grid, angles: S.angles, fi: S.fi, ri: S.ri, subs: S.subs, follow: S.follow, trails: S.trails, ghosts: S.ghosts, com: S.com }));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }

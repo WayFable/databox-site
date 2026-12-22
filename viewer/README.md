@@ -33,6 +33,11 @@ in a set's `motions/` folder with no row still shows up, as an unlisted take.
 
 ## Features
 
+The 3D stage fills the page, with the clip list and metadata in a narrow column on the left. The
+default view is just the figure; everything else sits behind the gear button (Display, Analysis,
+Lighting and scene, Creator tools), with a grid toggle beside it.
+
+
 Catalogue search, type/group/status filters and pages; details, performer, file list and
 text descriptions; play, pause, frame step, speed, loop the take, a labelled phase, or an
 A to B range; labelled phases as subtitles and as bands on the timeline; figure, skeleton or
