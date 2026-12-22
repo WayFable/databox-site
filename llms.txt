@@ -12,6 +12,7 @@
 ## See sample takes
 
 - [Motion viewer](/viewer/): plays Databox motion capture in 3D in the browser: seven OptiTrack takes recorded at the MI-RA Labs studio, in BVH and FBX, with joint angles and balance. Take names are working titles.
+- [Multiview](/multiview/): one studio take seen by seven cameras at once. Switch angles, sweep around the performer, or show all seven together.
 
 ## What you can ask for
 

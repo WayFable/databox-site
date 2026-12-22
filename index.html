@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Databox by MI-RA Labs</title>
-<meta name="claude:search" content="A website for Databox by MI-RA Labs, a made-to-order motion capture and multimodal dataset studio at IIT Mandi, India. Visitors browse the datasets, the eight data streams for Physical AI, the sample reel and a 3D motion viewer for sample takes, and order a custom capture for AI video generation, animation or robotics through a request form.">
+<meta name="claude:search" content="A website for Databox by MI-RA Labs, a made-to-order motion capture and multimodal dataset studio at IIT Mandi, India. Visitors browse the datasets, the eight data streams for Physical AI, the sample reel, a 3D motion viewer for sample takes, a multiview player that shows one take from seven cameras, and order a custom capture for AI video generation, animation or robotics through a request form.">
 <meta name="description" content="Databox by MI-RA Labs records custom motion capture and multimodal datasets to order, for AI video generation, animation, robotics and Physical AI, at IIT Mandi, India.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Databox by MI-RA Labs","description":"Custom, made-to-order motion capture and multimodal datasets for AI video generation, animation, robotics and Physical AI.","email":"mira@ihubiitmandi.in","parentOrganization":{"@type":"Organization","name":"MI-RA Labs, IIT Mandi iHub and HCi Foundation"},"address":{"@type":"PostalAddress","streetAddress":"North Campus, VPO Kamand","addressLocality":"Mandi","addressRegion":"Himachal Pradesh","postalCode":"175075","addressCountry":"IN"},"makesOffer":{"@type":"Offer","itemOffered":{"@type":"Service","name":"Custom motion capture to order","serviceType":"Motion capture and dataset creation"}}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -132,6 +132,13 @@ section{padding:110px 0}
 .cmp .tag select option{color:#0b1d36;text-transform:none}
 .cmp .cmpl{left:12px}
 .cmp .cmpr{left:auto;right:12px}
+.mvt{display:block;text-decoration:none;color:#fff}
+.mvt img{display:block;width:100%;height:auto;aspect-ratio:var(--ar);transition:transform .5s}
+.mvt:hover img{transform:scale(1.015)}
+.mvt8{position:absolute;right:0;bottom:0;width:25%;height:50%;background:#04142a;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 clamp(10px,2vw,24px)}
+.mvt8 b{font:700 clamp(15px,2.2vw,28px)/1 var(--disp);font-stretch:112%;text-transform:uppercase;color:var(--org)}
+.mvt8 span{font:500 clamp(9px,1vw,11.5px) var(--mono);color:#9fb6d3}
+.mvt8 em{font:500 clamp(9px,1vw,11.5px) var(--mono);font-style:normal;color:#fff;border-bottom:1px solid var(--org);align-self:flex-start;margin-top:6px}
 .vwcta{margin-top:28px;padding-top:24px;border-top:1px solid #d9e0ea;display:flex;flex-wrap:wrap;gap:18px 30px;align-items:end;justify-content:space-between}
 .vwcta h3{margin-top:10px}
 .vwcta p{color:#30455f;max-width:640px;margin-top:10px}
@@ -282,6 +289,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line)}
     <a href="#streams">Data streams</a>
     <a href="#different">Why Databox</a>
     <a href="#capture">Custom capture</a>
+    <a class="mo" href="multiview/">Multiview</a>
     <a class="mo" href="#order">Order</a>
     <a href="#uses">Uses</a>
     <a href="#studio">The studio</a>
@@ -381,6 +389,14 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line)}
             <label class="tag cmpr">right <select id="cmpR" aria-label="Right style"></select></label>
             <figcaption><span>Same take, same frame</span><span>drag the divider · both sides play from one video, so they stay in step</span></figcaption>
           </figure>
+        </div>
+        <div class="pairlbl">Seven angles at once</div>
+        <div class="row r3">
+          <a class="clip mvt" href="multiview/" style="--ar:32/9" aria-label="Open the multiview page: one take from seven cameras">
+            <img src="media/multiview-teaser.jpg" alt="One floor exercise take seen from seven studio cameras at the same moment" loading="lazy" decoding="async" width="1280" height="360">
+            <span class="tag">04 · multiview</span>
+            <span class="mvt8"><b>7 cameras</b><span>one take, one frame</span><em>open the multiview player</em></span>
+          </a>
         </div>
       </div>
       <div class="vwcta">
@@ -523,7 +539,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line)}
   <div class="wrap">
     <div class="fgrid">
       <div><a class="mark" href="#top" style="padding:0">Databox <small>by MI-RA Labs</small></a><p>A dataset initiative of MI-RA Labs (Multimodal Intelligence for Real-World Applications). IIT Mandi iHub and HCi Foundation, North Campus, VPO Kamand, District Mandi, Himachal Pradesh 175075, India.</p></div>
-      <div><h4>/ explore</h4><a href="#databox">Datasets</a><a href="viewer/">Motion viewer</a><a href="#different">Why Databox</a><a href="#studio">The studio</a></div>
+      <div><h4>/ explore</h4><a href="#databox">Datasets</a><a href="viewer/">Motion viewer</a><a href="multiview/">Multiview</a><a href="#different">Why Databox</a><a href="#studio">The studio</a></div>
       <div><h4>/ work with us</h4><a href="#capture">Custom capture</a><a href="#order">Order a capture</a><a href="#capture">BookMyLab</a><a href="#contact">Contact</a></div>
       <div><h4>/ uses</h4><a href="#uses">Robotics</a><a href="#uses">Healthcare</a><a href="#uses">Media &amp; XR</a></div>
     </div>
