@@ -166,8 +166,7 @@ async function parseFBX(b64) {
     nodes.forEach((n, k) => n.getWorldPosition(v).toArray(P, (f * np + k) * 3));
   }
   let hasMesh = false;
-  obj.traverse(o => { if (o.isMesh) { hasMesh = true; o.castShadow = true; o.frustumCulled = false;
-    o.material = new THREE.MeshStandardMaterial({ color: '#c9d6e8', roughness: .55 }); } });
+  obj.traverse(o => { if (o.isMesh) { hasMesh = true; o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; o.material = bodyMat; } });
   return { fmt: 'FBX', names, parents, frames, ft, P, joints: np, holder, mixer, clipDur: clip.duration, hasMesh, people: parents.filter(p => p < 0).length };
 }
 
@@ -267,11 +266,11 @@ const BG = { studio: '#04142a', light: '#eef1f5', green: '#00b140', black: '#000
 
 const figure = new THREE.Group(), skel = new THREE.Group(), extras = new THREE.Group();
 scene.add(figure, skel, extras);
-const bodyMat = new THREE.MeshStandardMaterial({ color: '#c9d6e8', roughness: .55, metalness: .05 });
+const bodyMat = new THREE.MeshPhysicalMaterial({ color: '#e6ebf2', roughness: .48, metalness: 0, sheen: .6, sheenRoughness: .5, sheenColor: new THREE.Color('#ffffff'), clearcoat: .08 });
 const stickMat = new THREE.MeshBasicMaterial({ color: '#eef3fa', depthTest: false, transparent: true, opacity: .9 });
 const dotMat = new THREE.MeshBasicMaterial({ color: '#fe6601', depthTest: false });
 const UP = new THREE.Vector3(0, 1, 0), va = new THREE.Vector3(), vb = new THREE.Vector3(), vd = new THREE.Vector3();
-let cur = null, pts = null, segs = [], dots = [], rootPrev = null;
+let cur = null, pts = null, segs = [], dots = [], balls = [], rootPrev = null;
 
 function clearGroup(g) { while (g.children.length) { const c = g.children.pop(); c.traverse(o => { o.geometry?.dispose?.(); }); } }
 function buildRig(m) {
@@ -279,7 +278,7 @@ function buildRig(m) {
   pts = new Float32Array(m.names.length * 3); m.at(0, pts);
   const s = Math.min(Math.max(m.height / 1.75, 0.4), 1.4);
   const kids = m.names.map(() => 0); m.parents.forEach(p => { if (p >= 0) kids[p]++; });
-  segs = []; dots = []; const headDone = new Set();
+  segs = []; dots = []; balls = []; const headDone = new Set(), jointR = [];
   m.parents.forEach((p, i) => {
     if (p < 0) return;
     va.fromArray(pts, p * 3); vb.fromArray(pts, i * 3); const len = va.distanceTo(vb);
@@ -289,8 +288,10 @@ function buildRig(m) {
     if (k === 'head' && headDone.has(p)) mesh = null;
     else if (k === 'head') (headDone.add(p), mesh = new THREE.Mesh(new THREE.SphereGeometry(Math.max(0.1 * s, Math.min(len * 0.55, 0.13 * s)), 20, 14), bodyMat));
     else if (k === 'face') mesh = null;
-    else { const r = RADIUS[k] ? RADIUS[k] * s : Math.min(Math.max(len * 0.15, 0.01 * s), 0.06 * s);
-      mesh = new THREE.Mesh(new THREE.CapsuleGeometry(Math.min(r, len * 0.9), len, 4, 12), bodyMat); }
+    else { let r = RADIUS[k] ? RADIUS[k] * s : Math.min(Math.max(len * 0.15, 0.01 * s), 0.06 * s); r = Math.min(r, len * 0.9);
+      // tapered limb: wide at the parent joint, narrower at the child, closed by joint spheres
+      mesh = new THREE.Mesh(new THREE.CylinderGeometry(r * (k === 'trunk' ? 0.95 : 0.78), r, len, 18, 1, true), bodyMat);
+      jointR[p] = Math.max(jointR[p] || 0, r); jointR[i] = Math.max(jointR[i] || 0, r * (k === 'trunk' ? 0.95 : 0.78)); }
     if (mesh) { mesh.castShadow = true; figure.add(mesh); }
     const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.0065 * s, 0.0065 * s, 1, 6), stickMat); stick.renderOrder = 10; skel.add(stick);
     segs.push({ a: p, b: i, mesh: mesh || new THREE.Object3D(), stick, kind: k });
@@ -299,6 +300,7 @@ function buildRig(m) {
     if (kindOf(nm) === 'head' && !kids[i]) { const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.1 * s, 20, 14), bodyMat); mesh.castShadow = true; figure.add(mesh); segs.push({ a: i, b: i, mesh, kind: 'head', solo: true }); }
     const d = new THREE.Mesh(new THREE.SphereGeometry((/ end$/.test(nm) ? 0.011 : 0.017) * s, 10, 8), dotMat); d.renderOrder = 11; skel.add(d); dots.push(d);
   });
+  jointR.forEach((r, i) => { if (!r) return; const b = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), bodyMat); b.castShadow = true; figure.add(b); balls.push([i, b]); });
   if (m.holder) scene.add(m.holder);
   buildExtras(m, s);
 }
@@ -312,6 +314,7 @@ function poseRig() {
     if (g.stick) { g.stick.position.copy(g.mesh.position); g.stick.quaternion.copy(g.mesh.quaternion); g.stick.scale.y = L; }
   }
   dots.forEach((d, i) => d.position.fromArray(pts, i * 3));
+  for (const [i, b] of balls) b.position.fromArray(pts, i * 3);
 }
 
 // ---------------------------------------------------------------- showcase layers: trails, ghosts, centre of mass, contacts
@@ -464,9 +467,10 @@ function setLight() {
 function setStyle() {
   const sil = S.style === 'silhouette';
   bodyMat.wireframe = S.style === 'wire';
-  bodyMat.color.set(sil ? (S.bg === 'black' || S.bg === 'studio' ? '#ffffff' : '#000000') : (S.bg === 'light' ? '#f4f6f9' : '#c9d6e8'));
+  bodyMat.color.set(sil ? (S.bg === 'black' || S.bg === 'studio' ? '#ffffff' : '#000000') : S.style === 'skin' ? '#c99a7a' : (S.bg === 'light' ? '#f4f6f9' : '#e6ebf2'));
+  bodyMat.sheen = sil ? 0 : .6;
   bodyMat.emissive.set(sil ? bodyMat.color : '#000000');
-  bodyMat.roughness = sil ? 1 : .55;
+  bodyMat.roughness = sil ? 1 : S.style === 'skin' ? .62 : .48;
   bodyMat.opacity = S.op; bodyMat.transparent = S.op < 1; bodyMat.depthWrite = S.op >= 1; bodyMat.needsUpdate = true;
 }
 function setBg() {
@@ -521,7 +525,7 @@ function selectMotion(id, opts = {}) {
     renderInfo(); renderBands(); drawChart(); sync(); $('chartKeys').innerHTML = ''; return;
   }
   const take = tk.find(t => t.take_id === opts.take) || tk[0];
-  loadTake(take, opts.src || take.sources[0]?.id, !!opts.keep);
+  loadTake(take, opts.src || (take.sources.find(x => x.format === 'fbx') || take.sources[0])?.id, !!opts.keep);
 }
 
 // ---------------------------------------------------------------- details panel
@@ -541,7 +545,7 @@ function renderInfo() {
     h += fact('Take', t.take_id) + fact('Side', t.side) + fact('Duration', cur.duration.toFixed(2) + ' s') +
       fact('Frames', `${cur.frames} at ${Math.round(1 / cur.ft)} fps`) + fact('Skeleton', `${t.skeleton ? t.skeleton + ', ' : ''}${cur.joints} joints (${cur.fmt})`) + (cur.people > 1 ? fact('Performers', cur.people + ' in this take') : '') +
       fact('Units', cur.units + (cur.zUp ? ', Z up' : ', Y up') + (cur.units !== 'm' ? ', shown in metres' : '')) +
-      fact('Reps', t.rep_count) + fact('Level', pretty(t.difficulty)) + fact('Props', t.props) + fact('Form', pretty(t.form));
+      fact('Note', t.notes) + fact('Reps', t.rep_count) + fact('Level', pretty(t.difficulty)) + fact('Props', t.props) + fact('Form', pretty(t.form));
     if (per) h += fact('Performer', [t.performer_id, per.sex, per.age_band, per.height_cm && per.height_cm + ' cm', per.weight_kg && per.weight_kg + ' kg'].filter(Boolean).join(', ')) + fact('Skill', per.skill_level);
   } else h += fact('Sides', r.sides) + fact('Prop', r.prop) + fact('In the pilot', r.in_pilot) + fact('Takes planned', r.takes_per_side_planned && r.takes_per_side_planned + ' per side');
   h += '</dl>';
@@ -626,7 +630,7 @@ renderer.setAnimationLoop(now => {
     if (playing) advance(dt * S.spd);
     sample(S.t, pts); poseRig();
     if (cur.holder) { cur.holder.visible = S.mesh && cur.hasMesh && !S.mirror && !S.inplace; if (cur.holder.visible) cur.mixer.setTime(Math.min(S.t, cur.clipDur - 1e-4)); }
-    figure.visible = S.body; skel.visible = S.skel;
+    figure.visible = S.body && !(cur.holder && cur.holder.visible); skel.visible = S.skel;
     updateExtras();
     if (S.follow && rootPrev) { const [x, z] = rootXZ(pts), dx = x - rootPrev[0], dz = z - rootPrev[1]; camera.position.x += dx; camera.position.z += dz; controls.target.x += dx; controls.target.z += dz; rootPrev = [x, z]; setLight(); }
     else if (rootPrev) rootPrev = rootXZ(pts);
@@ -674,7 +678,7 @@ $('prev').addEventListener('click', () => { S.pg--; renderList(); });
 $('next').addEventListener('click', () => { S.pg++; renderList(); });
 $('rows').addEventListener('click', e => { const b = e.target.closest('.row'); if (b) selectMotion(b.dataset.id); });
 $('info').addEventListener('change', e => {
-  if (e.target.id === 'takeSel') { const t = takesBy[S.sel].find(x => x.take_id === e.target.value); loadTake(t, t.sources[0]?.id, false); }
+  if (e.target.id === 'takeSel') { const t = takesBy[S.sel].find(x => x.take_id === e.target.value); loadTake(t, (t.sources.find(x => x.format === 'fbx') || t.sources[0])?.id, false); }
   if (e.target.id === 'srcSel') loadTake(S.take, e.target.value, true);
 });
 $('info').addEventListener('click', e => {
@@ -741,7 +745,7 @@ function start(saved) {
   $('q').value = S.q; $('st').value = S.st; $('spd').value = String(S.spd);
   fillSelects(); renderList(); applyControls();
   const fromHash = rows.find(r => r.motion_id.toLowerCase() === location.hash.slice(1).toLowerCase())?.motion_id;
-  const first = (rows.find(r => takesBy[r.motion_id]?.some(t => t.sources.some(x => x.format === 'bvh'))) || rows.find(r => takesBy[r.motion_id]))?.motion_id;
+  const first = rows.find(r => takesBy[r.motion_id])?.motion_id;
   if (!rows.length) { msg('No samples yet', 'Add a sample folder and run tools/build_data.py.'); return; }
   selectMotion(fromHash || S.sel || first || rows[0].motion_id);
 }

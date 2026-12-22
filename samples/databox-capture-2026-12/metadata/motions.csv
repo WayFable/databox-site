@@ -1,8 +1,8 @@
 take_id,motion_id,is_synthetic,name_en,group,performers,take,session_date,skeleton,units,up_axis,file_bvh_120,file_fbx,notes
-DBX-CAP-T01,DBX-CAP-001,false,Studio take 1,Studio capture,,1,,OptiTrack Motive export,,Y,,motions/fbx/take_1.fbx,Motion name to be confirmed
-DBX-CAP-T02,DBX-CAP-002,false,Studio take 2,Studio capture,2,2,,OptiTrack Motive export,,Y,motions/bvh_120fps/take_2_A.bvh;motions/bvh_120fps/take_2_B.bvh,motions/fbx/take_2.fbx,Motion name to be confirmed
-DBX-CAP-T03,DBX-CAP-003,false,Studio take 3,Studio capture,1,3,,OptiTrack Motive export,,Y,motions/bvh_120fps/take_3.bvh,motions/fbx/take_3.fbx,Motion name to be confirmed
-DBX-CAP-T04,DBX-CAP-004,false,Studio take 4,Studio capture,1,4,,OptiTrack Motive export,,Y,motions/bvh_120fps/take_4.bvh,motions/fbx/take_4.fbx,Motion name to be confirmed
-DBX-CAP-T05,DBX-CAP-005,false,Studio take 5,Studio capture,1,5,,OptiTrack Motive export,,Y,motions/bvh_120fps/take_5.bvh,motions/fbx/take_5.fbx,Motion name to be confirmed
-DBX-CAP-T06,DBX-CAP-006,false,Studio take 6,Studio capture,1,6,,OptiTrack Motive export,,Y,motions/bvh_120fps/take_6.bvh,motions/fbx/take_6.fbx,Motion name to be confirmed
-DBX-CAP-T07,DBX-CAP-007,false,Studio take 7,Studio capture,2,7,,OptiTrack Motive export,,Y,motions/bvh_120fps/take_7_A.bvh;motions/bvh_120fps/take_7_B.bvh,motions/fbx/take_7.fbx,Motion name to be confirmed
+DBX-CAP-T01,DBX-CAP-001,false,Squat and stand,Everyday movement,,1,,OptiTrack Motive export,,Y,,motions/fbx/take_1.fbx,Name is a best guess from the motion; to be confirmed
+DBX-CAP-T02,DBX-CAP-002,false,Two people talking with gestures,Two-person interaction,2,2,,OptiTrack Motive export,,Y,motions/bvh_120fps/take_2_A.bvh;motions/bvh_120fps/take_2_B.bvh,motions/fbx/take_2.fbx,Name is a best guess from the motion; to be confirmed
+DBX-CAP-T03,DBX-CAP-003,false,Expressive arm movements in place,Expressive movement,1,3,,OptiTrack Motive export,,Y,motions/bvh_120fps/take_3.bvh,motions/fbx/take_3.fbx,Name is a best guess from the motion; to be confirmed
+DBX-CAP-T04,DBX-CAP-004,false,Walk forward with raised arms,Locomotion,1,4,,OptiTrack Motive export,,Y,motions/bvh_120fps/take_4.bvh,motions/fbx/take_4.fbx,Name is a best guess from the motion; to be confirmed
+DBX-CAP-T05,DBX-CAP-005,false,Cartwheel,Acrobatics,1,5,,OptiTrack Motive export,,Y,motions/bvh_120fps/take_5.bvh,motions/fbx/take_5.fbx,Name is a best guess from the motion; to be confirmed
+DBX-CAP-T06,DBX-CAP-006,false,Fall to the floor and get up,Floor work,1,6,,OptiTrack Motive export,,Y,motions/bvh_120fps/take_6.bvh,motions/fbx/take_6.fbx,Name is a best guess from the motion; to be confirmed
+DBX-CAP-T07,DBX-CAP-007,false,"Two people: one bends down, one walks in",Two-person interaction,2,7,,OptiTrack Motive export,,Y,motions/bvh_120fps/take_7_A.bvh;motions/bvh_120fps/take_7_B.bvh,motions/fbx/take_7.fbx,Name is a best guess from the motion; to be confirmed
