@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multiview capture · Databox by MI-RA Labs</title>
-<meta name="description" content="One take from the MI-RA Labs studio seen by seven synchronised cameras. Switch angles, sweep around the performer and see all seven at once.">
-<meta name="claude:search" content="A showcase page for Databox by MI-RA Labs that plays one motion capture take from seven synchronised cameras. A large stage shows one camera at a time, with a row of seven live thumbnails below, a grid mode that shows all angles at once, drag to sweep between cameras, an automatic camera tour and a timeline with frame stepping. Dark navy layout with orange accents.">
+<meta name="description" content="One take from the MI-RA Labs studio seen by sixteen synchronised cameras. Switch angles, sweep around the performer and see all sixteen at once.">
+<meta name="claude:search" content="A showcase page for Databox by MI-RA Labs that plays one motion capture take from sixteen synchronised cameras. A large stage shows one camera at a time, with sixteen live thumbnails below, a grid mode that shows all angles at once, drag to sweep between cameras, an automatic camera tour and a timeline with frame stepping. Dark navy layout with orange accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -53,7 +53,7 @@ h1 em{font-style:normal;color:var(--org)}
 .mv .dial{position:absolute;right:14px;bottom:14px;width:74px;height:74px;pointer-events:none}
 .mv .dial svg{width:100%;height:100%;overflow:visible}
 
-.thumbs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:8px;border-top:1px solid var(--line)}
+.thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;padding:8px;border-top:1px solid var(--line)}
 .thumbs button{position:relative;padding:0;border:1px solid var(--line);border-radius:5px;background:#0b1d36;overflow:hidden;cursor:pointer;aspect-ratio:16/9}
 .thumbs button canvas{display:block;width:100%;height:100%}
 .thumbs button span{position:absolute;left:5px;bottom:4px;font:500 9.5px var(--mono);letter-spacing:.06em;color:#c9d6e8;text-shadow:0 1px 2px #000}
@@ -96,16 +96,16 @@ h1 em{font-style:normal;color:var(--org)}
 
   <section class="intro">
     <div>
-      <span class="lbl">/ multiview capture · <b>7 cameras</b> · one take</span>
-      <h1>Seven angles,<br>one <em>moment</em></h1>
+      <span class="lbl">/ multiview capture · <b>16 cameras</b> · one take</span>
+      <h1>Sixteen angles,<br>one <em>moment</em></h1>
     </div>
-    <p>Seven cameras in the MI-RA Labs studio recorded this take at the same time. Switch angles, drag across the picture to walk around the performer, or show all seven at once. The frame stays the same whichever view you pick.</p>
+    <p>Sixteen cameras in the MI-RA Labs studio recorded this take at the same time. Switch angles, drag across the picture to walk around the performer, or show all sixteen at once. The frame stays the same whichever view you pick.</p>
   </section>
 
   <div class="mv" id="mv">
     <div class="stage" id="stage">
       <canvas class="main" id="main" role="img" aria-label="One take shown from the selected camera"></canvas>
-      <video id="vid" muted loop playsinline preload="none" aria-hidden="true" data-src="../media/multiview-grid.mp4"></video>
+      <video id="vid" muted loop playsinline preload="none" aria-hidden="true" data-src="../media/multiview-grid.mp4" data-src-sm="../media/multiview-grid-sm.mp4"></video>
       <span class="chip cam" id="camLbl">camera 01</span>
       <span class="chip rec"><i></i><span id="frm">frame 0 / 253</span></span>
       <span class="chip hint" id="hint">drag sideways to change angle</span>
@@ -126,21 +126,21 @@ h1 em{font-style:normal;color:var(--org)}
       </div>
       <div class="grp">
         <button id="tour" aria-pressed="true" title="Move to the next camera every few seconds">tour</button>
-        <button id="gridBtn" aria-pressed="false" title="Show all seven cameras at once">all 7</button>
+        <button id="gridBtn" aria-pressed="false" title="Show all sixteen cameras at once">all 16</button>
       </div>
     </div>
   </div>
-  <p class="note">Shown at 640 × 360 per camera so the page loads quickly (about 1.5 MB for all seven). The studio records each camera at 1920 × 1080, 30 frames a second. Keys: 1 to 7 pick a camera, ← and → step through them, space plays and pauses, G shows all seven.</p>
+  <p class="note">Shown at 640 × 360 per camera so the page loads quickly (about 3 MB for all sixteen, 2.5 MB on phones at 480 × 270). The studio records each camera at 1920 × 1080, 30 frames a second. Keys: ← and → step through the cameras, 1 to 9 pick one, space plays and pauses, G shows all sixteen.</p>
 
   <div class="facts">
-    <div><b>7</b><span>cameras on one take</span></div>
+    <div><b>16</b><span>cameras on one take</span></div>
     <div><b>30 fps</b><span>every camera, same frame</span></div>
     <div><b>1080p</b><span>per camera, as recorded</span></div>
     <div><b>8.4 s</b><span>this sample take</span></div>
   </div>
 
   <div class="uses">
-    <div><h3>Novel views</h3><p>Seven views of one body, at one moment, for 3D reconstruction, Gaussian splats and novel-view synthesis.</p></div>
+    <div><h3>Novel views</h3><p>Sixteen views of one body, at one moment, for 3D reconstruction, Gaussian splats and novel-view synthesis.</p></div>
     <div><h3>Pose from video</h3><p>Train and test pose estimators on angles that hide limbs, paired with motion capture as ground truth when you order both.</p></div>
     <div><h3>Camera-aware video models</h3><p>The same motion from different viewpoints, so a video model can learn what changes with the camera and what doesn't.</p></div>
   </div>
@@ -156,9 +156,10 @@ h1 em{font-style:normal;color:var(--org)}
 
 <script>
 {
-const N=7, COLS=4, CW=640, CH=360, FPS=30, FRAMES=253;
+const N=16, COLS=4, ROWS=4, CW=640, CH=360, FPS=30, FRAMES=253;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
 const stage=$('stage'), main=$('main'), ctx=main.getContext('2d'), vid=$('vid');
 const poster=new Image(); poster.src='../media/multiview-poster.jpg';
 let src=poster, cam=0, prevCam=0, fadeT=1, grid=false, tour=!RM, tourAt=0, loaded=false, wantPlay=false, userPaused=false, scrubbing=false;
@@ -169,7 +170,7 @@ for(let i=0;i<N;i++){
   const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-pressed',i===0);
   b.setAttribute('aria-label','Camera '+(i+1));
   const c=document.createElement('canvas'); c.width=192; c.height=108;
-  const s=document.createElement('span'); s.textContent='CAM 0'+(i+1);
+  const s=document.createElement('span'); s.textContent='CAM '+pad(i+1);
   b.append(c,s); $('thumbs').append(b);
   b.onclick=()=>{stopTour(); setCam(i);};
   thumbs.push({b,c,x:c.getContext('2d')});
@@ -203,20 +204,14 @@ function draw(){
   const W=main.width,H=main.height;
   ctx.fillStyle='#0b1d36'; ctx.fillRect(0,0,W,H);
   if(grid){
-    const gw=W/COLS, gh=H/2, f=Math.max(10,Math.round(W/90));
+    const gw=W/COLS, gh=H/ROWS, f=Math.max(9,Math.round(W/110));
     ctx.font=`500 ${f}px "JetBrains Mono",monospace`; ctx.textBaseline='top';
     for(let i=0;i<N;i++){
       const x=(i%COLS)*gw, y=Math.floor(i/COLS)*gh;
       blit(ctx,i,x+1,y+1,gw-2,gh-2);
       ctx.fillStyle='rgba(4,20,42,.72)'; ctx.fillRect(x+8,y+8,f*5.4,f*1.7);
-      ctx.fillStyle=i===cam?'#fe6601':'#c9d6e8'; ctx.fillText('CAM 0'+(i+1),x+8+f*.5,y+8+f*.35);
+      ctx.fillStyle=i===cam?'#fe6601':'#c9d6e8'; ctx.fillText('CAM '+pad(i+1),x+8+f*.5,y+8+f*.35);
     }
-    const x=3*gw, y=gh;
-    ctx.fillStyle='#04142a'; ctx.fillRect(x+1,y+1,gw-2,gh-2);
-    ctx.fillStyle='#fe6601'; ctx.font=`700 ${Math.round(f*2.6)}px Archivo,system-ui,sans-serif`; ctx.textBaseline='middle';
-    ctx.fillText('7 views',x+f*1.6,y+gh*.42);
-    ctx.fillStyle='#93a8c4'; ctx.font=`500 ${f}px "JetBrains Mono",monospace`;
-    ctx.fillText('one take, one frame',x+f*1.6,y+gh*.62);
   }else{
     if(fadeT<1&&prevCam!==cam){ blit(ctx,prevCam,0,0,W,H); ctx.globalAlpha=fadeT; }
     blit(ctx,cam,0,0,W,H); ctx.globalAlpha=1;
@@ -231,14 +226,14 @@ function draw(){
 function setCam(i){
   i=(i%N+N)%N; if(i===cam) return;
   prevCam=cam; cam=i; fadeT=(RM||vid.paused)?1:0;
-  $('camLbl').textContent='camera 0'+(i+1);
+  $('camLbl').textContent='camera '+pad(i+1);
   thumbs.forEach((t,k)=>t.b.setAttribute('aria-pressed',k===i));
   main.setAttribute('aria-label','One take shown from camera '+(i+1));
   drawDial(); draw();
 }
 function setGrid(on){
   grid=on; $('gridBtn').setAttribute('aria-pressed',on);
-  $('camLbl').textContent=on?'all 7 cameras':'camera 0'+(cam+1);
+  $('camLbl').textContent=on?'all 16 cameras':'camera '+pad(cam+1);
   if(on) stopTour();
   drawDial(); draw();
 }
@@ -247,7 +242,8 @@ function stopTour(){tour=false; $('tour').setAttribute('aria-pressed',false);}
 /* deferred loading: fetch the video only when the component is near the screen */
 function load(){
   if(loaded) return; loaded=true;
-  vid.src=vid.dataset.src; vid.preload='auto'; vid.load();
+  const small=innerWidth<760||(navigator.connection&&navigator.connection.saveData);
+  vid.src=small?vid.dataset.srcSm:vid.dataset.src; vid.preload='auto'; vid.load();
   vid.addEventListener('progress',()=>{try{if(vid.buffered.length)$('load').style.transform=`scaleX(${vid.buffered.end(vid.buffered.length-1)/vid.duration})`;}catch(e){}});
   vid.addEventListener('canplaythrough',()=>{$('load').style.opacity=0;},{once:true});
   vid.addEventListener('loadeddata',()=>{src=vid; draw(); if(wantPlay) play();},{once:true});
@@ -294,21 +290,21 @@ let dragX=null, dragCam=0;
 stage.addEventListener('pointerdown',e=>{ if(e.target.closest('button')) return; dragX=e.clientX; dragCam=cam; stage.setPointerCapture(e.pointerId); stage.classList.add('drag'); });
 stage.addEventListener('pointermove',e=>{
   if(dragX===null) return;
-  const dx=e.clientX-dragX, stepPx=Math.max(40,stage.clientWidth/10);
+  const dx=e.clientX-dragX, stepPx=Math.max(28,stage.clientWidth/16);
   if(Math.abs(dx)>6){ stopTour(); if(grid) setGrid(false); $('hint').style.opacity=0; }
   setCam(dragCam+Math.round(dx/stepPx));
 });
 const endDrag=()=>{dragX=null; stage.classList.remove('drag');};
 stage.addEventListener('pointerup',endDrag); stage.addEventListener('pointercancel',endDrag);
 stage.addEventListener('click',e=>{ if(!grid||e.target.closest('button')) return;
-  const r=stage.getBoundingClientRect(), i=Math.floor((e.clientX-r.left)/r.width*COLS)+COLS*Math.floor((e.clientY-r.top)/r.height*2);
+  const r=stage.getBoundingClientRect(), i=Math.floor((e.clientX-r.left)/r.width*COLS)+COLS*Math.floor((e.clientY-r.top)/r.height*ROWS);
   if(i<N){ setGrid(false); setCam(i); }
 });
 
 document.addEventListener('keydown',e=>{
   if((e.target.closest&&e.target.closest('input,select,textarea'))||e.metaKey||e.ctrlKey||e.altKey) return;
   const r=$('mv').getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
-  if(e.key>='1'&&e.key<='7'){ stopTour(); setGrid(false); setCam(+e.key-1); }
+  if(e.key>='1'&&e.key<='9'){ stopTour(); setGrid(false); setCam(+e.key-1); }
   else if(e.key==='ArrowRight'){ stopTour(); setGrid(false); setCam(cam+1); e.preventDefault(); }
   else if(e.key==='ArrowLeft'){ stopTour(); setGrid(false); setCam(cam-1); e.preventDefault(); }
   else if(e.key===' '){ $('play').click(); e.preventDefault(); }
