@@ -291,8 +291,9 @@ function buildRig(m) {
   const s = Math.min(Math.max(m.height / 1.75, 0.4), 1.4);
   const kids = m.names.map(() => 0); m.parents.forEach(p => { if (p >= 0) kids[p]++; });
   segs = []; dots = []; const headDone = new Set();
+  const helper = i => i >= 0 && /^(root|reference|ref|world|armature)$/.test(roleOf(m.names[i]).part) && m.parents[i] < 0;
   m.parents.forEach((p, i) => {
-    if (p < 0) return;
+    if (p < 0 || helper(p)) return; // no limb from a scene root or reference bone to the hips
     va.fromArray(pts, p * 3); vb.fromArray(pts, i * 3); const len = va.distanceTo(vb);
     if (len < 1e-4 * s) return;
     const k = kindOf(m.names[p]);
@@ -307,8 +308,8 @@ function buildRig(m) {
     segs.push({ a: p, b: i, mesh: mesh || new THREE.Object3D(), stick, kind: k });
   });
   m.names.forEach((nm, i) => { // heads with nothing after them
-    if (kindOf(nm) === 'head' && !kids[i]) { const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.1 * s, 20, 14), bodyMat); mesh.castShadow = true; figure.add(mesh); segs.push({ a: i, b: i, mesh, kind: 'head', solo: true }); }
-    const d = new THREE.Mesh(new THREE.SphereGeometry((/ end$/.test(nm) ? 0.011 : 0.017) * s, 10, 8), dotMat); d.renderOrder = 11; skel.add(d); dots.push(d);
+    if (kindOf(nm) === 'head' && !kids[i] && kindOf(m.names[m.parents[i]] || '') !== 'head') { const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.1 * s, 20, 14), bodyMat); mesh.castShadow = true; figure.add(mesh); segs.push({ a: i, b: i, mesh, kind: 'head', solo: true }); }
+    const d = new THREE.Mesh(new THREE.SphereGeometry((/ end$/.test(nm) ? 0.011 : 0.017) * s, 10, 8), dotMat); d.renderOrder = 11; d.visible = !helper(i); skel.add(d); dots.push(d);
   });
   if (m.holder) scene.add(m.holder);
   buildExtras(m, s);

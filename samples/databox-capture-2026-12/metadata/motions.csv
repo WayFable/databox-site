@@ -1,5 +1,5 @@
 take_id,motion_id,is_synthetic,name_en,group,performers,take,session_date,skeleton,units,up_axis,file_bvh_120,file_fbx,notes
-DBX-CAP-T01,DBX-CAP-001,false,Squat and stand,Everyday movement,,1,,OptiTrack Motive export,,Y,,motions/fbx/take_1.fbx,Name is a best guess from the motion; to be confirmed
+DBX-CAP-T01,DBX-CAP-001,false,Squat and stand,Everyday movement,1,1,,OptiTrack Motive export,,Y,motions/bvh_120fps/take_1.bvh,motions/fbx/take_1.fbx,Name is a best guess from the motion; to be confirmed. BVH converted from the FBX (tools/fbx_to_bvh.mjs)
 DBX-CAP-T02,DBX-CAP-002,false,Two people talking with gestures,Two-person interaction,2,2,,OptiTrack Motive export,,Y,motions/bvh_120fps/take_2_A.bvh;motions/bvh_120fps/take_2_B.bvh,motions/fbx/take_2.fbx,Name is a best guess from the motion; to be confirmed
 DBX-CAP-T03,DBX-CAP-003,false,Expressive arm movements in place,Expressive movement,1,3,,OptiTrack Motive export,,Y,motions/bvh_120fps/take_3.bvh,motions/fbx/take_3.fbx,Name is a best guess from the motion; to be confirmed
 DBX-CAP-T04,DBX-CAP-004,false,Walk forward with raised arms,Locomotion,1,4,,OptiTrack Motive export,,Y,motions/bvh_120fps/take_4.bvh,motions/fbx/take_4.fbx,Name is a best guess from the motion; to be confirmed
