@@ -30,7 +30,7 @@ const hasSynth = D.takes.some(t => yes(t.is_synthetic));
 const S = {
   q: '', ty: 'all', gr: 'all', st: 'all', pg: 0, sel: null, take: null, src: null,
   t: 0, spd: 1, loop: 'take', segi: -1, a: null, b: null,
-  body: true, skel: false, mesh: true, subs: true, follow: false, trails: false, ghosts: false, com: false,
+  body: true, skel: false, mesh: false, subs: true, follow: false, trails: false, ghosts: false, com: false,
   inplace: false, mirror: false, style: 'solid', op: 1, grid: true, angles: false, fi: 0.85, ri: 0.7, li: store.get('li', 2.2), la: store.get('la', 35), bg: 'studio', chart: store.get('chart', ['kneeL', 'kneeR', 'hipL', 'hipR']),
 };
 const PER = 12;
@@ -156,7 +156,19 @@ async function parseFBX(b64) {
   const parents = nodes.map(n => { let p = n.parent; while (p && !idx.has(p)) p = p.parent; return p ? idx.get(p) : -1; });
   const names = nodes.map(n => n.name || 'joint');
   const holder = new THREE.Group(); holder.add(obj);
-  const mixer = new THREE.AnimationMixer(obj); mixer.clipAction(clip).play();
+  // Bind tracks ourselves: with two performers the file repeats every bone name, and a plain
+  // AnimationMixer would drive the first performer twice and leave the second one still.
+  const tops = []; obj.traverse(o => { if ((o.isBone || nodes.includes(o)) && !(o.parent && (o.parent.isBone || nodes.includes(o.parent)))) tops.push(o); });
+  const seen = {}, binds = [];
+  for (const t of clip.tracks) {
+    const dot = t.name.lastIndexOf('.'), nodeName = t.name.slice(0, dot), prop = t.name.slice(dot + 1);
+    if (!['position', 'quaternion', 'scale'].includes(prop)) continue;
+    const k = seen[t.name] = (seen[t.name] ?? -1) + 1;
+    const top = tops[Math.min(k, tops.length - 1)] || obj;
+    const node = top.name === nodeName ? top : top.getObjectByName(nodeName) || obj.getObjectByName(nodeName);
+    if (node) binds.push({ node, prop, interp: t.createInterpolant() });
+  }
+  const mixer = { setTime(time) { for (const b of binds) { const v = b.interp.evaluate(time); if (b.prop === 'quaternion') b.node.quaternion.fromArray(v); else b.node[b.prop].fromArray(v); } } };
   let frames = 0; for (const t of clip.tracks) frames = Math.max(frames, t.times.length);
   frames = Math.max(2, frames);
   const ft = clip.duration / (frames - 1) || 1 / 30;
@@ -266,11 +278,11 @@ const BG = { studio: '#04142a', light: '#eef1f5', green: '#00b140', black: '#000
 
 const figure = new THREE.Group(), skel = new THREE.Group(), extras = new THREE.Group();
 scene.add(figure, skel, extras);
-const bodyMat = new THREE.MeshPhysicalMaterial({ color: '#e6ebf2', roughness: .48, metalness: 0, sheen: .6, sheenRoughness: .5, sheenColor: new THREE.Color('#ffffff'), clearcoat: .08 });
+const bodyMat = new THREE.MeshStandardMaterial({ color: '#c9d6e8', roughness: .55, metalness: .05 });
 const stickMat = new THREE.MeshBasicMaterial({ color: '#eef3fa', depthTest: false, transparent: true, opacity: .9 });
 const dotMat = new THREE.MeshBasicMaterial({ color: '#fe6601', depthTest: false });
 const UP = new THREE.Vector3(0, 1, 0), va = new THREE.Vector3(), vb = new THREE.Vector3(), vd = new THREE.Vector3();
-let cur = null, pts = null, segs = [], dots = [], balls = [], rootPrev = null;
+let cur = null, pts = null, segs = [], dots = [], rootPrev = null;
 
 function clearGroup(g) { while (g.children.length) { const c = g.children.pop(); c.traverse(o => { o.geometry?.dispose?.(); }); } }
 function buildRig(m) {
@@ -278,7 +290,7 @@ function buildRig(m) {
   pts = new Float32Array(m.names.length * 3); m.at(0, pts);
   const s = Math.min(Math.max(m.height / 1.75, 0.4), 1.4);
   const kids = m.names.map(() => 0); m.parents.forEach(p => { if (p >= 0) kids[p]++; });
-  segs = []; dots = []; balls = []; const headDone = new Set(), jointR = [];
+  segs = []; dots = []; const headDone = new Set();
   m.parents.forEach((p, i) => {
     if (p < 0) return;
     va.fromArray(pts, p * 3); vb.fromArray(pts, i * 3); const len = va.distanceTo(vb);
@@ -288,10 +300,8 @@ function buildRig(m) {
     if (k === 'head' && headDone.has(p)) mesh = null;
     else if (k === 'head') (headDone.add(p), mesh = new THREE.Mesh(new THREE.SphereGeometry(Math.max(0.1 * s, Math.min(len * 0.55, 0.13 * s)), 20, 14), bodyMat));
     else if (k === 'face') mesh = null;
-    else { let r = RADIUS[k] ? RADIUS[k] * s : Math.min(Math.max(len * 0.15, 0.01 * s), 0.06 * s); r = Math.min(r, len * 0.9);
-      // tapered limb: wide at the parent joint, narrower at the child, closed by joint spheres
-      mesh = new THREE.Mesh(new THREE.CylinderGeometry(r * (k === 'trunk' ? 0.95 : 0.78), r, len, 18, 1, true), bodyMat);
-      jointR[p] = Math.max(jointR[p] || 0, r); jointR[i] = Math.max(jointR[i] || 0, r * (k === 'trunk' ? 0.95 : 0.78)); }
+    else { const r = RADIUS[k] ? RADIUS[k] * s : Math.min(Math.max(len * 0.15, 0.01 * s), 0.06 * s);
+      mesh = new THREE.Mesh(new THREE.CapsuleGeometry(Math.min(r, len * 0.9), len, 4, 12), bodyMat); }
     if (mesh) { mesh.castShadow = true; figure.add(mesh); }
     const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.0065 * s, 0.0065 * s, 1, 6), stickMat); stick.renderOrder = 10; skel.add(stick);
     segs.push({ a: p, b: i, mesh: mesh || new THREE.Object3D(), stick, kind: k });
@@ -300,7 +310,6 @@ function buildRig(m) {
     if (kindOf(nm) === 'head' && !kids[i]) { const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.1 * s, 20, 14), bodyMat); mesh.castShadow = true; figure.add(mesh); segs.push({ a: i, b: i, mesh, kind: 'head', solo: true }); }
     const d = new THREE.Mesh(new THREE.SphereGeometry((/ end$/.test(nm) ? 0.011 : 0.017) * s, 10, 8), dotMat); d.renderOrder = 11; skel.add(d); dots.push(d);
   });
-  jointR.forEach((r, i) => { if (!r) return; const b = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), bodyMat); b.castShadow = true; figure.add(b); balls.push([i, b]); });
   if (m.holder) scene.add(m.holder);
   buildExtras(m, s);
 }
@@ -314,7 +323,6 @@ function poseRig() {
     if (g.stick) { g.stick.position.copy(g.mesh.position); g.stick.quaternion.copy(g.mesh.quaternion); g.stick.scale.y = L; }
   }
   dots.forEach((d, i) => d.position.fromArray(pts, i * 3));
-  for (const [i, b] of balls) b.position.fromArray(pts, i * 3);
 }
 
 // ---------------------------------------------------------------- showcase layers: trails, ghosts, centre of mass, contacts
@@ -467,10 +475,9 @@ function setLight() {
 function setStyle() {
   const sil = S.style === 'silhouette';
   bodyMat.wireframe = S.style === 'wire';
-  bodyMat.color.set(sil ? (S.bg === 'black' || S.bg === 'studio' ? '#ffffff' : '#000000') : S.style === 'skin' ? '#c99a7a' : (S.bg === 'light' ? '#f4f6f9' : '#e6ebf2'));
-  bodyMat.sheen = sil ? 0 : .6;
+  bodyMat.color.set(sil ? (S.bg === 'black' || S.bg === 'studio' ? '#ffffff' : '#000000') : (S.bg === 'light' ? '#f4f6f9' : '#c9d6e8'));
   bodyMat.emissive.set(sil ? bodyMat.color : '#000000');
-  bodyMat.roughness = sil ? 1 : S.style === 'skin' ? .62 : .48;
+  bodyMat.roughness = sil ? 1 : .55;
   bodyMat.opacity = S.op; bodyMat.transparent = S.op < 1; bodyMat.depthWrite = S.op >= 1; bodyMat.needsUpdate = true;
 }
 function setBg() {
@@ -525,7 +532,7 @@ function selectMotion(id, opts = {}) {
     renderInfo(); renderBands(); drawChart(); sync(); $('chartKeys').innerHTML = ''; return;
   }
   const take = tk.find(t => t.take_id === opts.take) || tk[0];
-  loadTake(take, opts.src || (take.sources.find(x => x.format === 'fbx') || take.sources[0])?.id, !!opts.keep);
+  loadTake(take, opts.src || take.sources[0]?.id, !!opts.keep);
 }
 
 // ---------------------------------------------------------------- details panel
@@ -678,7 +685,7 @@ $('prev').addEventListener('click', () => { S.pg--; renderList(); });
 $('next').addEventListener('click', () => { S.pg++; renderList(); });
 $('rows').addEventListener('click', e => { const b = e.target.closest('.row'); if (b) selectMotion(b.dataset.id); });
 $('info').addEventListener('change', e => {
-  if (e.target.id === 'takeSel') { const t = takesBy[S.sel].find(x => x.take_id === e.target.value); loadTake(t, (t.sources.find(x => x.format === 'fbx') || t.sources[0])?.id, false); }
+  if (e.target.id === 'takeSel') { const t = takesBy[S.sel].find(x => x.take_id === e.target.value); loadTake(t, t.sources[0]?.id, false); }
   if (e.target.id === 'srcSel') loadTake(S.take, e.target.value, true);
 });
 $('info').addEventListener('click', e => {
@@ -710,7 +717,7 @@ const DEFAULTS = { body: true, skel: false, subs: true, follow: false, trails: f
 function applyControls() {
   for (const id of ['body', 'skel', 'subs', 'follow', 'trails', 'ghosts', 'com', 'inplace', 'mirror', 'angles']) $(id).checked = !!S[id];
   for (const id of ['style', 'op', 'bg', 'li', 'la', 'fi', 'ri']) $(id).value = S[id];
-  $('chartBox').hidden = !S.angles; setStyle(); setBg(); setLight(); drawChart();
+  $('mesh').checked = !!S.mesh; $('chartBox').hidden = !S.angles; setStyle(); setBg(); setLight(); drawChart();
 }
 function openSettings(o) { $('settings').hidden = !o; $('gear').setAttribute('aria-expanded', o); }
 $('gear').addEventListener('click', () => openSettings($('settings').hidden));
