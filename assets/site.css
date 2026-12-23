@@ -404,7 +404,8 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line)}
 .phead p{color:#c9d6e8;font-size:19px;max-width:560px}
 .phead+main>section:first-child{padding-top:60px}
 /* home: three ideas */
-.tri{padding:90px 0 70px}
+.tri{padding:20px 0 90px}
+body[data-page=home] .hero{min-height:min(100vh,880px)}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
 .trio a{display:grid;gap:14px;align-content:start;padding:34px 30px 34px 0;text-decoration:none;border-right:1px solid var(--line)}
 .trio a+a{padding-left:30px}.trio a:last-child{border-right:0}
