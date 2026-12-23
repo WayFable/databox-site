@@ -20,9 +20,9 @@ The site takes made-to-order requests in three ways, all ending in the same inbo
 
 - **Order form** (`#order` on the page) posts to `/api/request`. If the inbox isn't set up, or the API can't be reached, it opens the visitor's email app with the request filled in, addressed to mira@ihubiitmandi.in, and shows the text to copy.
 - **MCP server** at `/mcp` (served by `api/mcp.js`) lets AI agents such as Claude read what Data-box records and send a request for their user. Tools: `get_databox_overview`, `list_data_streams`, `get_request_options`, `submit_capture_request`. It is stateless Streamable HTTP with JSON responses and no dependencies.
-- **Agent-readable files**: `llms.txt` and `databox.json` describe Data-box, the eight data streams and the request fields.
+- **Agent-readable files**: `llms.txt` and `databox.json` describe Data-box, the capture classes, formats, robot-ready task types and the request fields.
 
-Shared facts and validation live in `lib/databox.js`. Keep prices and turnaround out unless MI-RA Labs decides to publish them.
+Shared facts, the eight capture classes, the formats list with their status, and validation live in `lib/databox.js`. Keep the status words honest: mark a class or format `sample` only once its files are public. Keep prices and turnaround out unless MI-RA Labs decides to publish them.
 
 ### Set up the request inbox (Google Sheet and email)
 
