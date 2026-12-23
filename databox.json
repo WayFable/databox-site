@@ -1,6 +1,6 @@
 {
-  "name": "Databox by MI-RA Labs",
-  "about": "Databox is the dataset initiative of MI-RA Labs (Multimodal Intelligence for Real-World Applications) at the IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh, India. It records custom, made-to-order human motion and multimodal datasets for AI video generation, animation, robotics and Physical AI.",
+  "name": "Data-box by MI-RA Labs",
+  "about": "Data-box is the dataset initiative of MI-RA Labs (Multimodal Intelligence for Real-World Applications) at the IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh, India. It records custom, made-to-order human motion and multimodal datasets for AI video generation, animation, robotics and Physical AI.",
   "facilities": [
     "Capture Room: a volumetric rig of 16 Blackmagic cameras inside an anechoic chamber",
     "Multi-Sensor Room: OptiTrack motion capture, LiDAR, mmWave radar and depth sensing",

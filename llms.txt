@@ -1,6 +1,6 @@
-# Databox by MI-RA Labs
+# Data-box by MI-RA Labs
 
-> Databox is the dataset initiative of MI-RA Labs (Multimodal Intelligence for Real-World Applications) at the IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh, India. It records custom, made-to-order human motion and multimodal datasets for AI video generation, animation, robotics and Physical AI. Every capture is made to order and quoted per request.
+> Data-box is the dataset initiative of MI-RA Labs (Multimodal Intelligence for Real-World Applications) at the IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh, India. It records custom, made-to-order human motion and multimodal datasets for AI video generation, animation, robotics and Physical AI. Every capture is made to order and quoted per request.
 
 ## Order a custom capture
 
@@ -11,7 +11,7 @@
 
 ## See sample takes
 
-- [Motion viewer](/viewer/): plays Databox motion capture in 3D in the browser: seven OptiTrack takes recorded at the MI-RA Labs studio, in BVH and FBX, with joint angles and balance. Take names are working titles.
+- [Motion viewer](/viewer/): plays Data-box motion capture in 3D in the browser: seven OptiTrack takes recorded at the MI-RA Labs studio, in BVH and FBX, with joint angles and balance. Take names are working titles.
 - [Multiview](/multiview/): one studio take seen by sixteen cameras at once. Switch angles, sweep around the performer, or show all sixteen together.
 
 ## What you can ask for

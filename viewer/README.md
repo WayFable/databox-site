@@ -1,6 +1,6 @@
-# Databox motion viewer
+# Data-box motion viewer
 
-A browser viewer for Databox motion capture, built on Three.js. It plays every take in the
+A browser viewer for Data-box motion capture, built on Three.js. It plays every take in the
 `samples/` folder on a stylised 3D figure or skeleton, with the catalogue, labels and
 showcase tools. No server and no build step: open `index.html` from any static host
 (Vercel, the website's `/viewer/` folder) or from disk. The 3D library loads from jsDelivr,
@@ -8,7 +8,7 @@ so the first visit needs an internet connection.
 
 ## Add or update samples (no code changes)
 
-1. Put a Databox delivery folder in `samples/`, laid out like `databox-sample-v0`:
+1. Put a Data-box delivery folder in `samples/`, laid out like `databox-sample-v0`:
    `metadata/motions.csv` (one row per take), and optionally `metadata/catalogue.csv`,
    `metadata/labels.jsonl`, `metadata/performers.csv`, plus the motion files the rows name.
 2. Run `python3 -I tools/build_data.py` from this folder (or give the samples folder and
