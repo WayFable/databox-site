@@ -32,7 +32,7 @@ const S = {
   q: '', ty: 'all', gr: 'all', st: 'all', pg: 0, sel: null, take: null, src: null,
   t: 0, spd: 1, loop: 'take', segi: -1, a: null, b: null,
   body: true, skel: false, mesh: false, subs: true, follow: false, trails: false, ghosts: false, com: false,
-  inplace: false, mirror: false, figure: 'clay', style: 'solid', op: 1, grid: true, angles: false, fi: 0.85, ri: 0.7, li: store.get('li', 2.2), la: store.get('la', 35), bg: 'studio', chart: store.get('chart', ['kneeL', 'kneeR', 'hipL', 'hipR']),
+  inplace: false, mirror: false, figure: 'capsule', style: 'solid', op: 1, grid: true, angles: false, fi: 0.85, ri: 0.7, li: store.get('li', 2.2), la: store.get('la', 35), bg: 'studio', chart: store.get('chart', ['kneeL', 'kneeR', 'hipL', 'hipR']),
 };
 const PER = 12;
 const pretty = s => String(s || '').replace(/_/g, ' ').replace(/^\w/, c => c.toUpperCase());
@@ -333,7 +333,7 @@ function buildRig(m) {
 // Clay body: made from the take's own skeleton (body.js), only for BVH takes, which carry joint rotations.
 function buildClay(m) {
   clearGroup(clay); bodies = [];
-  if (!m.Q || !m.rest || !m.members) return;
+  if (!m.Q || !m.rest || !m.members || S.figure !== 'clay') return; // built only when someone picks the clay body
   if (!m.bodies) { const kinds = m.names.map(kindOf); m.bodies = m.members.map(mem => buildBody(m.rest, m.names, m.parents, kinds, mem, { h: LITE ? .015 : .012 })); }
   rawP = new Float32Array(m.names.length * 3); rawQ = new Float32Array(m.names.length * 4);
   for (const b of m.bodies) {
@@ -759,7 +759,7 @@ $('chartKeys').addEventListener('change', e => { const id = e.target.dataset.a; 
 $('bg').addEventListener('change', e => { S.bg = e.target.value; setBg(); });
 $('frame').addEventListener('change', e => setFrame(e.target.value));
 $('still').addEventListener('click', still);
-const DEFAULTS = { body: true, figure: 'clay', skel: false, subs: true, follow: false, trails: false, ghosts: false, com: false, inplace: false, mirror: false, angles: false, style: 'solid', op: 1, bg: 'studio', li: 2.2, la: 35, fi: 0.85, ri: 0.7, grid: true };
+const DEFAULTS = { body: true, figure: 'capsule', skel: false, subs: true, follow: false, trails: false, ghosts: false, com: false, inplace: false, mirror: false, angles: false, style: 'solid', op: 1, bg: 'studio', li: 2.2, la: 35, fi: 0.85, ri: 0.7, grid: true };
 function applyControls() {
   for (const id of ['body', 'skel', 'subs', 'follow', 'trails', 'ghosts', 'com', 'inplace', 'mirror', 'angles']) $(id).checked = !!S[id];
   for (const id of ['figure', 'style', 'op', 'bg', 'li', 'la', 'fi', 'ri']) $(id).value = S[id];
@@ -775,7 +775,7 @@ $('angles').addEventListener('change', e => { S.angles = e.target.checked; $('ch
 $('fi').addEventListener('input', e => { S.fi = +e.target.value; setLight(); });
 $('ri').addEventListener('input', e => { S.ri = +e.target.value; setLight(); });
 $('style').addEventListener('change', e => { S.style = e.target.value; setStyle(); });
-$('figure').addEventListener('change', e => { S.figure = e.target.value; setStyle(); });
+$('figure').addEventListener('change', e => { S.figure = e.target.value; if (cur && S.figure === 'clay' && !bodies.length) buildClay(cur); setStyle(); });
 $('op').addEventListener('input', e => { S.op = +e.target.value; setStyle(); });
 $('share').addEventListener('click', async () => {
   const url = location.href.split('#')[0] + '#' + (S.sel || '').toLowerCase();
