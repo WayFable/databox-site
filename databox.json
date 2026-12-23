@@ -136,7 +136,7 @@
   ],
   "order": {
     "how": "Send a custom capture request. MI-RA Labs replies by email with questions and a quote.",
-    "web_form": "/#order",
+    "web_form": "/order/#order",
     "api": {
       "method": "POST",
       "url": "/api/request",

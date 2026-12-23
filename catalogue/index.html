@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue · Data-box by MI-RA Labs</title>
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#04142a">
+<meta name="description" content="The Data-box catalogue: eight capture classes, robot-ready data and supported formats, each with its status.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-page="catalogue/">
+
+<nav><div class="bar"><div class="in">
+  <a class="mark" href="../" aria-label="Data-box by MI-RA Labs home">Data-box <small>by MI-RA Labs</small></a>
+  <div class="links" id="links">
+    <a href="../catalogue/" aria-current="page">Catalogue</a>
+    <a href="../synthetic/">Synthetic data</a>
+    <a href="../viewer/">Motion viewer</a>
+    <a href="../#studio">Studio</a>
+    <a class="mo" href="../multiview/">Multiview</a>
+    <a class="mo" href="../order/">Order a capture</a>
+  </div>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="links">menu</button>
+  <a class="btn" href="../order/#order">order a capture</a>
+</div></div></nav>
+
+<header class="phead">
+  <div class="wrap">
+    <span class="lbl">/ catalogue</span>
+    <h1>Eight capture classes,<br>one clock</h1>
+    <p>Every dataset sorted by how it is captured, with an honest status for each.</p>
+  </div>
+</header>
+
+<main>
+<section class="light" id="databox">
+  <div class="wrap">
+    <div class="legend"><span class="stt ok">sample available</span><span class="stt req">on request</span><span class="stt soon">coming soon</span></div>
+    <div class="cls reveal" id="classes">
+      <article class="cl"><span class="no">01</span><h3>Exocentric mocap</h3><span class="what">skeleton · hands · objects</span><p>Optical motion capture from cameras around the performer. Body skeletons are ready to open; hand and object tracking is captured on request.</p><span class="stt ok">sample available</span><a href="../viewer/">open the motion viewer →</a></article>
+      <article class="cl"><span class="no">02</span><h3>Multiview 360° RGB</h3><span class="what">calibrated · 4D reconstruction-ready</span><p>Sixteen synchronised cameras around the capture volume, for 3D and 4D human reconstruction. Camera calibration is shared on request.</p><span class="stt ok">sample available</span><a href="../multiview/">open the multiview player →</a></article>
+      <article class="cl"><span class="no">03</span><h3>Egocentric</h3><span class="what">head · wrist · gaze</span><p>What the performer sees and where they look, from head and wrist cameras, for imitation learning from a first-person view.</p><span class="stt soon">coming soon</span></article>
+      <article class="cl flag"><span class="tagf">flagship</span><span class="no">04</span><h3>Ego + Exo fused</h3><span class="what">egocentric and exocentric on a single clock</span><p>The first-person view and the outside view of the same moment, locked together, with object pose and contact labels.</p><span class="stt dk soon">in preparation</span></article>
+      <article class="cl"><span class="no">05</span><h3>Spatial</h3><span class="what">LiDAR · depth · mmWave radar</span><p>Room-scale geometry and motion from the Multi-Sensor Room, recorded beside the cameras and mocap.</p><span class="stt req">on request</span></article>
+      <article class="cl"><span class="no">06</span><h3>Contact &amp; physiology</h3><span class="what">force · tactile · EMG · EEG</span><p>What the body does beneath the motion: muscle activity, brain signals and, as sensors arrive, contact force and touch.</p><span class="stt req">on request</span></article>
+      <article class="cl"><span class="no">07</span><h3>Robot-native</h3><span class="what">teleoperation · joint states · actions · stereo</span><p>Episodes recorded from the robot's side: operator commands, joint states, actions and stereo views.</p><span class="stt soon">coming soon</span></article>
+      <article class="cl"><span class="no">08</span><h3>Synthetic &amp; SimReady</h3><span class="what">simulated episodes · scenes · assets</span><p>Simulated episodes, scenes and assets built from our real captures, with physics and logic built in, each paired with the measured ground truth it came from.</p><span class="stt req">generated on request</span><a href="../synthetic/">plan a synthetic set →</a></article>
+    </div>
+    <div class="cta reveal" style="margin-top:22px;background:radial-gradient(80% 140% at 100% 0,rgba(254,102,1,.22),transparent 60%),#0b2a50;border-color:#0b2a50;color:var(--ink)">
+      <div><span class="lbl" style="color:#9cc7f5">/ first reference benchmark · <b>in preparation</b></span><h3 style="margin-top:10px">Bimanual hand-object tasks, end to end</h3><p>Ego and exo capture on one clock, object pose, contact labels, a simulated twin of every episode, and exports in LeRobot and OpenUSD. Published with its full pipeline, as a benchmark anyone can check against.</p></div>
+      <a class="btn" href="../order/#order">ask to hear when it ships</a>
+    </div>
+    <p class="note">More capture classes will be added. Searchable listings with hours, episodes, subjects and versions will appear here as datasets are released.</p>
+
+    <div class="subhd reveal"><div><span class="lbl">/ collections in progress</span><h3>First collections</h3></div></div>
+    <div class="boxes" id="boxes"></div>
+    <p class="note">Dataset names, volumes and licence terms marked <span class="ph">placeholder</span> are working values until confirmed.</p>
+
+  </div>
+</section>
+
+<section id="streams">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="lbl">/ robot-ready data · built for <b>Physical AI</b></span>
+      <h2>Robot-ready data.<br><em>One</em> complete episode.</h2>
+      <p>Robots need more than video of robots doing tasks. They learn from complete interaction episodes: every camera, joint, contact and instruction recorded together, then annotated and checked before training. These episodes are recorded to order today; public samples are on the way.</p>
+    </div>
+    <div class="rr reveal">
+      <div><h3>Hand-object interaction</h3><p>Reaching, grasping, using and releasing objects, with hand pose and object pose tracked together.</p><span class="stt dk req">on request</span></div>
+      <div><h3>Bimanual tasks</h3><p>Two hands working together: holding and turning, opening, pouring, folding and assembling.</p><span class="stt dk req">on request · reference set in preparation</span></div>
+      <div><h3>Locomotion</h3><p>Walking, turning, stairs, uneven ground and recovering balance, with motion-capture ground truth.</p><span class="stt dk req">on request</span></div>
+    </div>
+    <p class="lbl" style="margin:0 0 16px">/ eight task types we record, and the signals in each</p>
+    <div class="st8 reveal">
+      <div class="tabs" id="sttabs" role="tablist" aria-label="The eight robot-ready task types"></div>
+      <div class="panel" id="stpanel" role="tabpanel">
+        <div class="viz"><canvas id="stviz" aria-hidden="true"></canvas><span class="lbl" id="sttag"></span><span class="rare" id="strare" hidden>rare in the market</span></div>
+        <div class="info" id="stinfo"></div>
+      </div>
+    </div>
+    <div class="mxwrap reveal">
+      <div class="top"><span class="lbl">/ sensor map · which signals each task type records</span><span class="lbl"><b>●</b> recorded in that stream · select a row to explore it</span></div>
+      <div class="mxscroll"><table class="mx" id="stmx"></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="formats">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="lbl">/ supported formats</span>
+      <h2>In the formats your stack already reads</h2>
+      <p>Animation and capture formats are ready today. Robot learning and simulation formats are being added, starting with LeRobot and OpenUSD for the reference benchmark.</p>
+    </div>
+    <div class="fmtwrap reveal">
+      <table class="fmt">
+        <thead><tr><th scope="col">Format</th><th scope="col">What it's for</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="3">motion and video</td></tr>
+          <tr><td>BVH</td><td>Skeleton animation for 3D tools, games and retargeting</td><td><span class="stt ok">sample available</span></td></tr>
+          <tr><td>FBX</td><td>Skinned characters and animation for Blender, Maya, Unity and Unreal</td><td><span class="stt ok">sample available</span></td></tr>
+          <tr><td>Video (MP4)</td><td>Synchronised multiview source video</td><td><span class="stt ok">sample available</span></td></tr>
+          <tr><td>C3D</td><td>Raw marker trajectories for biomechanics</td><td><span class="stt req">on request</span></td></tr>
+          <tr class="grp"><td colspan="3">robot learning</td></tr>
+          <tr><td>LeRobot</td><td>Episode datasets for training robot policies with Hugging Face LeRobot</td><td><span class="stt soon">coming soon</span></td></tr>
+          <tr><td>RLDS</td><td>Episode format used by Open X-Embodiment and TensorFlow Datasets</td><td><span class="stt soon">coming soon</span></td></tr>
+          <tr><td>MCAP</td><td>Time-stamped multi-sensor logs, readable with ROS 2 and Foxglove</td><td><span class="stt soon">coming soon</span></td></tr>
+          <tr><td>HDF5</td><td>Array files for imitation learning pipelines</td><td><span class="stt soon">coming soon</span></td></tr>
+          <tr class="grp"><td colspan="3">simulation</td></tr>
+          <tr><td>OpenUSD</td><td>Scenes and assets for simulators such as NVIDIA Isaac Sim</td><td><span class="stt soon">coming soon</span></td></tr>
+          <tr><td>MJCF / URDF</td><td>Robot and object models for MuJoCo and ROS</td><td><span class="stt soon">coming soon</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+<div class="close" id="contact">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="lbl">/ work together</span>
+    <h2>Tell us what your model needs to see</h2>
+    <div style="display:flex;gap:30px;flex-wrap:wrap;align-items:center">
+      <a class="btn" href="../order/#order" style="color:#fff;border-color:#fe6601">order a capture</a>
+      <a class="btn w" href="mailto:mira@ihubiitmandi.in">write an email</a>
+      <span class="mail">mira@ihubiitmandi.in</span>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="mark" href="../" style="padding:0">Data-box <small>by MI-RA Labs</small></a><p>A dataset initiative of MI-RA Labs at IIT Mandi iHub and HCi Foundation, North Campus, VPO Kamand, District Mandi, Himachal Pradesh 175075, India.</p></div>
+      <div><h4>/ data</h4><a href="../catalogue/">Catalogue</a><a href="../catalogue/#streams">Robot-ready data</a><a href="../catalogue/#formats">Formats</a></div>
+      <div><h4>/ synthetic</h4><a href="../synthetic/">Pipeline and builder</a><a href="../synthetic/#annotations">Annotations</a><a href="../synthetic/#training">Data and training</a></div>
+      <div><h4>/ see it</h4><a href="../viewer/">Motion viewer</a><a href="../multiview/">Multiview</a><a href="../#studio">Studio</a><a href="../order/#order">Order a capture</a></div>
+    </div>
+    <div class="legal"><span class="lbl">© 2026 Data-box by MI-RA Labs · IIT Mandi iHub and HCi Foundation</span><span class="lbl">Supported by DST, Government of India · NM-ICPS</span></div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>
