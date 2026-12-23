@@ -1,6 +1,6 @@
-# Databox by MI-RA Labs
+# Data-box by MI-RA Labs
 
-Website for Databox by MI-RA Labs. No build step: `index.html` is served as is, with the sample videos and their poster frames in `media/`. Two small serverless functions in `api/` take capture requests.
+Website for Data-box by MI-RA Labs. No build step: `index.html` is served as is, with the sample videos and their poster frames in `media/`. Two small serverless functions in `api/` take capture requests.
 
 ## Deploy on Vercel
 
@@ -8,7 +8,7 @@ Import this repository in Vercel as a new project. Leave the framework preset as
 
 ## Motion viewer
 
-`viewer/` is a Three.js viewer for Databox sample takes, served at `/viewer/` with no build step. To add takes, put a delivery folder (same layout as `samples/databox-capture-2026-12`) in `samples/`, run `python3 -I viewer/tools/build_data.py`, and commit `samples/` and `viewer/`. See `viewer/README.md` for formats and features.
+`viewer/` is a Three.js viewer for Data-box sample takes, served at `/viewer/` with no build step. To add takes, put a delivery folder (same layout as `samples/databox-capture-2026-12`) in `samples/`, run `python3 -I viewer/tools/build_data.py`, and commit `samples/` and `viewer/`. See `viewer/README.md` for formats and features.
 
 ## Multiview
 
@@ -19,8 +19,8 @@ Import this repository in Vercel as a new project. Leave the framework preset as
 The site takes made-to-order requests in three ways, all ending in the same inbox.
 
 - **Order form** (`#order` on the page) posts to `/api/request`. If the inbox isn't set up, or the API can't be reached, it opens the visitor's email app with the request filled in, addressed to mira@ihubiitmandi.in, and shows the text to copy.
-- **MCP server** at `/mcp` (served by `api/mcp.js`) lets AI agents such as Claude read what Databox records and send a request for their user. Tools: `get_databox_overview`, `list_data_streams`, `get_request_options`, `submit_capture_request`. It is stateless Streamable HTTP with JSON responses and no dependencies.
-- **Agent-readable files**: `llms.txt` and `databox.json` describe Databox, the eight data streams and the request fields.
+- **MCP server** at `/mcp` (served by `api/mcp.js`) lets AI agents such as Claude read what Data-box records and send a request for their user. Tools: `get_databox_overview`, `list_data_streams`, `get_request_options`, `submit_capture_request`. It is stateless Streamable HTTP with JSON responses and no dependencies.
+- **Agent-readable files**: `llms.txt` and `databox.json` describe Data-box, the eight data streams and the request fields.
 
 Shared facts and validation live in `lib/databox.js`. Keep prices and turnaround out unless MI-RA Labs decides to publish them.
 

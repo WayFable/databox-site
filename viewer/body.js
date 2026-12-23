@@ -1,4 +1,4 @@
-// Clay body for the Databox viewer.
+// Clay body for the Data-box viewer.
 // Builds a smooth, faceless mannequin around any BVH skeleton in its rest pose, then bends it with the
 // joint rotations of each frame (linear blend skinning). The shape is made here from the skeleton itself:
 // rounded limbs and egg-shaped torso and head, blended together and turned into a mesh with surface nets.

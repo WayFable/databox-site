@@ -1,4 +1,4 @@
-// Databox motion viewer. Plain ES module, no build step.
+// Data-box motion viewer. Plain ES module, no build step.
 // Reads window.DATABOX_DATA (data.js) and loads each take's motion file from motions/<key>.js on demand.
 // Works with any BVH skeleton (any joint count, channel order and units) and with FBX through Three.js.
 import * as THREE from 'three';
@@ -714,7 +714,7 @@ function record() {
   setPlay(true); r.start(); $('rec').textContent = 'Stop recording'; note(`Recording ${(hi - lo).toFixed(1)} s at ${S.spd}× speed…`);
 }
 function recTick() { if (S.t >= rec.hi - 1e-3 || !playing) { S.loop = rec.wasLoop; fillLoop(); rec.r.stop(); } }
-function note(t) { $('cnote').textContent = t + (inFrame ? ' If nothing downloads, this preview window blocks downloads; on the Databox website it works.' : ''); }
+function note(t) { $('cnote').textContent = t + (inFrame ? ' If nothing downloads, this preview window blocks downloads; on the Data-box website it works.' : ''); }
 function setFrame(v) {
   if (!cur) return;
   const [x, z] = rootXZ(pts), h = cur.height, d = { full: h * 1.85 + 0.9, half: h * 1.05 + 0.5, wide: h * 3 + 1.4 }[v] || h * 1.85 + 0.9;

@@ -1,9 +1,9 @@
-"""Build the data files for the Databox motion viewer.
+"""Build the data files for the Data-box motion viewer.
 
 Usage:  python3 -I tools/build_data.py [samples folder] [viewer folder]
 Defaults: ../samples and the viewer folder this script sits in.
 
-Every folder inside the samples folder that has metadata/motions.csv is read as one Databox
+Every folder inside the samples folder that has metadata/motions.csv is read as one Data-box
 delivery (same layout as databox-sample-v0). For each take, the motion files named in its
 file_bvh_* and file_fbx columns are packed into motions/<take>__<source>.js, and the catalogue,
 takes, labels and performers go into data.js. Motion files in a set's motions/ folder that no
