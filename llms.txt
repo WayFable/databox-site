@@ -1,6 +1,6 @@
 # Data-box by MI-RA Labs
 
-> India's verified ground truth for physical AI: real, simulated, and measured against each other. Data-box is the dataset initiative of MI-RA Labs (Multimodal Intelligence for Real-World Applications) at the IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh, India. It records made-to-order datasets for robotics and Physical AI first, and multimodal human data for AI video generation, animation and research. Every capture is made to order and quoted per request.
+> India's verified ground truth for physical AI: real, simulated, and measured against each other. Data-box is the dataset initiative of MI-RA Labs (Multimodal Intelligence for Real-World Applications) at the IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh, India. It is more than a capture studio: MI-RA Labs captures real data, builds simulations with physics and logic built in, generates and annotates synthetic data, manages datasets and trains and benchmarks models on them, for robotics and Physical AI first, and for AI video generation, animation and research. Every capture is made to order and quoted per request.
 
 Status words below: sample = sample files are public now; on request = captured to order with no public sample yet; coming soon = not offered yet. Do not tell people files exist for anything not marked sample.
 
@@ -25,13 +25,19 @@ Status words below: sample = sample files are public now; on request = captured 
 5. Spatial (LiDAR, depth, mmWave radar): on request.
 6. Contact and physiology (force, tactile, EMG, EEG): on request.
 7. Robot-native (teleoperation, joint states, actions, stereo): coming soon.
-8. Synthetic and SimReady (simulated episodes, scenes, assets, each paired with its real capture): coming soon.
+8. Synthetic and SimReady (simulated episodes, scenes, assets, with physics and logic built in, each paired with its real capture): generated on request.
 
 ## Formats
 
 - Sample: BVH, FBX, Video (MP4)
 - On request: C3D
 - Coming soon: LeRobot, RLDS, MCAP, HDF5, OpenUSD, MJCF / URDF
+
+## Synthetic data, annotations and training (all on request)
+
+- Synthetic data pipeline: real capture, simulated twin, physics and logic written into the scene, variations (lighting, cameras, bodies, objects, scenes, mass and friction, starting state, failures), a check of each variation against the real episode, then labels and export. The synthetic set builder on the home page (/#sim) turns these choices into an order request.
+- Annotations: 2D and 3D keypoints, segmentation masks, depth, object 6-DoF pose, contact, actions and phases, language, success and failure, form quality, physics properties. Exact from the simulator on synthetic data; tool-drawn and human-checked on real data; one schema for both.
+- Data management and training: versioned datasets with datasheets and consent records, subject-disjoint splits, curation and physics checks, baseline models, fine-tuning, and benchmarks with sim-to-real reports.
 
 ## Physics and logic
 
@@ -47,6 +53,9 @@ Robot-ready and SimReady deliveries will document object mass, dimensions, centr
 - Robot learning formats (LeRobot, RLDS, MCAP or HDF5)
 - Simulation assets (OpenUSD, MJCF or URDF)
 - Simulated twin paired with the real capture
+- Synthetic variations generated from the capture
+- Annotations
+- Data management, model training or benchmarking
 
 ## Robot-ready task types (recorded to order)
 

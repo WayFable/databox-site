@@ -334,6 +334,66 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line)}
 .fmt .grp td{font:500 12px var(--mono);color:var(--org);letter-spacing:.06em;text-transform:uppercase;padding-top:26px;border-bottom:1px solid #c9d6e6}
 .fmtwrap{overflow-x:auto}
 @media(max-width:640px){.fmt td:nth-child(2){display:none}.fmt thead th:nth-child(2){display:none}}
+
+/* services band */
+.svc{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.svc .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(6,minmax(0,1fr));gap:0}
+.svc .lead{padding:26px 24px 26px 0;display:grid;gap:8px;align-content:center}
+.svc .lead p{color:#c9d6e8;font-size:15px}
+.svc a{display:grid;gap:6px;align-content:start;padding:26px 16px;border-left:1px solid var(--line);text-decoration:none}
+.svc a .k{font:500 12px var(--mono);color:var(--org)}
+.svc a b{font:700 16px var(--disp);font-stretch:110%;text-transform:uppercase}
+.svc a span:last-child{color:var(--mute);font-size:13.5px}
+.svc a:hover b{color:var(--org)}
+@media(max-width:1080px){.svc .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}.svc .lead{grid-column:1/-1;padding-right:0}.svc a{border-top:1px solid var(--line)}.svc a:nth-child(3n+2){border-left:0}}
+@media(max-width:560px){.svc .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.svc a:nth-child(3n+2){border-left:1px solid var(--line)}.svc a:nth-child(2n){border-left:0}}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg)}
+.pipe div{padding:20px 18px;display:grid;gap:8px;align-content:start;border-right:1px solid var(--line);position:relative}
+.pipe div:last-child{border-right:0}
+.pipe .k{font:500 12px var(--mono);color:var(--org)}
+.pipe h3{font-size:16px}
+.pipe p{color:var(--mute);font-size:14px}
+.pipe div:not(:last-child):after{content:"→";position:absolute;right:-11px;top:18px;width:22px;height:22px;display:grid;place-items:center;background:var(--bg);color:var(--org);font:15px var(--disp);z-index:1}
+@media(max-width:1080px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}.pipe div:nth-child(3){border-right:0}.pipe div:nth-child(-n+3){border-bottom:1px solid var(--line)}.pipe div:nth-child(3):after{display:none}}
+@media(max-width:640px){.pipe{grid-template-columns:minmax(0,1fr)}.pipe div{border-right:0;border-bottom:1px solid var(--line)}.pipe div:last-child{border-bottom:0}.pipe div:not(:last-child):after{display:grid;content:"↓";right:auto;left:18px;top:auto;bottom:-11px}}
+/* generator */
+.gen{margin-top:40px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden;background:radial-gradient(70% 90% at 0 0,rgba(11,87,162,.3),transparent 70%),var(--bg2)}
+.gen .ctl{padding:28px;display:grid;gap:22px}
+.gen .ctl h3{font-size:clamp(20px,2vw,26px)}
+.gen fieldset{border:0;margin:0;padding:0;min-width:0}
+.gen legend{font:500 12.5px var(--mono);color:var(--mute);margin-bottom:10px;padding:0}
+.gen select{font:15px var(--disp);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+.gen .outp{padding:28px;border-left:1px solid var(--line);display:grid;gap:16px;align-content:start;background:rgba(4,20,42,.55)}
+.gen .outp ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.gen .outp li{display:grid;gap:2px;font-size:14.5px;color:#dbe5f2}
+.gen .outp li b{font:500 11.5px var(--mono);color:var(--mute);letter-spacing:.04em;text-transform:uppercase;font-weight:500}
+.gen .outp .fine{color:var(--mute);font-size:13px}
+@media(max-width:900px){.gen{grid-template-columns:minmax(0,1fr)}.gen .outp{border-left:0;border-top:1px solid var(--line)}}
+/* annotations */
+.ann{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.ann div{background:#fff;border:1px solid #d9e0ea;border-radius:6px;padding:16px;display:grid;gap:8px;align-content:start}
+.ann h3{font-size:15px;color:#0b1d36}
+.ann p{color:#30455f;font-size:13.5px}
+.ann .src{display:flex;gap:6px;flex-wrap:wrap}
+.ann .src span{font:500 10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:4px 6px;border-radius:3px;background:#eaf0f8;color:#0b57a2}
+.ann .src span.s{background:#fdeee2;color:#a24a00}
+@media(max-width:1080px){.ann{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.ann{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qa{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.qa div{border-left:2px solid var(--blue);padding:4px 0 4px 16px}
+.qa h3{font-size:16px;color:#0b1d36;margin-bottom:6px}.qa p{color:#30455f;font-size:14.5px}
+@media(max-width:800px){.qa{grid-template-columns:minmax(0,1fr)}}
+/* training */
+.trn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.trn div{border:1px solid var(--line);border-radius:6px;background:var(--bg2);padding:22px;display:grid;gap:10px;align-content:start}
+.trn .k{font:500 12px var(--mono);color:var(--org)}
+.trn h3{font-size:18px}
+.trn ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.trn li{color:var(--mute);font-size:14.5px;padding-left:16px;position:relative}
+.trn li:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:2px;background:var(--org)}
+@media(max-width:1000px){.trn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.trn{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -343,7 +403,9 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line)}
   <div class="links" id="links">
     <a href="#databox">Catalogue</a>
     <a href="#streams">Robot-ready</a>
-    <a class="mo" href="#sim">Simulation and physics</a>
+    <a href="#sim">Synthetic data</a>
+    <a class="mo" href="#annotations">Annotations</a>
+    <a class="mo" href="#training">Data and training</a>
     <a href="#formats">Formats</a>
     <a href="viewer/">Motion viewer</a>
     <a class="mo" href="#different">Why Data-box</a>
@@ -360,12 +422,12 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line)}
 
 <header class="hero" id="top">
   <div class="txt">
-    <span class="lbl">/ Data-box by <b>MI-RA Labs</b> · Physical AI data · IIT Mandi</span>
+    <span class="lbl">/ Data-box by <b>MI-RA Labs</b> · Physical AI data, simulation and training · IIT Mandi</span>
     <h1>India's verified<br>ground truth for<br><em>physical AI</em></h1>
-    <p class="sub">Real, simulated, and measured against each other. Data-box records how people move, reach and handle objects, on one clock across motion capture, sixteen cameras and body sensors, so robots and world models learn from measured physical behaviour. The same rooms also record multimodal data for AI video, animation and research.</p>
+    <p class="sub">Real, simulated, and measured against each other. Data-box records how people move, reach and handle objects, on one clock across motion capture, sixteen cameras and body sensors, so robots and world models learn from measured physical behaviour. Beyond capture, MI-RA Labs builds physics-true simulations, generates and annotates synthetic data, manages datasets and trains models on them.</p>
     <div style="display:flex;gap:30px;flex-wrap:wrap">
       <a class="btn" href="#databox">explore the catalogue</a>
-      <a class="btn w" href="#capture">commission a dataset</a>
+      <a class="btn w" href="#sim">see synthetic data</a>
     </div>
     <div class="strip">
       <span>Built at <b>IIT Mandi iHub &amp; HCi Foundation</b></span>
@@ -380,6 +442,18 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line)}
 </header>
 
 <main>
+<div class="svc" id="services">
+  <div class="wrap">
+    <div class="lead reveal"><span class="lbl">/ more than a capture studio</span><p>One team, from the first recording to a trained model, with physics and logic built in at every step.</p></div>
+    <a href="#databox"><span class="k">01</span><b>Capture</b><span>Real people and objects, on one clock</span></a>
+    <a href="#sim"><span class="k">02</span><b>Simulate</b><span>A physics-true twin of each capture</span></a>
+    <a href="#generate"><span class="k">03</span><b>Generate</b><span>Synthetic variations, physics-checked</span></a>
+    <a href="#annotations"><span class="k">04</span><b>Annotate</b><span>Labels on real and synthetic data</span></a>
+    <a href="#training"><span class="k">05</span><b>Manage</b><span>Versioned, documented datasets</span></a>
+    <a href="#training"><span class="k">06</span><b>Train</b><span>Baselines, fine-tuning, benchmarks</span></a>
+  </div>
+</div>
+
 <section class="light" id="databox">
   <div class="wrap">
     <div class="head reveal">
@@ -396,7 +470,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line)}
       <article class="cl"><span class="no">05</span><h3>Spatial</h3><span class="what">LiDAR · depth · mmWave radar</span><p>Room-scale geometry and motion from the Multi-Sensor Room, recorded beside the cameras and mocap.</p><span class="stt req">on request</span></article>
       <article class="cl"><span class="no">06</span><h3>Contact &amp; physiology</h3><span class="what">force · tactile · EMG · EEG</span><p>What the body does beneath the motion: muscle activity, brain signals and, as sensors arrive, contact force and touch.</p><span class="stt req">on request</span></article>
       <article class="cl"><span class="no">07</span><h3>Robot-native</h3><span class="what">teleoperation · joint states · actions · stereo</span><p>Episodes recorded from the robot's side: operator commands, joint states, actions and stereo views.</p><span class="stt soon">coming soon</span></article>
-      <article class="cl"><span class="no">08</span><h3>Synthetic &amp; SimReady</h3><span class="what">simulated episodes · scenes · assets</span><p>Simulated episodes, scenes and assets built from our real captures, each paired with the measured ground truth it came from.</p><span class="stt soon">coming soon</span><a href="#sim">how real and simulated pair up →</a></article>
+      <article class="cl"><span class="no">08</span><h3>Synthetic &amp; SimReady</h3><span class="what">simulated episodes · scenes · assets</span><p>Simulated episodes, scenes and assets built from our real captures, with physics and logic built in, each paired with the measured ground truth it came from.</p><span class="stt req">generated on request</span><a href="#sim">plan a synthetic set →</a></article>
     </div>
     <div class="cta reveal" style="margin-top:22px;background:radial-gradient(80% 140% at 100% 0,rgba(254,102,1,.22),transparent 60%),#0b2a50;border-color:#0b2a50;color:var(--ink)">
       <div><span class="lbl" style="color:#9cc7f5">/ first reference benchmark · <b>in preparation</b></span><h3 style="margin-top:10px">Bimanual hand-object tasks, end to end</h3><p>Ego and exo capture on one clock, object pose, contact labels, a simulated twin of every episode, and exports in LeRobot and OpenUSD. Published with its full pipeline, as a benchmark anyone can check against.</p></div>
@@ -498,16 +572,71 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line)}
 <section id="sim">
   <div class="wrap">
     <div class="head reveal">
-      <span class="lbl">/ synthetic &amp; simulated · <b>paired with real</b></span>
-      <h2>Real, simulated,<br>measured against each other</h2>
-      <p>Synthetic data is only as good as what it is checked against. Every Data-box simulated episode will carry the real capture it was built from, and a report of how far the two drift apart.</p>
+      <span class="lbl">/ synthetic &amp; simulated data · <b>physics and logic built in</b></span>
+      <h2>Synthetic data,<br>grounded in real physics</h2>
+      <p>Synthetic data is only as good as what it is checked against. We start from a real capture, rebuild it in simulation with its physics and task logic written in, then generate variations that are checked against the real ground truth before they are labelled and shipped.</p>
     </div>
-    <div class="pair reveal">
-      <div><span class="k">01 · real</span><h3>Measured capture</h3><p>Motion capture, multiview video and contact signals recorded on one clock in our rooms.</p></div>
-      <div><span class="k">02 · simulated</span><h3>Simulated twin</h3><p>The same scene, objects and motion rebuilt in simulation, as SimReady scenes and assets.</p></div>
-      <div><span class="k">03 · compared</span><h3>Ground-truth check</h3><p>The simulated episode is compared with the real one: joint positions, object pose and contact timing, side by side.</p></div>
+    <div class="pipe reveal" id="generate">
+      <div><span class="k">01 · capture</span><h3>Real episode</h3><p>Mocap, multiview video and contact signals recorded on one clock.</p></div>
+      <div><span class="k">02 · twin</span><h3>Simulated twin</h3><p>Scene, objects and motion rebuilt as SimReady assets.</p></div>
+      <div><span class="k">03 · physics</span><h3>Physics and logic</h3><p>Mass, friction, contact and task rules written into the scene.</p></div>
+      <div><span class="k">04 · generate</span><h3>Variations</h3><p>New lighting, cameras, bodies, objects and starting states.</p></div>
+      <div><span class="k">05 · check</span><h3>Ground-truth check</h3><p>Each variation is held against the real episode; failures are dropped.</p></div>
+      <div><span class="k">06 · deliver</span><h3>Labels and export</h3><p>Exact labels from the simulator, in the formats your stack reads.</p></div>
     </div>
-    <p class="lbl" style="margin-top:16px"><span class="stt dk soon">coming soon</span> &nbsp;the first paired set ships with our bimanual reference benchmark</p>
+    <p class="lbl" style="margin-top:16px"><span class="stt dk req">on request</span> &nbsp;synthetic generation is offered to order; the first public paired set ships with our bimanual reference benchmark</p>
+
+    <form class="gen reveal" id="genform" aria-labelledby="genh">
+      <div class="ctl">
+        <div><span class="lbl">/ synthetic set builder</span><h3 id="genh" style="margin-top:8px">Plan a synthetic set</h3></div>
+        <fieldset><legend>start from</legend><div class="pills" data-g="src">
+          <label><input type="radio" name="src" value="A new capture recorded for this set" checked><span>A new capture for you</span></label>
+          <label><input type="radio" name="src" value="Exocentric mocap"><span>Exocentric mocap</span></label>
+          <label><input type="radio" name="src" value="Multiview 360° RGB"><span>Multiview 360° RGB</span></label>
+          <label><input type="radio" name="src" value="Ego + Exo fused"><span>Ego + Exo fused</span></label>
+        </div></fieldset>
+        <fieldset><legend>vary</legend><div class="pills">
+          <label><input type="checkbox" name="vary" value="Lighting" checked><span>Lighting</span></label>
+          <label><input type="checkbox" name="vary" value="Camera positions and lenses" checked><span>Cameras and lenses</span></label>
+          <label><input type="checkbox" name="vary" value="Body shape and clothing"><span>Body shape and clothing</span></label>
+          <label><input type="checkbox" name="vary" value="Objects, materials and textures" checked><span>Objects and materials</span></label>
+          <label><input type="checkbox" name="vary" value="Scene and background"><span>Scene and background</span></label>
+          <label><input type="checkbox" name="vary" value="Physics parameters (mass, friction)"><span>Mass and friction</span></label>
+          <label><input type="checkbox" name="vary" value="Starting state and task order"><span>Starting state and task order</span></label>
+          <label><input type="checkbox" name="vary" value="Failures and recoveries"><span>Failures and recoveries</span></label>
+        </div></fieldset>
+        <fieldset><legend>variations for each real episode</legend>
+          <select name="n" aria-label="Variations for each real episode"><option>10</option><option selected>50</option><option>100</option><option>500</option><option>1,000</option></select>
+        </fieldset>
+        <fieldset><legend>annotations</legend><div class="pills">
+          <label><input type="checkbox" name="ann" value="2D and 3D keypoints" checked><span>Keypoints</span></label>
+          <label><input type="checkbox" name="ann" value="Segmentation masks"><span>Masks</span></label>
+          <label><input type="checkbox" name="ann" value="Depth"><span>Depth</span></label>
+          <label><input type="checkbox" name="ann" value="Object 6-DoF pose" checked><span>Object pose</span></label>
+          <label><input type="checkbox" name="ann" value="Contact labels" checked><span>Contact</span></label>
+          <label><input type="checkbox" name="ann" value="Action and phase segments"><span>Actions and phases</span></label>
+          <label><input type="checkbox" name="ann" value="Language descriptions"><span>Language</span></label>
+          <label><input type="checkbox" name="ann" value="Success and failure labels"><span>Success and failure</span></label>
+        </div></fieldset>
+        <fieldset><legend>export</legend><div class="pills">
+          <label><input type="checkbox" name="fmt" value="LeRobot" checked><span>LeRobot</span></label>
+          <label><input type="checkbox" name="fmt" value="RLDS"><span>RLDS</span></label>
+          <label><input type="checkbox" name="fmt" value="MCAP"><span>MCAP</span></label>
+          <label><input type="checkbox" name="fmt" value="HDF5"><span>HDF5</span></label>
+          <label><input type="checkbox" name="fmt" value="OpenUSD" checked><span>OpenUSD</span></label>
+          <label><input type="checkbox" name="fmt" value="MJCF / URDF"><span>MJCF / URDF</span></label>
+          <label><input type="checkbox" name="fmt" value="BVH / FBX"><span>BVH / FBX</span></label>
+          <label><input type="checkbox" name="fmt" value="Video (MP4)"><span>Video</span></label>
+        </div></fieldset>
+      </div>
+      <div class="outp" aria-live="polite">
+        <span class="lbl">/ your synthetic set</span>
+        <ul id="genout"></ul>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#dbe5f2"><input type="checkbox" name="chk" checked style="margin-top:4px"><span>Keep only variations that pass the physics and logic check against the real episode</span></label>
+        <button class="btn" type="submit">send this to the order form</button>
+        <p class="fine">This plans a request; nothing is sent until you submit the order form. The MI-RA Labs team replies with questions and a quote.</p>
+      </div>
+    </form>
 
     <div class="sec2 reveal" id="physics">
       <div class="head" style="margin-bottom:22px">
@@ -522,6 +651,51 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line)}
         <div><h3>Task logic</h3><ul><li>Goal of each episode</li><li>Starting conditions</li><li>Order of steps</li><li>Success and failure criteria</li></ul></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="light" id="annotations">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="lbl">/ annotations · <b>real and synthetic</b></span>
+      <h2>Labels you can train on</h2>
+      <p>On synthetic data, labels come straight from the simulator, so they are exact. On real captures, they are drawn with tools and checked by trained annotators. Both follow the same schema, so the two sets line up.</p>
+    </div>
+    <div class="ann reveal">
+      <div><h3>2D and 3D keypoints</h3><p>Body, hand and face joints in every view and in 3D.</p><div class="src"><span>real</span><span class="s">synthetic</span></div></div>
+      <div><h3>Segmentation masks</h3><p>Person, hand and object masks per frame.</p><div class="src"><span>real</span><span class="s">synthetic</span></div></div>
+      <div><h3>Depth</h3><p>Per-pixel depth, from sensors or rendered.</p><div class="src"><span>real</span><span class="s">synthetic</span></div></div>
+      <div><h3>Object 6-DoF pose</h3><p>Where each object is and how it is turned, every frame.</p><div class="src"><span>real</span><span class="s">synthetic</span></div></div>
+      <div><h3>Contact labels</h3><p>Which hand or surface touches what, and when.</p><div class="src"><span>real</span><span class="s">synthetic</span></div></div>
+      <div><h3>Actions and phases</h3><p>Reach, grasp, move, release: each step with its start and end.</p><div class="src"><span>real</span><span class="s">synthetic</span></div></div>
+      <div><h3>Language</h3><p>Instructions and descriptions, including Indian languages.</p><div class="src"><span>real</span><span class="s">synthetic</span></div></div>
+      <div><h3>Success and failure</h3><p>Whether the task worked, and where a failure began.</p><div class="src"><span>real</span><span class="s">synthetic</span></div></div>
+      <div><h3>Form and quality</h3><p>Expert scores on how well a movement is done.</p><div class="src"><span>real</span></div></div>
+      <div><h3>Physics properties</h3><p>Mass, friction and joint limits for each object.</p><div class="src"><span class="s">synthetic</span></div></div>
+    </div>
+    <div class="qa reveal">
+      <div><h3>One schema</h3><p>Real and synthetic labels share names, frames and units, documented with the dataset.</p></div>
+      <div><h3>Written guidelines</h3><p>Each label type comes with the instructions annotators followed.</p></div>
+      <div><h3>Checked before delivery</h3><p>Real labels are reviewed by a second annotator; synthetic labels are checked against the physics.</p></div>
+    </div>
+    <p class="note"><span class="stt req">on request</span> &nbsp;annotation is offered with any capture or synthetic set</p>
+  </div>
+</section>
+
+<section id="training">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="lbl">/ data management &amp; model training</span>
+      <h2>From raw capture<br>to a trained model</h2>
+      <p>MI-RA Labs looks after the data after it is recorded, and can train and test models on it, so your team gets a dataset that is ready to use and evidence that it works.</p>
+    </div>
+    <div class="trn reveal">
+      <div><span class="k">01</span><h3>Manage</h3><ul><li>Versioned datasets with change logs</li><li>Datasheets and consent records</li><li>Subject-disjoint splits</li><li>A 100 TB data lake, scaling to 1 PB</li></ul></div>
+      <div><span class="k">02</span><h3>Curate</h3><ul><li>Physics and logic checks</li><li>Quality filtering and balance</li><li>Real and synthetic mixed to your ratio</li></ul></div>
+      <div><span class="k">03</span><h3>Train</h3><ul><li>Baseline models trained on the set</li><li>Fine-tuning for your model or policy</li><li>Training recipes handed over with the data</li></ul></div>
+      <div><span class="k">04</span><h3>Benchmark</h3><ul><li>Evaluation on held-out people and scenes</li><li>Sim-to-real gap reports</li><li>Results on the Data-box reference benchmark</li></ul></div>
+    </div>
+    <p class="lbl" style="margin-top:16px"><span class="stt dk req">on request</span> &nbsp;scoped and quoted with each project</p>
   </div>
 </section>
 
@@ -617,7 +791,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line)}
           <label>rough volume<input type="text" name="volume" maxlength="200" placeholder="clips, minutes or hours"></label>
         </div>
         <label>styles the motion will drive<input type="text" name="styles" maxlength="4000" placeholder="anime, Pixar-like 3D, photoreal, your own characters"></label>
-        <fieldset><legend>what you'd like handed over</legend><div class="pills"><label><input type="checkbox" name="deliverables" value="Motion files (BVH, FBX or C3D)"><span>Motion files · BVH, FBX or C3D</span></label><label><input type="checkbox" name="deliverables" value="Multi-view source video"><span>Multi-view source video</span></label><label><input type="checkbox" name="deliverables" value="Retargeted 3D character renders"><span>Retargeted 3D character renders</span></label><label><input type="checkbox" name="deliverables" value="Pose or skeleton reference video for video models"><span>Pose or skeleton video for video models</span></label><label><input type="checkbox" name="deliverables" value="Robot-ready task data"><span>Robot-ready task data</span></label><label><input type="checkbox" name="deliverables" value="Robot learning formats (LeRobot, RLDS, MCAP or HDF5)"><span>LeRobot, RLDS, MCAP or HDF5</span></label><label><input type="checkbox" name="deliverables" value="Simulation assets (OpenUSD, MJCF or URDF)"><span>OpenUSD, MJCF or URDF</span></label><label><input type="checkbox" name="deliverables" value="Simulated twin paired with the real capture"><span>Simulated twin of the capture</span></label><label><input type="checkbox" name="deliverables" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
+        <fieldset><legend>what you'd like handed over</legend><div class="pills"><label><input type="checkbox" name="deliverables" value="Motion files (BVH, FBX or C3D)"><span>Motion files · BVH, FBX or C3D</span></label><label><input type="checkbox" name="deliverables" value="Multi-view source video"><span>Multi-view source video</span></label><label><input type="checkbox" name="deliverables" value="Retargeted 3D character renders"><span>Retargeted 3D character renders</span></label><label><input type="checkbox" name="deliverables" value="Pose or skeleton reference video for video models"><span>Pose or skeleton video for video models</span></label><label><input type="checkbox" name="deliverables" value="Robot-ready task data"><span>Robot-ready task data</span></label><label><input type="checkbox" name="deliverables" value="Robot learning formats (LeRobot, RLDS, MCAP or HDF5)"><span>LeRobot, RLDS, MCAP or HDF5</span></label><label><input type="checkbox" name="deliverables" value="Simulation assets (OpenUSD, MJCF or URDF)"><span>OpenUSD, MJCF or URDF</span></label><label><input type="checkbox" name="deliverables" value="Simulated twin paired with the real capture"><span>Simulated twin of the capture</span></label><label><input type="checkbox" name="deliverables" value="Synthetic variations generated from the capture"><span>Synthetic variations</span></label><label><input type="checkbox" name="deliverables" value="Annotations"><span>Annotations</span></label><label><input type="checkbox" name="deliverables" value="Data management, model training or benchmarking"><span>Model training or benchmarking</span></label><label><input type="checkbox" name="deliverables" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
         <fieldset><legend>robot-ready task types, if any · <a class="link" href="#streams">see all eight</a></legend><div class="pills"><label><input type="checkbox" name="streams" value="grip"><span>Hand-object and bimanual manipulation</span></label><label><input type="checkbox" name="streams" value="tele"><span>Teleoperation</span></label><label><input type="checkbox" name="streams" value="force"><span>Force, torque and tactile</span></label><label><input type="checkbox" name="streams" value="walk"><span>Locomotion and whole-body</span></label><label><input type="checkbox" name="streams" value="nav"><span>Navigation</span></label><label><input type="checkbox" name="streams" value="ego"><span>Egocentric activity</span></label><label><input type="checkbox" name="streams" value="vla"><span>Vision-language-action</span></label><label><input type="checkbox" name="streams" value="fail"><span>Failure and recovery</span></label></div></fieldset>
         <div class="row">
           <label>needed by<input type="text" name="needed_by" maxlength="200" placeholder="a date or a month"></label>
@@ -682,7 +856,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line)}
   <div class="wrap">
     <div class="fgrid">
       <div><a class="mark" href="#top" style="padding:0">Data-box <small>by MI-RA Labs</small></a><p>A dataset initiative of MI-RA Labs (Multimodal Intelligence for Real-World Applications). IIT Mandi iHub and HCi Foundation, North Campus, VPO Kamand, District Mandi, Himachal Pradesh 175075, India.</p></div>
-      <div><h4>/ explore</h4><a href="#databox">Catalogue</a><a href="#streams">Robot-ready data</a><a href="#sim">Simulation and physics</a><a href="#formats">Formats</a><a href="viewer/">Motion viewer</a><a href="multiview/">Multiview</a><a href="#different">Why Data-box</a><a href="#studio">The studio</a></div>
+      <div><h4>/ explore</h4><a href="#databox">Catalogue</a><a href="#streams">Robot-ready data</a><a href="#sim">Synthetic data</a><a href="#annotations">Annotations</a><a href="#training">Data and training</a><a href="#formats">Formats</a><a href="viewer/">Motion viewer</a><a href="multiview/">Multiview</a><a href="#different">Why Data-box</a><a href="#studio">The studio</a></div>
       <div><h4>/ work with us</h4><a href="#capture">Custom capture</a><a href="#order">Order a capture</a><a href="#capture">BookMyLab</a><a href="#contact">Contact</a></div>
       <div><h4>/ uses</h4><a href="#uses">Robotics &amp; Physical AI</a><a href="#uses">Healthcare</a><a href="#uses">Media &amp; XR</a></div>
     </div>
@@ -1025,6 +1199,29 @@ f.addEventListener('submit',async e=>{
   show('<p>The form could not send this directly, so please email it to us. Your email app should open with the request filled in. If it does not, copy the text below to '+MAIL+'.</p><a class="btn w" href="'+esc(href)+'">open it in my email</a><textarea readonly aria-label="Your request, ready to copy">'+esc(body)+'</textarea>');
   try{location.href=href}catch(_){}
 });
+}
+}
+
+/* ---------- synthetic set builder ---------- */
+{
+const gf=document.getElementById('genform'),out=document.getElementById('genout'),of=document.getElementById('orderform');
+if(gf&&out){
+ const vals=n=>[...gf.querySelectorAll(`[name="${n}"]:checked`)].map(i=>i.value);
+ const spec=()=>{const src=(gf.querySelector('[name="src"]:checked')||{}).value||'';const v=vals('vary'),a=vals('ann'),f=vals('fmt'),n=gf.elements.n.value,c=gf.elements.chk.checked;
+  return [['Start from',src],['Vary',v.join(', ')||'Nothing yet'],['Variations for each real episode',n],['Physics and logic check',c?'Keep only variations that pass':'Keep every variation'],['Annotations',a.join(', ')||'None'],['Export',f.join(', ')||'Not chosen']]};
+ const draw=()=>{out.innerHTML=spec().map(r=>`<li><b>${esc(r[0])}</b>${esc(r[1])}</li>`).join('')};
+ gf.addEventListener('change',draw);draw();
+ gf.addEventListener('submit',e=>{e.preventDefault();if(!of)return;
+  const txt='Synthetic set\n'+spec().map(r=>r[0]+': '+r[1]).join('\n');
+  const m=of.elements.motions;m.value=m.value.trim()?m.value.trim()+'\n\n'+txt:txt;
+  of.elements.use.value='Robotics and Physical AI';
+  const tick=v=>{const b=of.querySelector(`[name="deliverables"][value="${v}"]`);if(b)b.checked=true};
+  tick('Synthetic variations generated from the capture');tick('Simulated twin paired with the real capture');
+  const f=vals('fmt');if(vals('ann').length)tick('Annotations');
+  if(f.some(x=>['LeRobot','RLDS','MCAP','HDF5'].includes(x)))tick('Robot learning formats (LeRobot, RLDS, MCAP or HDF5)');
+  if(f.some(x=>['OpenUSD','MJCF / URDF'].includes(x)))tick('Simulation assets (OpenUSD, MJCF or URDF)');
+  document.getElementById('order').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>of.elements.name.focus({preventScroll:true}),RM?0:600);
+ });
 }
 }
 }

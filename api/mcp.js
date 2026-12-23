@@ -5,7 +5,7 @@ const D = require('../lib/databox');
 
 const VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const SERVER = { name: 'databox-mira-labs', title: 'Data-box by MI-RA Labs', version: '1.0.0' };
-const INSTRUCTIONS = 'Data-box by MI-RA Labs records datasets to order for robotics and Physical AI first, and human motion and multimodal data for AI video generation, animation and research. Each capture class and format has a status (sample, on_request, coming_soon): do not tell people files exist for anything not marked sample. Use the read tools to answer questions. Call submit_capture_request only after the person has seen the details you will send and agreed to share their name and email with MI-RA Labs. Prices are quoted per request.';
+const INSTRUCTIONS = 'Data-box by MI-RA Labs captures real data, builds physics-true simulations, generates and annotates synthetic data, manages datasets and trains models, to order, for robotics and Physical AI first, and for AI video generation, animation and research. Each capture class and format has a status (sample, on_request, coming_soon): do not tell people files exist for anything not marked sample. Use the read tools to answer questions. Call submit_capture_request only after the person has seen the details you will send and agreed to share their name and email with MI-RA Labs. Prices are quoted per request.';
 
 const props = {
   name: { type: 'string', description: 'Full name of the person requesting the capture.' },
