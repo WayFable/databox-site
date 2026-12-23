@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order a capture · Data-box by MI-RA Labs</title>
+<meta name="description" content="Order a custom capture or synthetic set from Data-box by MI-RA Labs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-page="order/">
+
+<nav><div class="bar"><div class="in">
+  <a class="mark" href="../" aria-label="Data-box by MI-RA Labs home">Data-box <small>by MI-RA Labs</small></a>
+  <div class="links" id="links">
+    <a href="../catalogue/">Catalogue</a>
+    <a href="../synthetic/">Synthetic data</a>
+    <a href="../viewer/">Motion viewer</a>
+    <a href="../studio/">Studio</a>
+    <a class="mo" href="../multiview/">Multiview</a>
+    <a class="mo" href="../order/">Order a capture</a>
+  </div>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="links">menu</button>
+  <a class="btn" href="../order/#order">order a capture</a>
+</div></div></nav>
+
+<header class="phead">
+  <div class="wrap">
+    <span class="lbl">/ make to order</span>
+    <h1>Order<br>a capture</h1>
+    <p>Tell us what your model has to learn. We reply by email with questions and a quote.</p>
+  </div>
+</header>
+
+<main>
+<section id="capture">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="lbl">/ make to order</span>
+      <h2>Data shaped to your pipeline</h2>
+      <p>Tell us what your model has to learn. We design the protocol, bring in the right people, record in our rooms and hand over data in the format your team already uses.</p>
+    </div>
+    <div class="steps reveal" id="steps"></div>
+    <div class="cta reveal">
+      <div><h3>Running research at a university?</h3><p>BookMyLab, run by MI-RA Labs, lets researchers propose time in the capture rooms, sensors and support staff. The MI-RA committee reviews each proposal.</p></div>
+      <a class="btn" href="#contact">ask about bookmylab</a>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <div class="order">
+      <div class="side reveal">
+        <div class="head" style="margin:0"><span class="lbl">/ order a custom capture</span><h2>Your data, captured to order</h2><p>Need two-handed tasks for a robot policy, locomotion with ground truth, or a dance to drive anime, 3D or photoreal characters? Describe it here. We plan the shoot, cast performers, record it in our rooms and hand it over ready for your video model or pipeline.</p></div>
+        <ol>
+          <li>Tell us the motions, the performers and the looks the motion should drive.</li>
+          <li>The MI-RA Labs team replies by email with questions and a quote.</li>
+          <li>We record, clean and deliver in the formats you picked.</li>
+        </ol>
+        <div class="agents"><span class="lbl"><b>●</b> for AI agents</span><p>Assistants can read <a class="link" href="../llms.txt"><code>/llms.txt</code></a> and <a class="link" href="../databox.json"><code>/databox.json</code></a>, or connect to our MCP server at <code>/api/mcp</code> to send a request for their user.</p></div>
+      </div>
+      <form class="of reveal" id="orderform" novalidate>
+        <div class="row">
+          <label>name <b>*</b><input type="text" name="name" autocomplete="name" required maxlength="200"></label>
+          <label>email <b>*</b><input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+        </div>
+        <div class="row">
+          <label>organisation<input type="text" name="organisation" autocomplete="organization" maxlength="200"></label>
+          <label>what it's for<select name="use"><option>Robotics and Physical AI</option><option>AI video generation and animation</option><option>Games, film and XR</option><option>Healthcare and sports research</option><option>Other</option></select></label>
+        </div>
+        <label>motions to capture <b>*</b><textarea name="motions" required maxlength="4000" placeholder="For example: 200 bimanual kitchen tasks with object pose, walking on stairs with mocap ground truth, 30 classical dance moves"></textarea></label>
+        <div class="row">
+          <label>performers at once<select name="performers"><option>1</option><option>2</option><option>3 or more</option><option selected>Not sure</option></select></label>
+          <label>rough volume<input type="text" name="volume" maxlength="200" placeholder="clips, minutes or hours"></label>
+        </div>
+        <label>styles the motion will drive<input type="text" name="styles" maxlength="4000" placeholder="anime, Pixar-like 3D, photoreal, your own characters"></label>
+        <fieldset><legend>what you'd like handed over</legend><div class="pills"><label><input type="checkbox" name="deliverables" value="Motion files (BVH, FBX or C3D)"><span>Motion files · BVH, FBX or C3D</span></label><label><input type="checkbox" name="deliverables" value="Multi-view source video"><span>Multi-view source video</span></label><label><input type="checkbox" name="deliverables" value="Retargeted 3D character renders"><span>Retargeted 3D character renders</span></label><label><input type="checkbox" name="deliverables" value="Pose or skeleton reference video for video models"><span>Pose or skeleton video for video models</span></label><label><input type="checkbox" name="deliverables" value="Robot-ready task data"><span>Robot-ready task data</span></label><label><input type="checkbox" name="deliverables" value="Robot learning formats (LeRobot, RLDS, MCAP or HDF5)"><span>LeRobot, RLDS, MCAP or HDF5</span></label><label><input type="checkbox" name="deliverables" value="Simulation assets (OpenUSD, MJCF or URDF)"><span>OpenUSD, MJCF or URDF</span></label><label><input type="checkbox" name="deliverables" value="Simulated twin paired with the real capture"><span>Simulated twin of the capture</span></label><label><input type="checkbox" name="deliverables" value="Synthetic variations generated from the capture"><span>Synthetic variations</span></label><label><input type="checkbox" name="deliverables" value="Annotations"><span>Annotations</span></label><label><input type="checkbox" name="deliverables" value="Data management, model training or benchmarking"><span>Model training or benchmarking</span></label><label><input type="checkbox" name="deliverables" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
+        <fieldset><legend>robot-ready task types, if any · <a class="link" href="../catalogue/#streams">see all eight</a></legend><div class="pills"><label><input type="checkbox" name="streams" value="grip"><span>Hand-object and bimanual manipulation</span></label><label><input type="checkbox" name="streams" value="tele"><span>Teleoperation</span></label><label><input type="checkbox" name="streams" value="force"><span>Force, torque and tactile</span></label><label><input type="checkbox" name="streams" value="walk"><span>Locomotion and whole-body</span></label><label><input type="checkbox" name="streams" value="nav"><span>Navigation</span></label><label><input type="checkbox" name="streams" value="ego"><span>Egocentric activity</span></label><label><input type="checkbox" name="streams" value="vla"><span>Vision-language-action</span></label><label><input type="checkbox" name="streams" value="fail"><span>Failure and recovery</span></label></div></fieldset>
+        <div class="row">
+          <label>needed by<input type="text" name="needed_by" maxlength="200" placeholder="a date or a month"></label>
+          <label>anything else<input type="text" name="notes" maxlength="4000"></label>
+        </div>
+        <div class="hp" aria-hidden="true"><label>website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="err" id="ordererr" role="alert"></p>
+        <div class="foot"><p>Your details go only to the MI-RA Labs team, who use them to reply about this request. Every capture is quoted on its own.</p><button class="btn" type="submit" id="ordersend">send the request</button></div>
+        <div class="out" id="orderout" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+<div class="close" id="contact">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="lbl">/ work together</span>
+    <h2>Tell us what your model needs to see</h2>
+    <div style="display:flex;gap:30px;flex-wrap:wrap;align-items:center">
+      <a class="btn" href="../order/#order" style="color:#fff;border-color:#fe6601">order a capture</a>
+      <a class="btn w" href="mailto:mira@ihubiitmandi.in">write an email</a>
+      <span class="mail">mira@ihubiitmandi.in</span>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="mark" href="../" style="padding:0">Data-box <small>by MI-RA Labs</small></a><p>A dataset initiative of MI-RA Labs at IIT Mandi iHub and HCi Foundation, North Campus, VPO Kamand, District Mandi, Himachal Pradesh 175075, India.</p></div>
+      <div><h4>/ data</h4><a href="../catalogue/">Catalogue</a><a href="../catalogue/#streams">Robot-ready data</a><a href="../catalogue/#formats">Formats</a></div>
+      <div><h4>/ synthetic</h4><a href="../synthetic/">Pipeline and builder</a><a href="../synthetic/#annotations">Annotations</a><a href="../synthetic/#training">Data and training</a></div>
+      <div><h4>/ see it</h4><a href="../viewer/">Motion viewer</a><a href="../multiview/">Multiview</a><a href="../studio/">Studio</a><a href="../order/#order">Order a capture</a></div>
+    </div>
+    <div class="legal"><span class="lbl">© 2026 Data-box by MI-RA Labs · IIT Mandi iHub and HCi Foundation</span><span class="lbl">Supported by DST, Government of India · NM-ICPS</span></div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

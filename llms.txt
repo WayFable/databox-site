@@ -4,9 +4,17 @@
 
 Status words below: sample = sample files are public now; on request = captured to order with no public sample yet; coming soon = not offered yet. Do not tell people files exist for anything not marked sample.
 
+## Pages
+
+- [Home](/): what Data-box is, in brief
+- [Catalogue](/catalogue/): the eight capture classes, robot-ready task types and formats, with status
+- [Synthetic data](/synthetic/): the synthetic data pipeline, the synthetic set builder, physics and logic, annotations, data management and training
+- [Studio](/studio/): the capture rooms, sample reel and uses
+- [Order](/order/): custom capture steps and the order form
+
 ## Order a custom capture
 
-- [Order form](/#order): name, email and the motions to capture are required; add performers, the styles the motion will drive (anime, 3D, photoreal), deliverables, data streams, volume and a date.
+- [Order form](/order/#order): name, email and the motions to capture are required; add performers, the styles the motion will drive (anime, 3D, photoreal), deliverables, data streams, volume and a date.
 - [Request API](/api/request): POST JSON with the same fields. The machine-readable spec, with allowed values, is in [databox.json](/databox.json).
 - MCP server: streamable HTTP at /mcp, with tools get_databox_overview, list_data_streams, get_request_options and submit_capture_request. Send a request only after your user has confirmed the details and agreed to share their name and email with MI-RA Labs.
 - Email: mira@ihubiitmandi.in
@@ -35,7 +43,7 @@ Status words below: sample = sample files are public now; on request = captured 
 
 ## Synthetic data, annotations and training (all on request)
 
-- Synthetic data pipeline: real capture, simulated twin, physics and logic written into the scene, variations (lighting, cameras, bodies, objects, scenes, mass and friction, starting state, failures), a check of each variation against the real episode, then labels and export. The synthetic set builder on the home page (/#sim) turns these choices into an order request.
+- Synthetic data pipeline: real capture, simulated twin, physics and logic written into the scene, variations (lighting, cameras, bodies, objects, scenes, mass and friction, starting state, failures), a check of each variation against the real episode, then labels and export. The synthetic set builder on the synthetic data page (/synthetic/) turns these choices into an order request.
 - Annotations: 2D and 3D keypoints, segmentation masks, depth, object 6-DoF pose, contact, actions and phases, language, success and failure, form quality, physics properties. Exact from the simulator on synthetic data; tool-drawn and human-checked on real data; one schema for both.
 - Data management and training: versioned datasets with datasheets and consent records, subject-disjoint splits, curation and physics checks, baseline models, fine-tuning, and benchmarks with sim-to-real reports.
 
