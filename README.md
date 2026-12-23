@@ -1,6 +1,6 @@
 # Data-box by MI-RA Labs
 
-Website for Data-box by MI-RA Labs. No build step: each page is a plain HTML file served as is. `index.html` is a short front page; detail lives in `catalogue/`, `synthetic/`, `studio/` and `order/`. All pages share `assets/site.css` and `assets/site.js`; the script only runs the parts whose elements are on the page. Sample videos and their poster frames are in `media/`. Two small serverless functions in `api/` take capture requests.
+Website for Data-box by MI-RA Labs. No build step: each page is a plain HTML file served as is. `index.html` is the front page, with the studio reel, rooms and uses; detail lives in `catalogue/`, `synthetic/` and `order/`. The old `/studio/` address redirects to `/#studio` (see `vercel.json`). All pages share `assets/site.css` and `assets/site.js`; the script only runs the parts whose elements are on the page. Sample videos and their poster frames are in `media/`. Two small serverless functions in `api/` take capture requests.
 
 ## Deploy on Vercel
 

@@ -26,7 +26,7 @@
     <a href="catalogue/">Catalogue</a>
     <a href="synthetic/">Synthetic data</a>
     <a href="viewer/">Motion viewer</a>
-    <a href="studio/">Studio</a>
+    <a href="#studio">Studio</a>
     <a class="mo" href="multiview/">Multiview</a>
     <a class="mo" href="order/">Order a capture</a>
   </div>
@@ -72,7 +72,7 @@
           <span class="lbl">/ see a capture</span>
           <h3>Watch what a Data-box capture looks like</h3>
         </div>
-        <p style="color:#30455f">Short takes from the MI-RA Labs studio floor: performers tracked on the capture grid, carried through to animated 3D characters.</p>
+        <p style="color:#30455f">Short takes from the MI-RA Labs studio floor: performers tracked on the capture grid, a take carried through to animated 3D characters, and one yoga pose restyled from skeleton to realistic to animated.</p>
       </div>
       <div class="reel">
         <div class="pairlbl">The Data-box film</div>
@@ -84,11 +84,70 @@
           <figure class="clip" style="--ar:1078/720"><video src="media/mocap.mp4" poster="media/mocap.jpg" muted loop playsinline preload="metadata" aria-label="Two performers"></video><span class="tag">01 · capture</span><figcaption><span>Two performers</span><span>tracked skeletons</span></figcaption></figure>
           <figure class="clip" style="--ar:16/9"><video src="media/retargeted.mp4" poster="media/retargeted.jpg" muted loop playsinline preload="metadata" aria-label="Retargeted"></video><span class="tag">02 · retarget</span><figcaption><span>Retargeted</span><span>3D characters</span></figcaption></figure>
         </div>
+        <div class="pairlbl">More from the grid</div>
+        <div class="row r2">
+          <figure class="clip" style="--ar:776/634"><video src="media/yoga.mp4" poster="media/yoga.jpg" muted loop playsinline preload="metadata" aria-label="Tree pose"></video><span class="tag">yoga</span><figcaption><span>Tree pose</span><span>single performer</span></figcaption></figure>
+          <figure class="clip" style="--ar:1078/720"><video src="media/bowling.mp4" poster="media/bowling.jpg" muted loop playsinline preload="metadata" aria-label="Bowling action"></video><span class="tag">sport</span><figcaption><span>Bowling action</span><span>single performer</span></figcaption></figure>
+          <figure class="clip" style="--ar:894/612"><video src="media/fighting.mp4" poster="media/fighting.jpg" muted loop playsinline preload="metadata" aria-label="Fighting"></video><span class="tag">interaction</span><figcaption><span>Fighting</span><span>two performers</span></figcaption></figure>
+        </div>
+        <div class="pairlbl">One take, many styles</div>
+        <div class="row r3">
+          <figure class="clip" style="--ar:16/9"><video src="media/yoga-styles.mp4" poster="media/yoga-styles.jpg" muted loop playsinline preload="metadata" aria-label="Tree pose shown as a skeleton, a realistic performer and a 3D animated character"></video><span class="tag">03 · restyle</span><figcaption><span>Tree pose, retargeted</span><span>skeleton · realistic · 3D animated · AI-generated styles</span></figcaption></figure>
+        </div>
+        <div class="pairlbl">Compare two styles</div>
+        <div class="row r3">
+          <figure class="clip cmp" id="cmp" style="--ar:16/9">
+            <canvas id="cmpCanvas" role="img" aria-label="The same tree pose in two styles, split by a slider"></canvas>
+            <video id="cmpVideo" src="media/yoga-styles-grid.mp4" poster="media/yoga-compare.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+            <div class="cmpbar" id="cmpBar" role="slider" tabindex="0" aria-label="Move the divider between the two styles" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="cmpknob"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+            <label class="tag cmpl">left <select id="cmpL" aria-label="Left style"></select></label>
+            <label class="tag cmpr">right <select id="cmpR" aria-label="Right style"></select></label>
+            <figcaption><span>Same take, same frame</span><span>drag the divider · both sides play from one video, so they stay in step</span></figcaption>
+          </figure>
+        </div>
       </div>
-      <div class="vwcta">
-        <p style="margin:0">More takes, one pose in many styles and a side-by-side style slider are on the studio page.</p>
-        <a class="btn" href="studio/" style="color:#0b57a2;border-color:#0b57a2">visit the studio</a>
-      </div>
+    </div>
+  </div>
+</section>
+
+<section id="different">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="lbl">/ Why Data-box · <b>multimodal</b> by design</span>
+      <h2>One moment.<br>Every signal.</h2>
+      <p>Most human datasets record one thing well. We record everything at the same instant, on the same clock, so your model learns from a single, coherent picture of a person.</p>
+    </div>
+    <div class="diff reveal">
+      <div><span class="big">16</span><h3>Camera volumetric rig</h3><p>An egg-shaped steel rig of 16 Blackmagic cameras, microphones, lighting and biosensors, built for full-body 3D capture.</p></div>
+      <div><span class="big">&lt;1ms</span><h3>Sync across streams</h3><p>Dedicated synchronization hardware keeps video, audio, motion and body signals aligned to under a millisecond.</p></div>
+      <div><span class="big">0dB</span><h3>Anechoic chamber</h3><p>The rig sits inside an anechoic room, so speech and sound arrive clean, without echo from the walls.</p></div>
+      <div><span class="big">IN</span><h3>India-centric by design</h3><p>Indian faces, accents, languages and everyday situations, the people most of today's datasets leave out.</p></div>
+    </div>
+    <div class="tracks reveal">
+      <div class="top"><span class="lbl">/ live view · one capture, seven streams</span><span class="lbl"><b>playhead</b> = shared clock</span></div>
+      <canvas id="sig" aria-label="Seven synchronized data streams scrolling past a shared playhead"></canvas>
+    </div>
+  </div>
+</section>
+
+<section id="studio" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="lbl">/ the studio · MI-RA Labs, North Campus, IIT Mandi</span>
+      <h2>Where every Data-box is made</h2>
+      <p>Data-box is recorded at MI-RA Labs, opened on 30 March 2026 and inaugurated by Padma Bhushan Kris Gopalakrishnan, co-founder of Infosys. Established by the Technology Innovation Hub at IIT Mandi and funded through DST's National Mission on Interdisciplinary Cyber-Physical Systems.</p>
+    </div>
+    <div class="figs reveal">
+      <div><div class="n">16</div><p>Blackmagic cameras in the volumetric rig</p></div>
+      <div><div class="n">256</div><p>Channel high-density EEG</p></div>
+      <div><div class="n">100<small>TB</small></div><p>Data lake, scaling to 1 PB</p></div>
+      <div><div class="n">4</div><p>Dedicated capture spaces</p></div>
+    </div>
+    <div class="rooms reveal">
+      <div><h3>Capture Room</h3><p>The volumetric rig, inside the anechoic chamber.</p></div>
+      <div><h3>Multi-Sensor Room</h3><p>OptiTrack motion capture, LiDAR, mmWave radar and depth sensing.</p></div>
+      <div><h3>Dark Room</h3><p>Controlled light for vision and low-light capture.</p></div>
+      <div><h3>UX Labs</h3><p>Human-computer interaction studies with EEG, EMG and EDA.</p></div>
     </div>
   </div>
 </section>
@@ -126,6 +185,16 @@
   </div>
 </section>
 
+<section id="uses">
+  <div class="wrap">
+    <div class="rowhd reveal">
+      <div class="head" style="margin:0"><span class="lbl">/ where the data goes</span><h2>Choose the world<br>your model lives in</h2></div>
+      <div class="arrows"><button id="prev" aria-label="Previous use">←</button><button id="next" aria-label="Next use">→</button></div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Industry uses"></div>
+  </div>
+</section>
+
 
 <div class="close" id="contact">
   <canvas id="dots" aria-hidden="true"></canvas>
@@ -147,7 +216,7 @@
       <div><a class="mark" href="./" style="padding:0">Data-box <small>by MI-RA Labs</small></a><p>A dataset initiative of MI-RA Labs at IIT Mandi iHub and HCi Foundation, North Campus, VPO Kamand, District Mandi, Himachal Pradesh 175075, India.</p></div>
       <div><h4>/ data</h4><a href="catalogue/">Catalogue</a><a href="catalogue/#streams">Robot-ready data</a><a href="catalogue/#formats">Formats</a></div>
       <div><h4>/ synthetic</h4><a href="synthetic/">Pipeline and builder</a><a href="synthetic/#annotations">Annotations</a><a href="synthetic/#training">Data and training</a></div>
-      <div><h4>/ see it</h4><a href="viewer/">Motion viewer</a><a href="multiview/">Multiview</a><a href="studio/">Studio</a><a href="order/#order">Order a capture</a></div>
+      <div><h4>/ see it</h4><a href="viewer/">Motion viewer</a><a href="multiview/">Multiview</a><a href="#studio">Studio</a><a href="order/#order">Order a capture</a></div>
     </div>
     <div class="legal"><span class="lbl">© 2026 Data-box by MI-RA Labs · IIT Mandi iHub and HCi Foundation</span><span class="lbl">Supported by DST, Government of India · NM-ICPS</span></div>
   </div>

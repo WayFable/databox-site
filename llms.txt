@@ -9,7 +9,7 @@ Status words below: sample = sample files are public now; on request = captured 
 - [Home](/): what Data-box is, in brief
 - [Catalogue](/catalogue/): the eight capture classes, robot-ready task types and formats, with status
 - [Synthetic data](/synthetic/): the synthetic data pipeline, the synthetic set builder, physics and logic, annotations, data management and training
-- [Studio](/studio/): the capture rooms, sample reel and uses
+- [Studio](/#studio): the capture rooms, sample reel and uses, on the front page
 - [Order](/order/): custom capture steps and the order form
 
 ## Order a custom capture
