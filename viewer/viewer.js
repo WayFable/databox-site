@@ -3,6 +3,7 @@
 // Works with any BVH skeleton (any joint count, channel order and units) and with FBX through Three.js.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { buildBody, skin } from './body.js';
 
 {
 const D = window.DATABOX_DATA || { catalogue: [], takes: [] };
@@ -31,7 +32,7 @@ const S = {
   q: '', ty: 'all', gr: 'all', st: 'all', pg: 0, sel: null, take: null, src: null,
   t: 0, spd: 1, loop: 'take', segi: -1, a: null, b: null,
   body: true, skel: false, mesh: false, subs: true, follow: false, trails: false, ghosts: false, com: false,
-  inplace: false, mirror: false, style: 'solid', op: 1, grid: true, angles: false, fi: 0.85, ri: 0.7, li: store.get('li', 2.2), la: store.get('la', 35), bg: 'studio', chart: store.get('chart', ['kneeL', 'kneeR', 'hipL', 'hipR']),
+  inplace: false, mirror: false, figure: 'clay', style: 'solid', op: 1, grid: true, angles: false, fi: 0.85, ri: 0.7, li: store.get('li', 2.2), la: store.get('la', 35), bg: 'studio', chart: store.get('chart', ['kneeL', 'kneeR', 'hipL', 'hipR']),
 };
 const PER = 12;
 const pretty = s => String(s || '').replace(/_/g, ' ').replace(/^\w/, c => c.toUpperCase());
@@ -115,7 +116,8 @@ function parseBVH(txt) {
   // points: joints, then end sites
   const names = joints.map(j => j.name), parents = joints.map(j => j.parent), endOf = [];
   joints.forEach((j, k) => { if (j.end) { endOf[k] = names.length; names.push(j.name + ' end'); parents.push(k); } });
-  const np = names.length, P = new Float32Array(frames * np * 3);
+  const np = names.length, P = new Float32Array(frames * np * 3), Q = new Float32Array(frames * np * 4), rest = new Float32Array(np * 3);
+  joints.forEach((j, k) => { for (let a = 0; a < 3; a++) { rest[k * 3 + a] = (j.parent < 0 ? 0 : rest[j.parent * 3 + a]) + j.offset[a]; if (j.end) rest[endOf[k] * 3 + a] = rest[k * 3 + a] + j.end[a]; } });
   const AX = { X: new THREE.Vector3(1, 0, 0), Y: new THREE.Vector3(0, 1, 0), Z: new THREE.Vector3(0, 0, 1) };
   const q = new THREE.Quaternion(), qa = new THREE.Quaternion(), v = new THREE.Vector3();
   const wq = joints.map(() => new THREE.Quaternion()), wp = joints.map(() => new THREE.Vector3());
@@ -131,11 +133,11 @@ function parseBVH(txt) {
       v.set(j.offset[0] + px, j.offset[1] + py, j.offset[2] + pz);
       if (j.parent < 0) { wp[k].copy(v); wq[k].copy(q); }
       else { wp[k].copy(v.applyQuaternion(wq[j.parent])).add(wp[j.parent]); wq[k].copy(wq[j.parent]).multiply(q); }
-      wp[k].toArray(P, (f * np + k) * 3);
-      if (j.end) { v.fromArray(j.end).applyQuaternion(wq[k]).add(wp[k]); v.toArray(P, (f * np + endOf[k]) * 3); }
+      wp[k].toArray(P, (f * np + k) * 3); wq[k].toArray(Q, (f * np + k) * 4);
+      if (j.end) { v.fromArray(j.end).applyQuaternion(wq[k]).add(wp[k]); v.toArray(P, (f * np + endOf[k]) * 3); wq[k].toArray(Q, (f * np + endOf[k]) * 4); }
     }
   }
-  return { fmt: 'BVH', names, parents, frames, ft, P, joints: joints.length, people: 1 };
+  return { fmt: 'BVH', names, parents, frames, ft, P, Q, rest, joints: joints.length, people: 1, members: [names.map((_, i) => i)] };
 }
 
 async function parseFBX(b64) {
@@ -187,9 +189,10 @@ function mergeBVH(list) {
   const ms = list.map(parseBVH), frames = Math.min(...ms.map(m => m.frames)), ft = ms[0].ft;
   const names = [], parents = [], tags = 'ABCDEFGH';
   ms.forEach((m, k) => { const o = names.length; m.names.forEach((n, i) => { names.push(tags[k] + ':' + n); parents.push(m.parents[i] < 0 ? -1 : m.parents[i] + o); }); });
-  const np = names.length, P = new Float32Array(frames * np * 3);
-  for (let f = 0; f < frames; f++) { let o = 0; for (const m of ms) { const n = m.names.length * 3; P.set(m.P.subarray(f * n, f * n + n), (f * np * 3) + o); o += n; } }
-  return { fmt: 'BVH', names, parents, frames, ft, P, joints: ms.reduce((a, m) => a + m.joints, 0), people: ms.length };
+  const np = names.length, P = new Float32Array(frames * np * 3), Q = new Float32Array(frames * np * 4), rest = new Float32Array(np * 3), members = [];
+  { let o = 0; for (const m of ms) { rest.set(m.rest, o * 3); members.push(m.names.map((_, i) => o + i)); o += m.names.length; } }
+  for (let f = 0; f < frames; f++) { let o = 0; for (const m of ms) { const n = m.names.length; P.set(m.P.subarray(f * n * 3, (f + 1) * n * 3), (f * np + o) * 3); Q.set(m.Q.subarray(f * n * 4, (f + 1) * n * 4), (f * np + o) * 4); o += n; } }
+  return { fmt: 'BVH', names, parents, frames, ft, P, Q, rest, members, joints: ms.reduce((a, m) => a + m.joints, 0), people: ms.length };
 }
 
 // Scale to metres, turn Z-up files to Y-up and put the lowest point on the floor.
@@ -217,6 +220,9 @@ function normalise(m) {
     if (zUp) { const t = y; y = z; z = -t; }
     P[k] = x * scale; P[k + 1] = y * scale; P[k + 2] = z * scale;
   }
+  if (m.rest) for (let k = 0; k < m.rest.length; k += 3) { let x = m.rest[k], y = m.rest[k + 1], z = m.rest[k + 2]; if (zUp) { const t = y; y = z; z = -t; } m.rest[k] = x * scale; m.rest[k + 1] = y * scale; m.rest[k + 2] = z * scale; }
+  if (m.Q && zUp) { const c = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2), ci = c.clone().invert(), q = new THREE.Quaternion();
+    for (let k = 0; k < m.Q.length; k += 4) { q.fromArray(m.Q, k); q.premultiply(c).multiply(ci); q.toArray(m.Q, k); } }
   let minY = 1e9; for (let k = 1; k < P.length; k += 3) if (P[k] < minY) minY = P[k];
   const shift = (minY < -0.03 || minY > 0.12) ? -minY + 0.01 : 0;
   if (shift) for (let k = 1; k < P.length; k += 3) P[k] += shift;
@@ -227,6 +233,14 @@ function normalise(m) {
     const fi = Math.min(Math.max(t / m.ft, 0), frames - 1), f0 = Math.floor(fi), f1 = Math.min(f0 + 1, frames - 1), a = fi - f0;
     const o0 = f0 * n, o1 = f1 * n;
     for (let k = 0; k < n; k++) out[k] = P[o0 + k] + (P[o1 + k] - P[o0 + k]) * a;
+    return out;
+  };
+  if (m.Q) m.atQ = (t, out) => { // rotations at time t, blended between frames
+    const fi = Math.min(Math.max(t / m.ft, 0), frames - 1), f0 = Math.floor(fi), f1 = Math.min(f0 + 1, frames - 1), a = fi - f0, Q = m.Q, q0 = f0 * np * 4, q1 = f1 * np * 4;
+    for (let j = 0; j < np; j++) { let x = Q[q0 + j * 4], y = Q[q0 + j * 4 + 1], z = Q[q0 + j * 4 + 2], w = Q[q0 + j * 4 + 3], bx = Q[q1 + j * 4], by = Q[q1 + j * 4 + 1], bz = Q[q1 + j * 4 + 2], bw = Q[q1 + j * 4 + 3];
+      if (x * bx + y * by + z * bz + w * bw < 0) { bx = -bx; by = -by; bz = -bz; bw = -bw; }
+      x += (bx - x) * a; y += (by - y) * a; z += (bz - z) * a; w += (bw - w) * a; const l = Math.hypot(x, y, z, w) || 1;
+      out[j * 4] = x / l; out[j * 4 + 1] = y / l; out[j * 4 + 2] = z / l; out[j * 4 + 3] = w / l; }
     return out;
   };
   return m;
@@ -276,13 +290,14 @@ yogaMat.position.y = 0.003; yogaMat.receiveShadow = true; scene.add(yogaMat);
 const gridLight = new THREE.GridHelper(30, 60, '#b9c4d3', '#d9e0ea'); gridLight.position.y = 0.002; scene.add(gridLight);
 const BG = { studio: '#04142a', light: '#eef1f5', green: '#00b140', black: '#000000', white: '#ffffff' };
 
-const figure = new THREE.Group(), skel = new THREE.Group(), extras = new THREE.Group();
-scene.add(figure, skel, extras);
-const bodyMat = new THREE.MeshStandardMaterial({ color: '#c9d6e8', roughness: .55, metalness: .05 });
+const figure = new THREE.Group(), skel = new THREE.Group(), extras = new THREE.Group(), clay = new THREE.Group();
+scene.add(figure, skel, extras, clay);
+const LITE = !!window.matchMedia?.('(pointer: coarse)').matches; // phones and tablets build a lighter clay body
+const bodyMat = new THREE.MeshStandardMaterial({ color: '#c9d6e8', roughness: .55, metalness: .05, side: THREE.DoubleSide });
 const stickMat = new THREE.MeshBasicMaterial({ color: '#eef3fa', depthTest: false, transparent: true, opacity: .9 });
 const dotMat = new THREE.MeshBasicMaterial({ color: '#fe6601', depthTest: false });
 const UP = new THREE.Vector3(0, 1, 0), va = new THREE.Vector3(), vb = new THREE.Vector3(), vd = new THREE.Vector3();
-let cur = null, pts = null, segs = [], dots = [], rootPrev = null;
+let cur = null, pts = null, segs = [], dots = [], rootPrev = null, bodies = [], rawP = null, rawQ = null;
 
 function clearGroup(g) { while (g.children.length) { const c = g.children.pop(); c.traverse(o => { o.geometry?.dispose?.(); }); } }
 function buildRig(m) {
@@ -312,7 +327,35 @@ function buildRig(m) {
     const d = new THREE.Mesh(new THREE.SphereGeometry((/ end$/.test(nm) ? 0.011 : 0.017) * s, 10, 8), dotMat); d.renderOrder = 11; d.visible = !helper(i); skel.add(d); dots.push(d);
   });
   if (m.holder) scene.add(m.holder);
+  buildClay(m);
   buildExtras(m, s);
+}
+// Clay body: made from the take's own skeleton (body.js), only for BVH takes, which carry joint rotations.
+function buildClay(m) {
+  clearGroup(clay); bodies = [];
+  if (!m.Q || !m.rest || !m.members) return;
+  if (!m.bodies) { const kinds = m.names.map(kindOf); m.bodies = m.members.map(mem => buildBody(m.rest, m.names, m.parents, kinds, mem, { h: LITE ? .015 : .012 })); }
+  rawP = new Float32Array(m.names.length * 3); rawQ = new Float32Array(m.names.length * 4);
+  for (const b of m.bodies) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(b.position), 3).setUsage(THREE.DynamicDrawUsage));
+    g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(b.normal), 3).setUsage(THREE.DynamicDrawUsage));
+    g.setIndex(new THREE.BufferAttribute(b.index, 1));
+    const mesh = new THREE.Mesh(g, bodyMat); mesh.castShadow = true; mesh.frustumCulled = false; clay.add(mesh); bodies.push({ b, mesh });
+  }
+}
+function poseClay() {
+  if (!bodies.length || !clay.visible) return;
+  cur.at(S.t, rawP); cur.atQ(S.t, rawQ);
+  let dx = 0, dz = 0, cx = 0;
+  if (S.inplace || S.mirror) { const ri = Math.max(0, cur.parents.indexOf(-1)); if (!r0) { r0 = tmp(); cur.at(0, r0); }
+    if (S.inplace) { dx = rawP[ri * 3] - r0[ri * 3]; dz = rawP[ri * 3 + 2] - r0[ri * 3 + 2]; } cx = r0[ri * 3]; }
+  for (const { b, mesh } of bodies) {
+    const pa = mesh.geometry.attributes.position, na = mesh.geometry.attributes.normal, P = pa.array, N = na.array;
+    skin(b, cur.rest, rawP, rawQ, P, N);
+    if (dx || dz || S.mirror) for (let k = 0; k < P.length; k += 3) { P[k] -= dx; P[k + 2] -= dz; if (S.mirror) { P[k] = 2 * cx - P[k]; N[k] = -N[k]; } }
+    pa.needsUpdate = true; na.needsUpdate = true;
+  }
 }
 function poseRig() {
   for (const g of segs) {
@@ -476,7 +519,7 @@ function setLight() {
 function setStyle() {
   const sil = S.style === 'silhouette';
   bodyMat.wireframe = S.style === 'wire';
-  bodyMat.color.set(sil ? (S.bg === 'black' || S.bg === 'studio' ? '#ffffff' : '#000000') : (S.bg === 'light' ? '#f4f6f9' : '#c9d6e8'));
+  bodyMat.color.set(sil ? (S.bg === 'black' || S.bg === 'studio' ? '#ffffff' : '#000000') : S.figure === 'clay' ? '#c4beb6' : (S.bg === 'light' ? '#f4f6f9' : '#c9d6e8'));
   bodyMat.emissive.set(sil ? bodyMat.color : '#000000');
   bodyMat.roughness = sil ? 1 : .55;
   bodyMat.opacity = S.op; bodyMat.transparent = S.op < 1; bodyMat.depthWrite = S.op >= 1; bodyMat.needsUpdate = true;
@@ -638,7 +681,9 @@ renderer.setAnimationLoop(now => {
     if (playing) advance(dt * S.spd);
     sample(S.t, pts); poseRig();
     if (cur.holder) { cur.holder.visible = S.mesh && cur.hasMesh && !S.mirror && !S.inplace; if (cur.holder.visible) cur.mixer.setTime(Math.min(S.t, cur.clipDur - 1e-4)); }
-    figure.visible = S.body && !(cur.holder && cur.holder.visible); skel.visible = S.skel;
+    const fbxOn = !!(cur.holder && cur.holder.visible), clayOn = S.figure === 'clay' && bodies.length > 0;
+    figure.visible = S.body && !fbxOn && !clayOn; clay.visible = S.body && !fbxOn && clayOn; skel.visible = S.skel;
+    poseClay();
     updateExtras();
     if (S.follow && rootPrev) { const [x, z] = rootXZ(pts), dx = x - rootPrev[0], dz = z - rootPrev[1]; camera.position.x += dx; camera.position.z += dz; controls.target.x += dx; controls.target.z += dz; rootPrev = [x, z]; setLight(); }
     else if (rootPrev) rootPrev = rootXZ(pts);
@@ -714,10 +759,10 @@ $('chartKeys').addEventListener('change', e => { const id = e.target.dataset.a; 
 $('bg').addEventListener('change', e => { S.bg = e.target.value; setBg(); });
 $('frame').addEventListener('change', e => setFrame(e.target.value));
 $('still').addEventListener('click', still);
-const DEFAULTS = { body: true, skel: false, subs: true, follow: false, trails: false, ghosts: false, com: false, inplace: false, mirror: false, angles: false, style: 'solid', op: 1, bg: 'studio', li: 2.2, la: 35, fi: 0.85, ri: 0.7, grid: true };
+const DEFAULTS = { body: true, figure: 'clay', skel: false, subs: true, follow: false, trails: false, ghosts: false, com: false, inplace: false, mirror: false, angles: false, style: 'solid', op: 1, bg: 'studio', li: 2.2, la: 35, fi: 0.85, ri: 0.7, grid: true };
 function applyControls() {
   for (const id of ['body', 'skel', 'subs', 'follow', 'trails', 'ghosts', 'com', 'inplace', 'mirror', 'angles']) $(id).checked = !!S[id];
-  for (const id of ['style', 'op', 'bg', 'li', 'la', 'fi', 'ri']) $(id).value = S[id];
+  for (const id of ['figure', 'style', 'op', 'bg', 'li', 'la', 'fi', 'ri']) $(id).value = S[id];
   $('mesh').checked = !!S.mesh; $('chartBox').hidden = !S.angles; setStyle(); setBg(); setLight(); drawChart();
 }
 function openSettings(o) { $('settings').hidden = !o; $('gear').setAttribute('aria-expanded', o); }
@@ -730,6 +775,7 @@ $('angles').addEventListener('change', e => { S.angles = e.target.checked; $('ch
 $('fi').addEventListener('input', e => { S.fi = +e.target.value; setLight(); });
 $('ri').addEventListener('input', e => { S.ri = +e.target.value; setLight(); });
 $('style').addEventListener('change', e => { S.style = e.target.value; setStyle(); });
+$('figure').addEventListener('change', e => { S.figure = e.target.value; setStyle(); });
 $('op').addEventListener('input', e => { S.op = +e.target.value; setStyle(); });
 $('share').addEventListener('click', async () => {
   const url = location.href.split('#')[0] + '#' + (S.sel || '').toLowerCase();
@@ -758,6 +804,6 @@ function start(saved) {
   selectMotion(fromHash || S.sel || first || rows[0].motion_id);
 }
 window.claude?.hot?.snapshot?.(() => ({ q: S.q, ty: S.ty, gr: S.gr, st: S.st, pg: S.pg, sel: S.sel, spd: S.spd, bg: S.bg,
-  body: S.body, skel: S.skel, inplace: S.inplace, mirror: S.mirror, style: S.style, op: S.op, grid: S.grid, angles: S.angles, fi: S.fi, ri: S.ri, subs: S.subs, follow: S.follow, trails: S.trails, ghosts: S.ghosts, com: S.com }));
+  body: S.body, figure: S.figure, skel: S.skel, inplace: S.inplace, mirror: S.mirror, style: S.style, op: S.op, grid: S.grid, angles: S.angles, fi: S.fi, ri: S.ri, subs: S.subs, follow: S.follow, trails: S.trails, ghosts: S.ghosts, com: S.com }));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
