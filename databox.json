@@ -1,6 +1,16 @@
 {
   "name": "Data-box by MI-RA Labs",
-  "about": "Data-box is the dataset initiative of MI-RA Labs (Multimodal Intelligence for Real-World Applications) at the IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh, India. It records custom, made-to-order human motion and multimodal datasets for AI video generation, animation, robotics and Physical AI.",
+  "tagline": "India's verified ground truth for physical AI: real, simulated, and measured against each other.",
+  "about": "Data-box is the dataset initiative of MI-RA Labs (Multimodal Intelligence for Real-World Applications) at the IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh, India. It is more than a capture studio: MI-RA Labs captures real data, builds simulations with physics and logic built in, generates and annotates synthetic data, manages datasets and trains and benchmarks models on them, for robotics and Physical AI first, and for AI video generation, animation and research.",
+  "services": [
+    "Capture",
+    "Simulate (physics-true twin of each capture)",
+    "Generate (synthetic variations, physics-checked against the real capture)",
+    "Annotate (real and synthetic, one schema)",
+    "Manage (versioned, documented datasets)",
+    "Train and benchmark (baselines, fine-tuning, sim-to-real reports)"
+  ],
+  "services_status": "on_request",
   "facilities": [
     "Capture Room: a volumetric rig of 16 Blackmagic cameras inside an anechoic chamber",
     "Multi-Sensor Room: OptiTrack motion capture, LiDAR, mmWave radar and depth sensing",
@@ -9,6 +19,121 @@
   ],
   "contact_email": "mira@ihubiitmandi.in",
   "pricing": "Quoted per request. No public price list.",
+  "status_key": {
+    "sample": "sample files are public now",
+    "on_request": "captured to order, no public sample yet",
+    "coming_soon": "not offered yet"
+  },
+  "capture_classes": [
+    {
+      "id": "exo_mocap",
+      "name": "Exocentric mocap",
+      "holds": "Skeleton, hands, objects",
+      "status": "sample",
+      "note": "Body skeleton takes are public in the motion viewer (/viewer/). Hand and object tracking on request."
+    },
+    {
+      "id": "multiview_rgb",
+      "name": "Multiview 360° RGB",
+      "holds": "Calibrated, 4D reconstruction-ready",
+      "status": "sample",
+      "note": "One take from 16 synchronised cameras on the multiview page (/multiview/). Camera calibration on request."
+    },
+    {
+      "id": "egocentric",
+      "name": "Egocentric",
+      "holds": "Head, wrist, gaze",
+      "status": "coming_soon",
+      "note": ""
+    },
+    {
+      "id": "ego_exo",
+      "name": "Ego + Exo fused",
+      "holds": "Egocentric and exocentric on a single clock (flagship)",
+      "status": "coming_soon",
+      "note": "First reference benchmark in preparation: bimanual hand-object tasks with object pose, contact labels, a simulated twin, and LeRobot and OpenUSD exports."
+    },
+    {
+      "id": "spatial",
+      "name": "Spatial",
+      "holds": "LiDAR, depth, mmWave radar",
+      "status": "on_request",
+      "note": "Recorded in the Multi-Sensor Room."
+    },
+    {
+      "id": "contact_physiology",
+      "name": "Contact and physiology",
+      "holds": "Force, tactile, EMG, EEG",
+      "status": "on_request",
+      "note": "EEG, EMG and EDA in UX Labs."
+    },
+    {
+      "id": "robot_native",
+      "name": "Robot-native",
+      "holds": "Teleoperation, joint states, actions, stereo",
+      "status": "coming_soon",
+      "note": ""
+    },
+    {
+      "id": "synthetic",
+      "name": "Synthetic and SimReady",
+      "holds": "Simulated episodes, scenes, assets, with physics and logic built in, each paired with the real capture it came from",
+      "status": "on_request",
+      "note": "Generated to order from a real capture. First public paired set ships with the reference benchmark."
+    }
+  ],
+  "formats": [
+    {
+      "name": "BVH",
+      "group": "motion and video",
+      "status": "sample"
+    },
+    {
+      "name": "FBX",
+      "group": "motion and video",
+      "status": "sample"
+    },
+    {
+      "name": "Video (MP4)",
+      "group": "motion and video",
+      "status": "sample"
+    },
+    {
+      "name": "C3D",
+      "group": "motion and video",
+      "status": "on_request"
+    },
+    {
+      "name": "LeRobot",
+      "group": "robot learning",
+      "status": "coming_soon"
+    },
+    {
+      "name": "RLDS",
+      "group": "robot learning",
+      "status": "coming_soon"
+    },
+    {
+      "name": "MCAP",
+      "group": "robot learning",
+      "status": "coming_soon"
+    },
+    {
+      "name": "HDF5",
+      "group": "robot learning",
+      "status": "coming_soon"
+    },
+    {
+      "name": "OpenUSD",
+      "group": "simulation",
+      "status": "coming_soon"
+    },
+    {
+      "name": "MJCF / URDF",
+      "group": "simulation",
+      "status": "coming_soon"
+    }
+  ],
   "order": {
     "how": "Send a custom capture request. MI-RA Labs replies by email with questions and a quote.",
     "web_form": "/#order",
@@ -35,9 +160,9 @@
     "email": "mira@ihubiitmandi.in",
     "fields": {
       "use": [
+        "Robotics and Physical AI",
         "AI video generation and animation",
         "Games, film and XR",
-        "Robotics and Physical AI",
         "Healthcare and sports research",
         "Other"
       ],
@@ -52,7 +177,13 @@
         "Multi-view source video",
         "Retargeted 3D character renders",
         "Pose or skeleton reference video for video models",
-        "One or more of the eight data streams",
+        "Robot-ready task data",
+        "Robot learning formats (LeRobot, RLDS, MCAP or HDF5)",
+        "Simulation assets (OpenUSD, MJCF or URDF)",
+        "Simulated twin paired with the real capture",
+        "Synthetic variations generated from the capture",
+        "Annotations",
+        "Data management, model training or benchmarking",
         "Not sure yet"
       ],
       "streams": [
@@ -67,11 +198,12 @@
       ]
     }
   },
+  "data_streams_note": "Robot-ready task types, recorded to order. The key stays data_streams so older readers keep working.",
   "data_streams": [
     {
       "id": "grip",
-      "name": "Manipulation and grasping",
-      "summary": "Hands on objects: how a robot reaches, closes, lifts and lets go.",
+      "name": "Hand-object and bimanual manipulation",
+      "summary": "Hands on objects, one or two at a time: how a robot reaches, closes, lifts, hands over and lets go.",
       "captures": [
         "Pick, place, grasp, lift and release",
         "Sorting and stacking objects",

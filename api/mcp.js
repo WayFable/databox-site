@@ -5,7 +5,7 @@ const D = require('../lib/databox');
 
 const VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const SERVER = { name: 'databox-mira-labs', title: 'Data-box by MI-RA Labs', version: '1.0.0' };
-const INSTRUCTIONS = 'Data-box by MI-RA Labs records custom human motion capture and multimodal datasets to order, for AI video generation, animation, robotics and Physical AI. Use the read tools to answer questions. Call submit_capture_request only after the person has seen the details you will send and agreed to share their name and email with MI-RA Labs. Prices are quoted per request.';
+const INSTRUCTIONS = 'Data-box by MI-RA Labs captures real data, builds physics-true simulations, generates and annotates synthetic data, manages datasets and trains models, to order, for robotics and Physical AI first, and for AI video generation, animation and research. Each capture class and format has a status (sample, on_request, coming_soon): do not tell people files exist for anything not marked sample. Use the read tools to answer questions. Call submit_capture_request only after the person has seen the details you will send and agreed to share their name and email with MI-RA Labs. Prices are quoted per request.';
 
 const props = {
   name: { type: 'string', description: 'Full name of the person requesting the capture.' },
@@ -16,15 +16,15 @@ const props = {
   performers: { type: 'string', enum: D.OPTIONS.performers, description: 'How many performers act at once.' },
   styles: { type: 'string', description: 'For AI video generation: the characters or looks the motion will drive, such as anime, Pixar-like 3D or photoreal.' },
   deliverables: { type: 'array', items: { type: 'string', enum: D.OPTIONS.deliverables }, description: 'What should be handed over.' },
-  streams: { type: 'array', items: { type: 'string', enum: D.STREAMS.map(s => s.id) }, description: 'Ids of the data streams wanted, from list_data_streams.' },
+  streams: { type: 'array', items: { type: 'string', enum: D.STREAMS.map(s => s.id) }, description: 'Ids of the robot-ready task types wanted, from list_data_streams.' },
   volume: { type: 'string', description: 'Rough size, such as number of clips or minutes.' },
   needed_by: { type: 'string', description: 'When the data is needed.' },
   notes: { type: 'string', description: 'Anything else MI-RA Labs should know.' },
 };
 
 const TOOLS = [
-  { name: 'get_databox_overview', title: 'About Data-box', description: 'What Data-box by MI-RA Labs is, its capture rooms and equipment, how custom orders work, and the contact email.', inputSchema: { type: 'object', properties: {} }, annotations: { readOnlyHint: true, openWorldHint: false } },
-  { name: 'list_data_streams', title: 'List the eight data streams', description: 'The eight data streams Data-box records for Physical AI, with what each captures, the signals recorded and who it is built for.', inputSchema: { type: 'object', properties: {} }, annotations: { readOnlyHint: true, openWorldHint: false } },
+  { name: 'get_databox_overview', title: 'About Data-box', description: 'What Data-box by MI-RA Labs is, its eight capture classes and supported formats with their status, its capture rooms and equipment, how custom orders work, and the contact email.', inputSchema: { type: 'object', properties: {} }, annotations: { readOnlyHint: true, openWorldHint: false } },
+  { name: 'list_data_streams', title: 'List the eight robot-ready task types', description: 'The eight robot-ready task types Data-box records to order for Physical AI, with what each captures, the signals recorded and who it is built for.', inputSchema: { type: 'object', properties: {} }, annotations: { readOnlyHint: true, openWorldHint: false } },
   { name: 'get_request_options', title: 'Capture request options', description: 'The fields and allowed values for a custom capture request.', inputSchema: { type: 'object', properties: {} }, annotations: { readOnlyHint: true, openWorldHint: false } },
   { name: 'submit_capture_request', title: 'Send a custom capture request', description: 'Sends a made-to-order motion capture request to the MI-RA Labs team, who reply by email with questions and a quote. Only call this after the person has confirmed the details and agreed to share their name and email with MI-RA Labs.', inputSchema: { type: 'object', properties: props, required: ['name', 'email', 'motions'] }, annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true } },
 ];
@@ -32,7 +32,7 @@ const TOOLS = [
 const text = (t, isError) => ({ content: [{ type: 'text', text: typeof t === 'string' ? t : JSON.stringify(t, null, 2) }], ...(isError ? { isError: true } : {}) });
 
 async function callTool(name, args) {
-  if (name === 'get_databox_overview') return text({ ...D.STUDIO, data_streams: D.STREAMS.map(s => s.name), how_to_order: 'Describe the motions or tasks, the performers, the styles the motion will drive and the deliverables. Send it with submit_capture_request, the form on the website, or by email.' });
+  if (name === 'get_databox_overview') return text({ ...D.STUDIO, capture_classes: D.CAPTURE_CLASSES, formats: D.FORMATS, robot_ready_task_types: D.STREAMS.map(s => s.name), how_to_order: 'Describe the motions or tasks, the performers, the styles the motion will drive and the deliverables. Send it with submit_capture_request, the form on the website, or by email.' });
   if (name === 'list_data_streams') return text(D.STREAMS);
   if (name === 'get_request_options') return text({ required: ['name', 'email', 'motions'], fields: props });
   if (name === 'submit_capture_request') {

@@ -1,6 +1,8 @@
 # Data-box by MI-RA Labs
 
-> Data-box is the dataset initiative of MI-RA Labs (Multimodal Intelligence for Real-World Applications) at the IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh, India. It records custom, made-to-order human motion and multimodal datasets for AI video generation, animation, robotics and Physical AI. Every capture is made to order and quoted per request.
+> India's verified ground truth for physical AI: real, simulated, and measured against each other. Data-box is the dataset initiative of MI-RA Labs (Multimodal Intelligence for Real-World Applications) at the IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh, India. It is more than a capture studio: MI-RA Labs captures real data, builds simulations with physics and logic built in, generates and annotates synthetic data, manages datasets and trains and benchmarks models on them, for robotics and Physical AI first, and for AI video generation, animation and research. Every capture is made to order and quoted per request.
+
+Status words below: sample = sample files are public now; on request = captured to order with no public sample yet; coming soon = not offered yet. Do not tell people files exist for anything not marked sample.
 
 ## Order a custom capture
 
@@ -14,17 +16,50 @@
 - [Motion viewer](/viewer/): plays Data-box motion capture in 3D in the browser: seven OptiTrack takes recorded at the MI-RA Labs studio, in BVH and FBX, with joint angles and balance. Take names are working titles.
 - [Multiview](/multiview/): one studio take seen by sixteen cameras at once. Switch angles, sweep around the performer, or show all sixteen together.
 
+## The catalogue: eight capture classes
+
+1. Exocentric mocap (skeleton, hands, objects): sample (body skeletons in the motion viewer); hands and objects on request.
+2. Multiview 360° RGB (calibrated, 4D reconstruction-ready): sample (one 16-camera take on the multiview page); calibration on request.
+3. Egocentric (head, wrist, gaze): coming soon.
+4. Ego + Exo fused, single clock (flagship): coming soon. First reference benchmark in preparation: bimanual hand-object tasks with object pose, contact labels, a simulated twin, and LeRobot and OpenUSD exports.
+5. Spatial (LiDAR, depth, mmWave radar): on request.
+6. Contact and physiology (force, tactile, EMG, EEG): on request.
+7. Robot-native (teleoperation, joint states, actions, stereo): coming soon.
+8. Synthetic and SimReady (simulated episodes, scenes, assets, with physics and logic built in, each paired with its real capture): generated on request.
+
+## Formats
+
+- Sample: BVH, FBX, Video (MP4)
+- On request: C3D
+- Coming soon: LeRobot, RLDS, MCAP, HDF5, OpenUSD, MJCF / URDF
+
+## Synthetic data, annotations and training (all on request)
+
+- Synthetic data pipeline: real capture, simulated twin, physics and logic written into the scene, variations (lighting, cameras, bodies, objects, scenes, mass and friction, starting state, failures), a check of each variation against the real episode, then labels and export. The synthetic set builder on the home page (/#sim) turns these choices into an order request.
+- Annotations: 2D and 3D keypoints, segmentation masks, depth, object 6-DoF pose, contact, actions and phases, language, success and failure, form quality, physics properties. Exact from the simulator on synthetic data; tool-drawn and human-checked on real data; one schema for both.
+- Data management and training: versioned datasets with datasheets and consent records, subject-disjoint splits, curation and physics checks, baseline models, fine-tuning, and benchmarks with sim-to-real reports.
+
+## Physics and logic
+
+Robot-ready and SimReady deliveries will document object mass, dimensions, centre of mass, material and friction, articulation limits, contact start and end, force where measured, coordinate frames and units, gravity and floor plane, the shared clock, and each episode's goal, starting conditions, step order and success and failure criteria.
+
 ## What you can ask for
 
 - Motion files (BVH, FBX or C3D)
 - Multi-view source video
 - Retargeted 3D character renders
 - Pose or skeleton reference video for video models
-- One or more of the eight data streams
+- Robot-ready task data
+- Robot learning formats (LeRobot, RLDS, MCAP or HDF5)
+- Simulation assets (OpenUSD, MJCF or URDF)
+- Simulated twin paired with the real capture
+- Synthetic variations generated from the capture
+- Annotations
+- Data management, model training or benchmarking
 
-## The eight data streams
+## Robot-ready task types (recorded to order)
 
-- Manipulation and grasping (grip): Hands on objects: how a robot reaches, closes, lifts and lets go. Signals: RGB, RGB-D, Wrist camera, Joint positions, Joint velocities, Gripper state, End-effector pose, Force / torque.
+- Hand-object and bimanual manipulation (grip): Hands on objects, one or two at a time: how a robot reaches, closes, lifts, hands over and lets go. Signals: RGB, RGB-D, Wrist camera, Joint positions, Joint velocities, Gripper state, End-effector pose, Force / torque.
 - Teleoperation and human demonstration (tele): An expert operator drives the robot, and every command is recorded beside the robot’s response. Signals: RGB cameras, Robot joint states, Action commands, End-effector pose, Controller inputs, Timestamps.
 - Force, torque and tactile interaction (force): What contact actually feels like, not just how it looks. Signals: Six-axis force / torque, Tactile sensors, Joint torque, RGB-D.
 - Locomotion and whole-body movement (walk): Walking, turning, climbing and catching balance, with motion-capture ground truth. Signals: IMU, Joint states, Foot pressure and contact, RGB-D, LiDAR, OptiTrack ground truth.
