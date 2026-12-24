@@ -1,6 +1,6 @@
 # MI-RA:Datasets
 
-> India's verified ground truth for physical AI: real, simulated, and measured against each other. MI-RA:Datasets is the dataset initiative of MI-RA Lab (Multimodal Intelligence for Real-World Applications) at the IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh, India. It is more than a capture studio: MI-RA Lab captures real data, builds simulations with physics and logic built in, generates and annotates synthetic data, manages datasets and trains and benchmarks models on them, for robotics and Physical AI first, and for AI video generation, animation and research. Every capture is made to order and quoted per request.
+> India's verified ground truth for physical AI: real, simulated, and measured against each other. MI-RA:Datasets is the dataset initiative of MI-RA Lab (Multimodal Intelligence for Real-World Applications) at the IIT Mandi iHub & HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh, India. It is more than a capture studio: MI-RA Lab captures real data, builds simulations with physics and logic built in, generates and annotates synthetic data, manages datasets and trains and benchmarks models on them, for robotics and Physical AI first, and for AI video generation, animation and research. Every capture is made to order and quoted per request.
 
 Status words below: sample = sample files are public now; on request = captured to order with no public sample yet; coming soon = not offered yet. Do not tell people files exist for anything not marked sample.
 
@@ -93,4 +93,4 @@ Modality domains: behavioural (pose, gesture, gait, expression), sensory (vision
 Services: multimodal annotation, multimodal fusion and synchronization, digital humans.
 Applications: robotics and embodied AI, digital humans and VFX, industrial safety and ergonomics, AR, VR and XR. Verticals: manufacturing, agriculture, healthtech.
 
-Location: MI-RA Lab, IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh 175075, India.
+Location: MI-RA Lab, IIT Mandi iHub & HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh 175075, India.
