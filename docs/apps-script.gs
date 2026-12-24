@@ -5,7 +5,8 @@
  * Setup (about five minutes, in your own Google account):
  * 1. Make a new Google Sheet, then open Extensions > Apps Script and paste this file in.
  * 2. Project Settings > Script properties: add SECRET (any long random text) and
- *    NOTIFY_EMAIL (where new requests should be emailed, for example mira@ihubiitmandi.in).
+ *    NOTIFY_EMAIL (where new requests should be emailed; separate several with commas,
+ *    for example mira@ihubiitmandi.in, gagan@ihubiitmandi.in).
  * 3. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone.
  *    Copy the web app URL.
  * 4. In Vercel > Project > Settings > Environment Variables add

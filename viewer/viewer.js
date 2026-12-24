@@ -205,7 +205,7 @@ function normalise(m) {
   const zUp = e0[2] > 1.6 * e0[1] && e0[2] > e0[0];
   const tall = Math.max(...e0); // longest side, so a crouched or lying first frame still reads right
   let scale = tall > 250 ? 0.001 : tall > 25 ? 0.01 : tall > 8 ? 0.0254 : 1;
-  // Some FBX exports (seen in OptiTrack Motive files) come out at twice human size: bring them back.
+  // Some FBX exports (seen in some studio mocap files) come out at twice human size: bring them back.
   if (m.fmt === 'FBX') {
     const find = re => m.names.findIndex(n => re.test(roleOf(n).part) && roleOf(n).side === 'L');
     const a = find(/^(upleg|thigh|upperleg)$/), b = find(/^(leg|shin|knee|lowerleg|calf)$/), c = find(/^(foot|ankle)$/);
@@ -586,7 +586,7 @@ function renderInfo() {
   const per = t?.performer, lab = t?.labels;
   const fact = (k, v) => v ? `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>` : '';
   let h = `<div><h2>${esc(r.name_en)}</h2>${r.name_sanskrit ? `<div class="sk">${esc(r.name_sanskrit)}</div>` : ''}</div>`;
-  if (t && String(t.is_synthetic).toLowerCase() === 'false') h += `<p class="keys">Recorded at the MI-RA Labs studio.</p>`;
+  if (t && String(t.is_synthetic).toLowerCase() === 'false') h += `<p class="keys">Recorded at the MI-RA Lab studio.</p>`;
   if (t && yes(t.is_synthetic)) h += `<p class="note">Synthetic sample, made by a script to show the delivery format. Not motion capture${per ? `; performer ${esc(t.performer_id)} is fictional` : ''}.</p>`;
   if (t && t.unlisted) h += `<p class="note">This file has no row in motions.csv yet, so its details are missing.</p>`;
   if (tk.length > 1) h += `<label class="f">Take<select id="takeSel">${tk.map(x => `<option value="${esc(x.take_id)}" ${x === t ? 'selected' : ''}>${esc(x.take_id)}</option>`).join('')}</select></label>`;
