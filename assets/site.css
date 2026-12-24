@@ -285,11 +285,11 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line)}
 .stt{justify-self:start;align-self:start;display:inline-flex;align-items:center;gap:7px;font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;border-radius:3px;white-space:nowrap}
 .stt:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .stt.ok{color:#0f7a3d;background:#e3f4ea}
-.stt.req{color:#0b57a2;background:#e6eef9}
-.stt.soon{color:#a24a00;background:#fdeee2}
+.stt.req{color:#5f6b7a;background:#eceff3}
+.stt.soon{color:#5f6b7a;background:#eceff3}
 .stt.dk.ok{color:#7fe0a6;background:rgba(127,224,166,.1)}
-.stt.dk.req{color:#9cc7f5;background:rgba(156,199,245,.1)}
-.stt.dk.soon{color:#ffb07a;background:rgba(254,102,1,.12)}
+.stt.dk.req{color:#9aa6b5;background:rgba(154,166,181,.12)}
+.stt.dk.soon{color:#9aa6b5;background:rgba(154,166,181,.12)}
 .legend{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:-26px 0 28px}
 /* capture classes */
 .cls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
