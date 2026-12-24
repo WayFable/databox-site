@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.wayfable/databox",
-  "title": "Data-box by MI-RA Lab",
-  "description": "Order custom motion capture and Physical AI datasets from Data-box by MI-RA Lab at IIT Mandi",
+  "title": "MI-RA:Datasets",
+  "description": "Order custom motion capture and Physical AI datasets from MI-RA:Datasets at IIT Mandi",
   "version": "1.0.0",
   "remotes": [
     {

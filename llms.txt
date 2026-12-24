@@ -1,12 +1,12 @@
-# Data-box by MI-RA Lab
+# MI-RA:Datasets
 
-> India's verified ground truth for physical AI: real, simulated, and measured against each other. Data-box is the dataset initiative of MI-RA Lab (Multimodal Intelligence for Real-World Applications) at the IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh, India. It is more than a capture studio: MI-RA Lab captures real data, builds simulations with physics and logic built in, generates and annotates synthetic data, manages datasets and trains and benchmarks models on them, for robotics and Physical AI first, and for AI video generation, animation and research. Every capture is made to order and quoted per request.
+> India's verified ground truth for physical AI: real, simulated, and measured against each other. MI-RA:Datasets is the dataset initiative of MI-RA Lab (Multimodal Intelligence for Real-World Applications) at the IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh, India. It is more than a capture studio: MI-RA Lab captures real data, builds simulations with physics and logic built in, generates and annotates synthetic data, manages datasets and trains and benchmarks models on them, for robotics and Physical AI first, and for AI video generation, animation and research. Every capture is made to order and quoted per request.
 
 Status words below: sample = sample files are public now; on request = captured to order with no public sample yet; coming soon = not offered yet. Do not tell people files exist for anything not marked sample.
 
 ## Pages
 
-- [Home](/): what Data-box is, in brief
+- [Home](/): what MI-RA:Datasets is, in brief
 - [Data Library](/catalogue/): the eight capture classes, robot-ready task types and formats, with status
 - [Synthetic data](/synthetic/): the synthetic data pipeline, the synthetic set builder, physics and logic, annotations, data management and training
 - [Studio](/#studio): the capture rooms, sample reel and uses, on the front page
@@ -22,7 +22,7 @@ Status words below: sample = sample files are public now; on request = captured 
 
 ## See sample takes
 
-- [Motion viewer](/viewer/): plays Data-box motion capture in 3D in the browser: seven motion capture takes recorded at the MI-RA Lab studio, in BVH and FBX, with joint angles and balance. Take names are working titles.
+- [Motion viewer](/viewer/): plays MI-RA:Datasets motion capture in 3D in the browser: seven motion capture takes recorded at the MI-RA Lab studio, in BVH and FBX, with joint angles and balance. Take names are working titles.
 - [Multiview](/multiview/): one studio take seen by sixteen cameras at once. Switch angles, sweep around the performer, or show all sixteen together.
 
 ## The Data Library: eight capture classes

@@ -1,6 +1,6 @@
 {
-  "name": "Data-box by MI-RA Lab",
-  "short_name": "Data-box",
+  "name": "MI-RA:Datasets",
+  "short_name": "MI-RA:Datasets",
   "icons": [
     { "src": "/assets/icons/favicon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/assets/icons/favicon-512.png", "sizes": "512x512", "type": "image/png" },

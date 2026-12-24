@@ -1,6 +1,6 @@
-# Data-box by MI-RA Lab
+# MI-RA:Datasets
 
-Website for Data-box by MI-RA Lab. No build step: each page is a plain HTML file served as is. `index.html` is the front page, with the studio reel, rooms and uses; detail lives in `catalogue/` (shown as the Data Library), `synthetic/` and `order/`. The old `/studio/` address redirects to `/#studio` (see `vercel.json`). All pages share `assets/site.css` and `assets/site.js`; the script only runs the parts whose elements are on the page. Sample videos and their poster frames are in `media/`. Two small serverless functions in `api/` take capture requests.
+Website for MI-RA:Datasets. No build step: each page is a plain HTML file served as is. `index.html` is the front page, with the studio reel, rooms and uses; detail lives in `catalogue/` (shown as the Data Library), `synthetic/` and `order/`. The old `/studio/` address redirects to `/#studio` (see `vercel.json`). All pages share `assets/site.css` and `assets/site.js`; the script only runs the parts whose elements are on the page. Sample videos and their poster frames are in `media/`. Two small serverless functions in `api/` take capture requests.
 
 ## Deploy on Vercel
 
@@ -8,7 +8,7 @@ Import this repository in Vercel as a new project. Leave the framework preset as
 
 ## Motion viewer
 
-`viewer/` is a Three.js viewer for Data-box sample takes, served at `/viewer/` with no build step. To add takes, put a delivery folder (same layout as `samples/databox-capture-2026-12`) in `samples/`, run `python3 -I viewer/tools/build_data.py`, and commit `samples/` and `viewer/`. See `viewer/README.md` for formats and features.
+`viewer/` is a Three.js viewer for MI-RA:Datasets sample takes, served at `/viewer/` with no build step. To add takes, put a delivery folder (same layout as `samples/databox-capture-2026-12`) in `samples/`, run `python3 -I viewer/tools/build_data.py`, and commit `samples/` and `viewer/`. See `viewer/README.md` for formats and features.
 
 ## Multiview
 
@@ -19,8 +19,8 @@ Import this repository in Vercel as a new project. Leave the framework preset as
 The site takes made-to-order requests in three ways, all ending in the same inbox.
 
 - **Order form** (`/order/#order`) posts to `/api/request`. If the inbox isn't set up, or the API can't be reached, it opens the visitor's email app with the request filled in, addressed to mira@ihubiitmandi.in and gagan@ihubiitmandi.in, and shows the text to copy.
-- **MCP server** at `/mcp` (served by `api/mcp.js`) lets AI agents such as Claude read what Data-box records and send a request for their user. Tools: `get_databox_overview`, `list_data_streams`, `get_request_options`, `submit_capture_request`. It is stateless Streamable HTTP with JSON responses and no dependencies.
-- **Agent-readable files**: `llms.txt` and `databox.json` describe Data-box, the capture classes, formats, robot-ready task types and the request fields.
+- **MCP server** at `/mcp` (served by `api/mcp.js`) lets AI agents such as Claude read what MI-RA:Datasets records and send a request for their user. Tools: `get_databox_overview`, `list_data_streams`, `get_request_options`, `submit_capture_request`. It is stateless Streamable HTTP with JSON responses and no dependencies.
+- **Agent-readable files**: `llms.txt` and `databox.json` describe MI-RA:Datasets, the capture classes, formats, robot-ready task types and the request fields.
 
 Shared facts, the eight capture classes, the formats list with their status, and validation live in `lib/databox.js`. Keep the status words honest: mark a class or format `sample` only once its files are public. Keep prices and turnaround out unless MI-RA Lab decides to publish them.
 
