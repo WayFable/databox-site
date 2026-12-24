@@ -16,9 +16,10 @@ const steps=[
  ['Deliver','Cleaned, documented data in your format, with splits and a datasheet.']
 ];
 const uses=[
- ['Robotics & Physical AI','Robot policies, humanoids and world models that learn from people doing the task, in sim and on hardware.','robot'],
+ ['Robotics & embodied AI','Robot policies, humanoids and world models that learn from people doing the task, in sim and on hardware.','robot'],
  ['Virtual commerce','Novel-view synthesis and virtual try-on from real bodies and real clothes.','bag'],
- ['Media & entertainment','3D human reconstruction and motion-capture animation for film and games.','film'],
+ ['Digital humans & VFX','Digital humans, 3D human reconstruction and motion-capture animation for film and games.','film'],
+ ['Industrial safety & ergonomics','Posture and movement studies from synchronized motion, video and body signals.','eye'],
  ['Healthcare & rehab','Motion tracking and EEG-based analysis of how the brain and body move together.','heart'],
  ['Neurological health','Signals that support research into early detection of conditions such as Parkinson\'s and Alzheimer\'s.','brain'],
  ['AR, VR & XR','Immersive capture and avatars that move like the person wearing them.','visor'],

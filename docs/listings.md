@@ -17,7 +17,7 @@ Form: https://www.roboticscenter.ai/marketplace/sell#apply
 | Data types | Motion capture; Egocentric (first-person) video. Tick Tactile / force and Robot teleoperation only if MI-RA Lab can deliver them today |
 | Hours recorded so far | **[you fill]** |
 | Hours you can collect per month | **[you fill]** |
-| Capture setup | Four capture spaces at MI-RA Lab, IIT Mandi: a volumetric rig of 16 cinema-grade 6K cameras inside an anechoic chamber; a multi-sensor room with motion capture, LiDAR, mmWave radar and depth sensing; a dark room with controlled light; and UX labs with EEG, EMG and EDA. |
+| Capture setup | MI-RA Lab, IIT Mandi: 16 motion capture cameras; 16 cinema-grade 6K cameras plus LiDAR in a 15 ft spheroid volumetric rig; a microphone array for spatial audio; an anechoic chamber (NC-16 with HVAC, 0.09 to 0.17 s decay); a multi-sensor room with EEG, EMG, EDA and ECG; a dark room with a camera calibration station; and UX test and observation labs with a one-way mirror. |
 | Formats you deliver | **[you fill]** for example BVH, FBX, C3D or MP4, only those you can export today |
 | Sample link | **[you fill]** a link to a sample take, such as the reel on the live site |
 | Anything else | We record made-to-order human motion for AI video generation, animation and Physical AI: single and multi-performer takes (yoga, sport, fighting, dance), retargeted to 3D characters, and multimodal episodes across eight data streams (manipulation, teleoperation, force and tactile, locomotion, navigation, egocentric activity, vision-language-action, and failure and recovery). Every capture is planned with the buyer, recorded in our rooms and delivered in the buyer's format. **[you fill]** annotations and any existing licences |

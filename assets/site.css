@@ -172,7 +172,12 @@ section{padding:110px 0}
 .rooms div{border-left:2px solid var(--blue);padding:4px 0 4px 16px}
 .rooms h3{font-size:17px;margin-bottom:6px}
 .rooms p{color:var(--mute);font-size:15px}
-@media(max-width:900px){.figs,.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.capsh{margin-top:50px}.caps{margin-top:16px;row-gap:28px}
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:50px;border-top:1px solid var(--line);padding-top:26px}
+.offer p{color:var(--mute);font-size:15px;margin-top:8px}
+.mods{margin-top:50px}.modg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:16px}
+.modg div{border-top:2px solid var(--org);padding-top:12px}.modg h3{font-size:17px}.modg p{color:var(--mute);font:500 13px var(--mono);margin-top:6px}
+@media(max-width:900px){.figs,.rooms,.modg{grid-template-columns:repeat(2,minmax(0,1fr))}.offer{grid-template-columns:minmax(0,1fr)}}
 
 /* close */
 .order{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:60px;align-items:start}
