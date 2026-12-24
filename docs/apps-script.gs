@@ -1,5 +1,5 @@
 /**
- * Data-box request inbox: a Google Apps Script web app that the site's request API and MCP
+ * MI-RA:Datasets request inbox: a Google Apps Script web app that the site's request API and MCP
  * server post to. Each request becomes a row in this Sheet and an email to the team.
  *
  * Setup (about five minutes, in your own Google account):
@@ -31,7 +31,7 @@ function doPost(e) {
     r.performers, r.motions, r.styles, r.deliverables, r.streams, r.volume, r.needed_by, r.notes].map(safe));
 
   const to = props.getProperty('NOTIFY_EMAIL');
-  if (to) MailApp.sendEmail({ to: to, replyTo: r.email, subject: String(data.subject || 'Data-box capture request'), body: String(data.summary || '') });
+  if (to) MailApp.sendEmail({ to: to, replyTo: r.email, subject: String(data.subject || 'MI-RA:Datasets capture request'), body: String(data.summary || '') });
   return reply({ ok: true });
 }
 

@@ -1,4 +1,4 @@
-# Listing drafts for Data-box
+# Listing drafts for MI-RA:Datasets
 
 Drafts only. Nothing here has been submitted. Lines marked **[you fill]** need facts only MI-RA Lab has.
 
@@ -10,9 +10,9 @@ Form: https://www.roboticscenter.ai/marketplace/sell#apply
 | --- | --- |
 | Your name | Siddharth Kanungo |
 | Work email | **[you fill]** the address that should get replies |
-| Company, lab or team | Data-box by MI-RA Lab, IIT Mandi iHub and HCi Foundation |
+| Company, lab or team | MI-RA:Datasets, IIT Mandi iHub and HCi Foundation |
 | Website | **[you fill]** the live Vercel address once the site is deployed |
-| How do you want to work with us? | Collect data to order (choose Both once a Data-box dataset is ready to list) |
+| How do you want to work with us? | Collect data to order (choose Both once a MI-RA:Datasets dataset is ready to list) |
 | Where you collect (country) | India |
 | Data types | Motion capture; Egocentric (first-person) video. Tick Tactile / force and Robot teleoperation only if MI-RA Lab can deliver them today |
 | Hours recorded so far | **[you fill]** |

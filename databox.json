@@ -1,7 +1,7 @@
 {
-  "name": "Data-box by MI-RA Lab",
+  "name": "MI-RA:Datasets",
   "tagline": "India's verified ground truth for physical AI: real, simulated, and measured against each other.",
-  "about": "Data-box is the dataset initiative of MI-RA Lab (Multimodal Intelligence for Real-World Applications) at the IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh, India. It is more than a capture studio: MI-RA Lab captures real data, builds simulations with physics and logic built in, generates and annotates synthetic data, manages datasets and trains and benchmarks models on them, for robotics and Physical AI first, and for AI video generation, animation and research.",
+  "about": "MI-RA:Datasets is the dataset initiative of MI-RA Lab (Multimodal Intelligence for Real-World Applications) at the IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh, India. It is more than a capture studio: MI-RA Lab captures real data, builds simulations with physics and logic built in, generates and annotates synthetic data, manages datasets and trains and benchmarks models on them, for robotics and Physical AI first, and for AI video generation, animation and research.",
   "services": [
     "Capture",
     "Simulate (physics-true twin of each capture)",

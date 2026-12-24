@@ -1,4 +1,4 @@
-# Data-box studio capture, December 2026
+# MI-RA:Datasets studio capture, December 2026
 
 Real motion capture exports from the MI-RA Lab studio (not synthetic). Seven takes:
 BVH at 120 fps for all seven takes (takes 2 and 7 have two performers, one BVH each; take 1's BVH
