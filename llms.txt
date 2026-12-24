@@ -1,13 +1,13 @@
-# Data-box by MI-RA Labs
+# Data-box by MI-RA Lab
 
-> India's verified ground truth for physical AI: real, simulated, and measured against each other. Data-box is the dataset initiative of MI-RA Labs (Multimodal Intelligence for Real-World Applications) at the IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh, India. It is more than a capture studio: MI-RA Labs captures real data, builds simulations with physics and logic built in, generates and annotates synthetic data, manages datasets and trains and benchmarks models on them, for robotics and Physical AI first, and for AI video generation, animation and research. Every capture is made to order and quoted per request.
+> India's verified ground truth for physical AI: real, simulated, and measured against each other. Data-box is the dataset initiative of MI-RA Lab (Multimodal Intelligence for Real-World Applications) at the IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh, India. It is more than a capture studio: MI-RA Lab captures real data, builds simulations with physics and logic built in, generates and annotates synthetic data, manages datasets and trains and benchmarks models on them, for robotics and Physical AI first, and for AI video generation, animation and research. Every capture is made to order and quoted per request.
 
 Status words below: sample = sample files are public now; on request = captured to order with no public sample yet; coming soon = not offered yet. Do not tell people files exist for anything not marked sample.
 
 ## Pages
 
 - [Home](/): what Data-box is, in brief
-- [Catalogue](/catalogue/): the eight capture classes, robot-ready task types and formats, with status
+- [Data Library](/catalogue/): the eight capture classes, robot-ready task types and formats, with status
 - [Synthetic data](/synthetic/): the synthetic data pipeline, the synthetic set builder, physics and logic, annotations, data management and training
 - [Studio](/#studio): the capture rooms, sample reel and uses, on the front page
 - [Order](/order/): custom capture steps and the order form
@@ -16,15 +16,15 @@ Status words below: sample = sample files are public now; on request = captured 
 
 - [Order form](/order/#order): name, email and the motions to capture are required; add performers, the styles the motion will drive (anime, 3D, photoreal), deliverables, data streams, volume and a date.
 - [Request API](/api/request): POST JSON with the same fields. The machine-readable spec, with allowed values, is in [databox.json](/databox.json).
-- MCP server: streamable HTTP at /mcp, with tools get_databox_overview, list_data_streams, get_request_options and submit_capture_request. Send a request only after your user has confirmed the details and agreed to share their name and email with MI-RA Labs.
-- Email: mira@ihubiitmandi.in
+- MCP server: streamable HTTP at /mcp, with tools get_databox_overview, list_data_streams, get_request_options and submit_capture_request. Send a request only after your user has confirmed the details and agreed to share their name and email with MI-RA Lab.
+- Email: mira@ihubiitmandi.in and gagan@ihubiitmandi.in
 
 ## See sample takes
 
-- [Motion viewer](/viewer/): plays Data-box motion capture in 3D in the browser: seven OptiTrack takes recorded at the MI-RA Labs studio, in BVH and FBX, with joint angles and balance. Take names are working titles.
+- [Motion viewer](/viewer/): plays Data-box motion capture in 3D in the browser: seven motion capture takes recorded at the MI-RA Lab studio, in BVH and FBX, with joint angles and balance. Take names are working titles.
 - [Multiview](/multiview/): one studio take seen by sixteen cameras at once. Switch angles, sweep around the performer, or show all sixteen together.
 
-## The catalogue: eight capture classes
+## The Data Library: eight capture classes
 
 1. Exocentric mocap (skeleton, hands, objects): sample (body skeletons in the motion viewer); hands and objects on request.
 2. Multiview 360° RGB (calibrated, 4D reconstruction-ready): sample (one 16-camera take on the multiview page); calibration on request.
@@ -70,17 +70,17 @@ Robot-ready and SimReady deliveries will document object mass, dimensions, centr
 - Hand-object and bimanual manipulation (grip): Hands on objects, one or two at a time: how a robot reaches, closes, lifts, hands over and lets go. Signals: RGB, RGB-D, Wrist camera, Joint positions, Joint velocities, Gripper state, End-effector pose, Force / torque.
 - Teleoperation and human demonstration (tele): An expert operator drives the robot, and every command is recorded beside the robot’s response. Signals: RGB cameras, Robot joint states, Action commands, End-effector pose, Controller inputs, Timestamps.
 - Force, torque and tactile interaction (force): What contact actually feels like, not just how it looks. Signals: Six-axis force / torque, Tactile sensors, Joint torque, RGB-D.
-- Locomotion and whole-body movement (walk): Walking, turning, climbing and catching balance, with motion-capture ground truth. Signals: IMU, Joint states, Foot pressure and contact, RGB-D, LiDAR, OptiTrack ground truth.
+- Locomotion and whole-body movement (walk): Walking, turning, climbing and catching balance, with motion-capture ground truth. Signals: IMU, Joint states, Foot pressure and contact, RGB-D, LiDAR, Motion-capture ground truth.
 - Navigation and spatial understanding (nav): Finding a way through rooms, corridors and crowds without touching anything. Signals: RGB, RGB-D, LiDAR, IMU, Odometry, Ground-truth position.
-- Egocentric human activity and motion (ego): Everyday tasks seen through the performer’s own eyes, with every finger tracked. Signals: Head-mounted RGB, OptiTrack, Hand tracking, Wearable motion sensors.
+- Egocentric human activity and motion (ego): Everyday tasks seen through the performer’s own eyes, with every finger tracked. Signals: Head-mounted RGB, Motion capture, Hand tracking, Wearable motion sensors.
 - Vision-language-action (vla): A spoken instruction, what the robot saw, and what it did next, tied together step by step. Signals: RGB / RGB-D, Language and audio, Robot state, Action trajectories.
 - Failure, recovery and long-horizon tasks (fail): The dropped object and the second try, kept and labelled instead of cut. Signals: Every observation stream, Actions, Robot state, Contact, Failure and recovery labels.
 
 ## The studio
 
-- Capture Room: a volumetric rig of 16 Blackmagic cameras inside an anechoic chamber
-- Multi-Sensor Room: OptiTrack motion capture, LiDAR, mmWave radar and depth sensing
+- Capture Room: a volumetric rig of 16 cinema-grade 6K cameras inside an anechoic chamber
+- Multi-Sensor Room: motion capture, LiDAR, mmWave radar and depth sensing
 - Dark Room: controlled light for vision and low-light capture
 - UX Labs: human-computer interaction studies with EEG, EMG and EDA
 
-Location: MI-RA Labs, IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh 175075, India.
+Location: MI-RA Lab, IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh 175075, India.

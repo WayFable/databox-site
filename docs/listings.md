@@ -1,6 +1,6 @@
 # Listing drafts for Data-box
 
-Drafts only. Nothing here has been submitted. Lines marked **[you fill]** need facts only MI-RA Labs has.
+Drafts only. Nothing here has been submitted. Lines marked **[you fill]** need facts only MI-RA Lab has.
 
 ## 1. Robotics Center data marketplace
 
@@ -10,14 +10,14 @@ Form: https://www.roboticscenter.ai/marketplace/sell#apply
 | --- | --- |
 | Your name | Siddharth Kanungo |
 | Work email | **[you fill]** the address that should get replies |
-| Company, lab or team | Data-box by MI-RA Labs, IIT Mandi iHub and HCi Foundation |
+| Company, lab or team | Data-box by MI-RA Lab, IIT Mandi iHub and HCi Foundation |
 | Website | **[you fill]** the live Vercel address once the site is deployed |
 | How do you want to work with us? | Collect data to order (choose Both once a Data-box dataset is ready to list) |
 | Where you collect (country) | India |
-| Data types | Motion capture; Egocentric (first-person) video. Tick Tactile / force and Robot teleoperation only if MI-RA Labs can deliver them today |
+| Data types | Motion capture; Egocentric (first-person) video. Tick Tactile / force and Robot teleoperation only if MI-RA Lab can deliver them today |
 | Hours recorded so far | **[you fill]** |
 | Hours you can collect per month | **[you fill]** |
-| Capture setup | Four capture spaces at MI-RA Labs, IIT Mandi: a volumetric rig of 16 Blackmagic cameras inside an anechoic chamber; a multi-sensor room with OptiTrack motion capture, LiDAR, mmWave radar and depth sensing; a dark room with controlled light; and UX labs with EEG, EMG and EDA. |
+| Capture setup | Four capture spaces at MI-RA Lab, IIT Mandi: a volumetric rig of 16 cinema-grade 6K cameras inside an anechoic chamber; a multi-sensor room with motion capture, LiDAR, mmWave radar and depth sensing; a dark room with controlled light; and UX labs with EEG, EMG and EDA. |
 | Formats you deliver | **[you fill]** for example BVH, FBX, C3D or MP4, only those you can export today |
 | Sample link | **[you fill]** a link to a sample take, such as the reel on the live site |
 | Anything else | We record made-to-order human motion for AI video generation, animation and Physical AI: single and multi-performer takes (yoga, sport, fighting, dance), retargeted to 3D characters, and multimodal episodes across eight data streams (manipulation, teleoperation, force and tactile, locomotion, navigation, egocentric activity, vision-language-action, and failure and recovery). Every capture is planned with the buyer, recorded in our rooms and delivered in the buyer's format. **[you fill]** annotations and any existing licences |

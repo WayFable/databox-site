@@ -1,7 +1,7 @@
 {
-  "name": "Data-box by MI-RA Labs",
+  "name": "Data-box by MI-RA Lab",
   "tagline": "India's verified ground truth for physical AI: real, simulated, and measured against each other.",
-  "about": "Data-box is the dataset initiative of MI-RA Labs (Multimodal Intelligence for Real-World Applications) at the IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh, India. It is more than a capture studio: MI-RA Labs captures real data, builds simulations with physics and logic built in, generates and annotates synthetic data, manages datasets and trains and benchmarks models on them, for robotics and Physical AI first, and for AI video generation, animation and research.",
+  "about": "Data-box is the dataset initiative of MI-RA Lab (Multimodal Intelligence for Real-World Applications) at the IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh, India. It is more than a capture studio: MI-RA Lab captures real data, builds simulations with physics and logic built in, generates and annotates synthetic data, manages datasets and trains and benchmarks models on them, for robotics and Physical AI first, and for AI video generation, animation and research.",
   "services": [
     "Capture",
     "Simulate (physics-true twin of each capture)",
@@ -12,12 +12,16 @@
   ],
   "services_status": "on_request",
   "facilities": [
-    "Capture Room: a volumetric rig of 16 Blackmagic cameras inside an anechoic chamber",
-    "Multi-Sensor Room: OptiTrack motion capture, LiDAR, mmWave radar and depth sensing",
+    "Capture Room: a volumetric rig of 16 cinema-grade 6K cameras inside an anechoic chamber",
+    "Multi-Sensor Room: motion capture, LiDAR, mmWave radar and depth sensing",
     "Dark Room: controlled light for vision and low-light capture",
     "UX Labs: human-computer interaction studies with EEG, EMG and EDA"
   ],
   "contact_email": "mira@ihubiitmandi.in",
+  "contact_emails": [
+    "mira@ihubiitmandi.in",
+    "gagan@ihubiitmandi.in"
+  ],
   "pricing": "Quoted per request. No public price list.",
   "status_key": {
     "sample": "sample files are public now",
@@ -135,7 +139,7 @@
     }
   ],
   "order": {
-    "how": "Send a custom capture request. MI-RA Labs replies by email with questions and a quote.",
+    "how": "Send a custom capture request. MI-RA Lab replies by email with questions and a quote.",
     "web_form": "/order/#order",
     "api": {
       "method": "POST",
@@ -284,7 +288,7 @@
         "Foot pressure and contact",
         "RGB-D",
         "LiDAR",
-        "OptiTrack ground truth"
+        "Motion-capture ground truth"
       ],
       "built_for": "Humanoid robot manufacturers, mobile robotics and legged robotics.",
       "rare_in_market": false
@@ -324,7 +328,7 @@
       ],
       "signals": [
         "Head-mounted RGB",
-        "OptiTrack",
+        "Motion capture",
         "Hand tracking",
         "Wearable motion sensors"
       ],

@@ -213,7 +213,12 @@ section{padding:110px 0}
 .close .wrap{position:relative;display:grid;gap:30px}
 .close .lbl{color:#cfe0f5}
 .close h2{font-size:clamp(40px,6.4vw,96px);max-width:1000px}
-.close .mail{font:500 16px var(--mono);color:#fff}
+.close .mail{font:500 16px var(--mono);color:#fff;background:none;border:0;padding:0;cursor:pointer;display:inline-flex;gap:10px;align-items:baseline}
+.close .mail i{font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#cfe0f5;border-bottom:1px solid currentColor}
+.close .mail:hover i,.close .mail:focus-visible i{color:#fff}
+.close .mails{display:inline-flex;flex-wrap:wrap;gap:8px 24px}
+.close .mlink{font:500 13px var(--mono);color:#cfe0f5}
+.close .mlink:hover{color:#fff}
 footer{padding:60px 0 30px;border-top:1px solid var(--line)}
 .fgrid{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:30px}
 .fgrid h4{font:500 13px var(--mono);color:var(--mute);margin:0 0 14px}

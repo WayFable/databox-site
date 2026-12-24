@@ -24,7 +24,7 @@ in a set's `motions/` folder with no row still shows up, as an unlisted take.
 ## Formats
 
 - **BVH**: any skeleton, any joint count and channel order, in metres, centimetres,
-  millimetres or inches, Y up or Z up. OptiTrack Motive, Mixamo-style and CMU-style names
+  millimetres or inches, Y up or Z up. studio mocap, Mixamo-style and CMU-style names
   are recognised for the figure, the joint-angle chart, trails and balance.
 - **FBX**: binary or ASCII FBX with an animation, through Three.js's FBXLoader. Bones are read
   for the figure and charts; a skinned character in the file can be shown as the file's

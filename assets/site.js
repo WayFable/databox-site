@@ -6,7 +6,7 @@ const ORG='#fe6601';
 const boxes=[
  {id:'MR-YOGA',name:'Yoga, multi-view',ph:true,txt:'Asanas recorded from several angles at once, with keypoints and expert labels on how well each pose is held. Built for pose recognition, form correction and coaching apps.',chips:['Classes 01 · 02','RGB multi-view','3D skeleton','Form-quality labels'],st:'In production',vol:'30+ asanas planned',art:'yoga'},
  {id:'MR-GESTURE',name:'Traffic-police gestures',ph:true,txt:'Eight traffic-police hand signals from 100 Indian subjects, captured with LiDAR and RGB together. Evaluated on people the model never saw in training.',chips:['Classes 02 · 05','LiDAR','RGB','8 gestures','100 subjects'],st:'Research dataset',vol:'Licence to be confirmed',art:'gesture'},
- {id:'MR-MOTION',name:'Full-body performance',ph:true,txt:'Full-body performances from our OptiTrack stage, retargeted to 3D characters in real time. For robots that learn by watching people, and for animation and games.',chips:['Class 01','Optical mocap','Retargeting','3D characters'],st:'Capture on request',vol:'Volume to be confirmed',art:'motion'}
+ {id:'MR-MOTION',name:'Full-body performance',ph:true,txt:'Full-body performances from our motion capture stage, retargeted to 3D characters in real time. For robots that learn by watching people, and for animation and games.',chips:['Class 01','Optical mocap','Retargeting','3D characters'],st:'Capture on request',vol:'Volume to be confirmed',art:'motion'}
 ];
 const steps=[
  ['Brief','You tell us the task, the people, the signals and the format your pipeline expects.'],
@@ -213,14 +213,14 @@ document.querySelectorAll('.clip video:not(#cmpVideo)').forEach(v=>{
 
 /* ---------- eight data streams ---------- */
 if($('sttabs')){
-const COLS=['RGB / RGB-D video','Wrist or head camera','Robot joint state','Actions & commands','Force / torque','Tactile','IMU','Foot contact','LiDAR','OptiTrack & hand tracking','Odometry & position','Language & audio'];
+const COLS=['RGB / RGB-D video','Wrist or head camera','Robot joint state','Actions & commands','Force / torque','Tactile','IMU','Foot contact','LiDAR','Motion capture & hand tracking','Odometry & position','Language & audio'];
 const ST=[
 {k:'grip',name:'Hand-object and bimanual manipulation',lede:'Hands on objects, one or two at a time: how a robot reaches, closes, lifts, hands over and lets go.',collect:['Pick, place, grasp, lift and release','Sorting and stacking objects','Opening doors, drawers and containers','Using tools and assembling parts','Two-handed coordination'],sensors:['RGB','RGB-D','Wrist camera','Joint positions','Joint velocities','Gripper state','End-effector pose','Force / torque'],forw:'Humanoid companies, warehouse automation, industrial robotics and general-purpose robot developers.',m:[0,1,2,4]},
 {k:'tele',name:'Teleoperation and human demonstration',lede:'An expert operator drives the robot, and every command is recorded beside the robot’s response.',collect:['Robot demonstrations driven by a human operator','Hand and arm movement','Whole-body task execution','Operator commands and robot responses','Successful and unsuccessful demonstrations'],sensors:['RGB cameras','Robot joint states','Action commands','End-effector pose','Controller inputs','Timestamps'],forw:'Vision-language-action model developers, humanoid manufacturers and Physical AI startups.',m:[0,2,3]},
 {k:'force',name:'Force, torque and tactile interaction',lede:'What contact actually feels like, not just how it looks.',collect:['Grasping force','Contact and slip detection','Pushing, pulling and pressing','Deforming and handling objects','Safe physical contact between people and robots'],sensors:['Six-axis force / torque','Tactile sensors','Joint torque','RGB-D'],forw:'Dexterous manipulation, industrial robotics, humanoid hands and precision automation.',rare:1,m:[0,2,4,5]},
-{k:'walk',name:'Locomotion and whole-body movement',lede:'Walking, turning, climbing and catching balance, with motion-capture ground truth.',collect:['Walking forward, backward and sideways','Turning and changing direction','Climbing and descending stairs','Walking on uneven ground','Keeping and recovering balance','Walking while carrying objects'],sensors:['IMU','Joint states','Foot pressure and contact','RGB-D','LiDAR','OptiTrack ground truth'],forw:'Humanoid robot manufacturers, mobile robotics and legged robotics.',m:[0,2,6,7,8,9]},
+{k:'walk',name:'Locomotion and whole-body movement',lede:'Walking, turning, climbing and catching balance, with motion-capture ground truth.',collect:['Walking forward, backward and sideways','Turning and changing direction','Climbing and descending stairs','Walking on uneven ground','Keeping and recovering balance','Walking while carrying objects'],sensors:['IMU','Joint states','Foot pressure and contact','RGB-D','LiDAR','Motion-capture ground truth'],forw:'Humanoid robot manufacturers, mobile robotics and legged robotics.',m:[0,2,6,7,8,9]},
 {k:'nav',name:'Navigation and spatial understanding',lede:'Finding a way through rooms, corridors and crowds without touching anything.',collect:['Indoor and outdoor navigation','Avoiding obstacles','Avoiding people and moving objects','Spatial mapping and localisation','Moving through crowded spaces'],sensors:['RGB','RGB-D','LiDAR','IMU','Odometry','Ground-truth position'],forw:'Autonomous mobile robots, warehouse robotics, service robots and mobile manipulation.',m:[0,6,8,10]},
-{k:'ego',name:'Egocentric human activity and motion',lede:'Everyday tasks seen through the performer’s own eyes, with every finger tracked.',collect:['First-person video of daily activity','Hand-object interaction','Human demonstrations of daily tasks','Body and hand skeletal movement','Retargeting human motion onto robots'],sensors:['Head-mounted RGB','OptiTrack','Hand tracking','Wearable motion sensors'],forw:'Humanoid robotics, imitation learning, household robots and human-robot interaction.',rare:1,link:1,m:[1,6,9]},
+{k:'ego',name:'Egocentric human activity and motion',lede:'Everyday tasks seen through the performer’s own eyes, with every finger tracked.',collect:['First-person video of daily activity','Hand-object interaction','Human demonstrations of daily tasks','Body and hand skeletal movement','Retargeting human motion onto robots'],sensors:['Head-mounted RGB','Motion capture','Hand tracking','Wearable motion sensors'],forw:'Humanoid robotics, imitation learning, household robots and human-robot interaction.',rare:1,link:1,m:[1,6,9]},
 {k:'vla',name:'Vision-language-action',lede:'A spoken instruction, what the robot saw, and what it did next, tied together step by step.',collect:['Natural-language commands','The matching visual observations','The robot action for each instruction','Multi-step task demonstrations','Decisions that depend on context'],sensors:['RGB / RGB-D','Language and audio','Robot state','Action trajectories'],forw:'Foundation-model companies, Physical AI developers and general-purpose humanoid platforms.',say:1,m:[0,2,3,11]},
 {k:'fail',name:'Failure, recovery and long-horizon tasks',lede:'The dropped object and the second try, kept and labelled instead of cut.',collect:['Failed grasps and dropped objects','Collisions and blocked paths','Recovery actions','Repeated attempts and replanning','Long sequences of many subtasks'],sensors:['Every observation stream','Actions','Robot state','Contact','Failure and recovery labels'],forw:'Reliable autonomous robots, industrial deployment and safety-critical Physical AI.',rare:1,m:[0,2,3,4,5]}
 ];
@@ -319,7 +319,7 @@ document.getElementById('streams').addEventListener('focusin',()=>{auto=false});
 const f=document.getElementById('orderform');
 if(f){
 const err=document.getElementById('ordererr'),out=document.getElementById('orderout'),send=document.getElementById('ordersend');
-const MAIL='mira@ihubiitmandi.in';
+const MAIL='mira@ihubiitmandi.in,gagan@ihubiitmandi.in';
 const NAMES={grip:'Hand-object and bimanual manipulation',tele:'Teleoperation and human demonstration',force:'Force, torque and tactile interaction',walk:'Locomotion and whole-body movement',nav:'Navigation and spatial understanding',ego:'Egocentric human activity and motion',vla:'Vision-language-action',fail:'Failure, recovery and long-horizon tasks'};
 const read=()=>{const d=new FormData(f),o={};for(const k of ['name','email','organisation','use','motions','performers','styles','volume','needed_by','notes','website'])o[k]=(d.get(k)||'').toString().trim();o.deliverables=d.getAll('deliverables');o.streams=d.getAll('streams');return o};
 const summary=r=>{const L=[['Name',r.name],['Email',r.email],['Organisation',r.organisation],['Use',r.use],['Performers',r.performers],['Deliverables',r.deliverables.join('; ')],['Robot-ready task types',r.streams.map(k=>NAMES[k]||k).join('; ')],['Volume',r.volume],['Needed by',r.needed_by],['Sent from','website form']].filter(x=>x[1]).map(x=>x[0]+': '+x[1]);return ['Data-box custom capture request','',...L,'','Motions to capture:',r.motions].concat(r.styles?['','Styles or characters the motion will drive:',r.styles]:[]).concat(r.notes?['','Notes:',r.notes]:[]).join('\n')};
@@ -337,9 +337,9 @@ f.addEventListener('submit',async e=>{
   let ok=false;
   try{const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);const res=await fetch(ROOT+'api/request',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(r),signal:c.signal});clearTimeout(t);ok=res.ok}catch(_){ok=false}
   send.disabled=false;send.textContent='send the request';
-  if(ok){f.querySelectorAll('input:not([type=checkbox]),textarea').forEach(x=>x.value='');f.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);show('<p><b>Thanks, your request is with the MI-RA Labs team.</b> They will reply to '+esc(r.email)+' by email.</p>');return}
+  if(ok){f.querySelectorAll('input:not([type=checkbox]),textarea').forEach(x=>x.value='');f.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);show('<p><b>Thanks, your request is with the MI-RA Lab team.</b> They will reply to '+esc(r.email)+' by email.</p>');return}
   const body=summary(r),href='mailto:'+MAIL+'?subject='+encodeURIComponent(subject(r))+'&body='+encodeURIComponent(body);
-  show('<p>The form could not send this directly, so please email it to us. Your email app should open with the request filled in. If it does not, copy the text below to '+MAIL+'.</p><a class="btn w" href="'+esc(href)+'">open it in my email</a><textarea readonly aria-label="Your request, ready to copy">'+esc(body)+'</textarea>');
+  show('<p>The form could not send this directly, so please email it to us. Your email app should open with the request filled in. If it does not, copy the text below to '+MAIL.split(',').join(' and ')+'.</p><a class="btn w" href="'+esc(href)+'">open it in my email</a><textarea readonly aria-label="Your request, ready to copy">'+esc(body)+'</textarea>');
   try{location.href=href}catch(_){}
 });
 }
@@ -385,3 +385,15 @@ if(gf&&out){
 }
 }
 }
+
+/* ---------- copy the email address (for visitors whose computer has no mail app set up) ---------- */
+document.querySelectorAll('[data-copy]').forEach(b=>{
+  const lab=b.querySelector('i');
+  b.addEventListener('click',async()=>{
+    const t=b.dataset.copy;let ok=false;
+    try{await navigator.clipboard.writeText(t);ok=true}catch(_){
+      try{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(__){}
+    }
+    if(lab){lab.textContent=ok?'copied':'select to copy';setTimeout(()=>{lab.textContent='copy'},2200)}
+  });
+});
