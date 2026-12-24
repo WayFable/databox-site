@@ -12,16 +12,21 @@
   ],
   "services_status": "on_request",
   "facilities": [
-    "Capture Room: a volumetric rig of 16 cinema-grade 6K cameras inside an anechoic chamber",
-    "Multi-Sensor Room: motion capture, LiDAR, mmWave radar and depth sensing",
-    "Dark Room: controlled light for vision and low-light capture",
-    "UX Labs: human-computer interaction studies with EEG, EMG and EDA"
+    "16 motion capture cameras for high-fidelity 3D motion capture",
+    "16 cinema-grade 6K cameras plus LiDAR for 360° visual and spatial sensing",
+    "A 15 ft spheroid volumetric rig, custom-built for volumetric capture",
+    "Multi-sensor room: EEG, EMG, EDA and ECG for synchronized physiological data",
+    "Microphone array for synchronized spatial audio",
+    "Anechoic chamber: variable acoustics, NC-16 with HVAC, 0.09 to 0.17 s decay",
+    "Dark room with a camera calibration station",
+    "UX test and observation labs with a one-way mirror for user studies"
   ],
   "contact_email": "mira@ihubiitmandi.in",
   "contact_emails": [
     "mira@ihubiitmandi.in",
     "gagan@ihubiitmandi.in"
   ],
+  "website": "https://mi-ra.co.in/",
   "pricing": "Quoted per request. No public price list.",
   "status_key": {
     "sample": "sample files are public now",
@@ -66,10 +71,10 @@
     },
     {
       "id": "contact_physiology",
-      "name": "Contact and physiology",
-      "holds": "Force, tactile, EMG, EEG",
+      "name": "Physiology",
+      "holds": "EEG, EMG, EDA, ECG",
       "status": "on_request",
-      "note": "EEG, EMG and EDA in UX Labs."
+      "note": "EEG, EMG, EDA and ECG in the multi-sensor room."
     },
     {
       "id": "robot_native",

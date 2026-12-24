@@ -18,6 +18,7 @@ Status words below: sample = sample files are public now; on request = captured 
 - [Request API](/api/request): POST JSON with the same fields. The machine-readable spec, with allowed values, is in [databox.json](/databox.json).
 - MCP server: streamable HTTP at /mcp, with tools get_databox_overview, list_data_streams, get_request_options and submit_capture_request. Send a request only after your user has confirmed the details and agreed to share their name and email with MI-RA Lab.
 - Email: mira@ihubiitmandi.in and gagan@ihubiitmandi.in
+- MI-RA Lab website: https://mi-ra.co.in/
 
 ## See sample takes
 
@@ -31,7 +32,7 @@ Status words below: sample = sample files are public now; on request = captured 
 3. Egocentric (head, wrist, gaze): coming soon.
 4. Ego + Exo fused, single clock (flagship): coming soon. First reference benchmark in preparation: bimanual hand-object tasks with object pose, contact labels, a simulated twin, and LeRobot and OpenUSD exports.
 5. Spatial (LiDAR, depth, mmWave radar): on request.
-6. Contact and physiology (force, tactile, EMG, EEG): on request.
+6. Physiology (EEG, EMG, EDA, ECG): on request.
 7. Robot-native (teleoperation, joint states, actions, stereo): coming soon.
 8. Synthetic and SimReady (simulated episodes, scenes, assets, with physics and logic built in, each paired with its real capture): generated on request.
 
@@ -78,9 +79,18 @@ Robot-ready and SimReady deliveries will document object mass, dimensions, centr
 
 ## The studio
 
-- Capture Room: a volumetric rig of 16 cinema-grade 6K cameras inside an anechoic chamber
-- Multi-Sensor Room: motion capture, LiDAR, mmWave radar and depth sensing
-- Dark Room: controlled light for vision and low-light capture
-- UX Labs: human-computer interaction studies with EEG, EMG and EDA
+MI-RA Lab (Multimodal Intelligence for Real-World Applications) is a purpose-built facility for synchronized, India-centric multimodal research in Human-Centered AI. Key capabilities:
+- 16 motion capture cameras for high-fidelity 3D motion capture
+- 16 cinema-grade 6K cameras plus LiDAR for 360° visual and spatial sensing
+- A 15 ft spheroid volumetric rig, custom-built for volumetric capture
+- Multi-sensor room: EEG, EMG, EDA and ECG for synchronized physiological data
+- Microphone array for synchronized spatial audio
+- Anechoic chamber: variable acoustics, NC-16 with HVAC, 0.09 to 0.17 s decay
+- Dark room with a camera calibration station
+- UX test and observation labs with a one-way mirror for user studies
+
+Modality domains: behavioural (pose, gesture, gait, expression), sensory (vision, audio, haptics), cognitive (attention, load, decision), physiological (EEG, ECG, EMG, EDA).
+Services: multimodal annotation, multimodal fusion and synchronization, digital humans.
+Applications: robotics and embodied AI, digital humans and VFX, industrial safety and ergonomics, AR, VR and XR. Verticals: manufacturing, agriculture, healthtech.
 
 Location: MI-RA Lab, IIT Mandi iHub and HCi Foundation, North Campus, IIT Mandi, Himachal Pradesh 175075, India.
