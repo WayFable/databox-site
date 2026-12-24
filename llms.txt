@@ -18,6 +18,7 @@ Status words below: sample = sample files are public now; on request = captured 
 - [Request API](/api/request): POST JSON with the same fields. The machine-readable spec, with allowed values, is in [databox.json](/databox.json).
 - MCP server: streamable HTTP at /mcp, with tools get_databox_overview, list_data_streams, get_request_options and submit_capture_request. Send a request only after your user has confirmed the details and agreed to share their name and email with MI-RA Lab.
 - Email: mira@ihubiitmandi.in and gagan@ihubiitmandi.in
+- MI-RA Lab website: https://mi-ra.co.in/
 
 ## See sample takes
 
